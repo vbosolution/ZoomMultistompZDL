@@ -518,6 +518,10 @@
   html[data-theme="readable"] #supportDialog h2{text-transform:none;}
   html[data-theme="readable"] #supportDialog .support-actions a{font-size:16px; text-transform:none; box-shadow:none;}
   #zoomVal{min-width:3.2em; text-align:center;}
+  /* Slot drag grip: was an inline color:var(--dim), invisible on the yellow
+     active header. Light on dark headers, #666 on the yellow one. */
+  .slot h3 .grip{color:var(--dim);}
+  html[data-theme="readable"] .slot.padactive h3 .grip{color:#666;}
 </style>
 </head>
 <body>
@@ -2502,8 +2506,8 @@ function render(){
     div.className="slot"+(on&&eid?" on":"");
     const h=document.createElement("h3");
     const grip=document.createElement("span");
-    grip.textContent="⠿"; grip.title="drag to swap slots";
-    grip.style.cssText="cursor:grab;color:var(--dim);user-select:none";
+    grip.textContent="⠿"; grip.title="drag to swap slots"; grip.className="grip";
+    grip.style.cssText="cursor:grab;user-select:none";
     grip.draggable=true;
     grip.ondragstart=ev=>{ev.dataTransfer.setData("text/plain","S"+s);ev.dataTransfer.effectAllowed="move";};
     h.appendChild(grip);
