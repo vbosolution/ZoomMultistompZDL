@@ -425,6 +425,99 @@
   .drawer .stripbody{display:block!important}.drawer h2 .collapse{display:none}
   .slot-state{font-size:12px} #emptyEditor{padding:48px 20px;text-align:center}
   @media(max-width:640px){#mainToolbar .patch-display{order:-1;flex-basis:100%}.drawer{width:100%;max-width:100%;padding:14px}#mainToolbar button{flex:1}.slots{grid-template-columns:1fr!important}}
+
+  /* ==== READABLE theme (fork addition) ======================================
+     Large sans-serif text, high contrast on a dark background, no CRT effects,
+     no all-caps. Built for presbyopic eyes. Every rule is scoped to this theme,
+     so the LCD/P4/P3 looks are untouched. Page zoom (A-/A+) is separate: it
+     sets --ui-zoom and applies to every theme. */
+  body{zoom:var(--ui-zoom,1);}
+  html[data-theme="readable"]{
+    --lcd:#14171b; --lcd-lit:#1e2228; --lcd-deep:#2c323a;
+    --ink:#f4f4f2; --ink-bright:#ffffff; --ink-soft:#c9ced6; --ink-faint:#8f99a4;
+    --paper:#14171b; --good:#6fe0a0; --err:#ff8f86; --b:2px; --hot:#ffd34d;
+    --screen-bg:#000000; --screen-fg:#ffe48a;
+    --knob-fg:#ffd34d; --knob-dim:rgba(255,211,77,0.22); --knob-bg:#1e2228;
+    --logfg:#d4f5e2; --warnfg:#ff8f86; --primary-hi:#ffffff; --glow:none;
+    color-scheme:dark;
+  }
+  html[data-theme="readable"] *{scrollbar-color:var(--ink-faint) var(--lcd);}
+  html[data-theme="readable"] body{
+    font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif; font-size:18px; line-height:1.4;
+  }
+  html[data-theme="readable"] h1{font-size:26px; letter-spacing:0.5px; font-weight:600;}
+  html[data-theme="readable"] h2{font-size:20px;}
+  html[data-theme="readable"] .sub{font-size:15px; letter-spacing:0.3px;}
+  html[data-theme="readable"] .hint, html[data-theme="readable"] label{font-size:16px;}
+  html[data-theme="readable"] .panel, html[data-theme="readable"] .slot,
+  html[data-theme="readable"] #log{box-shadow:none; border-color:var(--ink-faint); border-radius:6px;}
+  html[data-theme="readable"] .slot h3{font-size:18px; color:var(--ink); letter-spacing:0.5px;}
+  html[data-theme="readable"] .slot.padactive{outline:3px solid var(--hot);}
+  html[data-theme="readable"] .slot.padactive h3{background:var(--hot); color:#111;}
+  html[data-theme="readable"] .slots{grid-template-columns:repeat(auto-fill,minmax(360px,1fr));}
+
+  html[data-theme="readable"] button, html[data-theme="readable"] select,
+  html[data-theme="readable"] input[type=text]{
+    background:var(--lcd-lit); box-shadow:none; border-radius:4px;
+    font-size:17px; text-transform:none; letter-spacing:0.2px; padding:7px 12px;
+  }
+  html[data-theme="readable"] button:hover{background:var(--lcd-deep); border-color:var(--hot);}
+  html[data-theme="readable"] button:active{transform:none; box-shadow:none;}
+  html[data-theme="readable"] button.primary{background:var(--hot); color:#111; border-color:var(--hot); font-weight:600;}
+  html[data-theme="readable"] button.primary:hover{background:#ffe27f;}
+  html[data-theme="readable"] button:disabled, html[data-theme="readable"] select:disabled,
+  html[data-theme="readable"] input:disabled{opacity:.55;}
+  html[data-theme="readable"] [role="slider"]:focus-visible, html[data-theme="readable"] [role="button"]:focus-visible,
+  html[data-theme="readable"] button:focus-visible{outline:3px solid var(--hot);}
+  html[data-theme="readable"] #mainToolbar button{min-height:44px;}
+  html[data-theme="readable"] .collapse{padding:0; width:30px; height:30px; line-height:26px;}
+
+  /* Knobs: labels were 8-10px caps; widen the knob so a 14px label still fits. */
+  html[data-theme="readable"] .knob{width:88px;}
+  html[data-theme="readable"] .knob .kl{font-size:15px; max-width:88px; color:var(--ink);
+    text-transform:none; letter-spacing:0.2px;}
+  html[data-theme="readable"] .knob .kv{font-size:17px; line-height:22px; min-height:22px;
+    color:var(--ink-bright); font-weight:600; font-variant-numeric:tabular-nums;}
+  html[data-theme="readable"] .mode-selector select{width:88px; height:24px; line-height:24px;
+    font-size:16px; padding:0 12px 0 0; background:transparent; border:0;}
+
+  /* Patch list. Row buttons are absolutely placed by index (see .strip .librow
+     button rules above), so the offsets and the name fade are redone for 26px. */
+  html[data-theme="readable"] .strip .librow{width:250px; border-color:var(--lcd-deep);}
+  html[data-theme="readable"] .librow .nm{font-size:17px;}
+  html[data-theme="readable"] .librow .num{font-size:15px; width:26px;}
+  html[data-theme="readable"] .librow.cur{background:var(--hot); color:#111;}
+  html[data-theme="readable"] .librow.cur .num{color:#111;}
+  html[data-theme="readable"] .librow button{padding:0; width:26px; height:26px; line-height:22px; font-size:15px;}
+  html[data-theme="readable"] .strip .librow button:nth-last-child(1){right:3px;}
+  html[data-theme="readable"] .strip .librow button:nth-last-child(2){right:31px;}
+  html[data-theme="readable"] .strip .librow button:nth-last-child(3){right:59px;}
+  html[data-theme="readable"] .strip .librow button:nth-last-child(4){right:87px;}
+  html[data-theme="readable"] .strip .librow:hover .nm{
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 118px),transparent calc(100% - 104px));
+            mask-image:linear-gradient(90deg,#000 calc(100% - 118px),transparent calc(100% - 104px));}
+
+  html[data-theme="readable"] .patch-display{font-size:24px; font-weight:600; letter-spacing:1px;}
+  html[data-theme="readable"] #log{font-family:Consolas,"Cascadia Mono",monospace; font-size:15px;}
+  html[data-theme="readable"] .dspmeter{font:600 15px/1 "Segoe UI",system-ui,sans-serif;}
+  html[data-theme="readable"] .dsp{font-size:17px; letter-spacing:1px;}
+  html[data-theme="readable"] #noticeBar, html[data-theme="readable"] #operationStatus{font-size:16px;}
+  html[data-theme="readable"] .slot-state, html[data-theme="readable"] .variant-label{font-size:15px;}
+
+  /* Drawers (FX library, NAM / Cab, support) */
+  html[data-theme="readable"] .drawer summary{font-size:20px;}
+  html[data-theme="readable"] .drawer [role="tab"][aria-selected="true"]{background:var(--hot); color:#111;}
+  html[data-theme="readable"] #fxRows .head, html[data-theme="readable"] #fxStockRows .head,
+  html[data-theme="readable"] #fxNamRows .head{font-size:15px; opacity:.85; text-transform:none;}
+  html[data-theme="readable"] .t3k-pick label, html[data-theme="readable"] .t3k-row label,
+  html[data-theme="readable"] .ident-fields label, html[data-theme="readable"] .nam-form label,
+  html[data-theme="readable"] .pack-head, html[data-theme="readable"] .pack-row,
+  html[data-theme="readable"] .t3k-credit, html[data-theme="readable"] .src-row .or,
+  html[data-theme="readable"] details.info>summary,
+  html[data-theme="readable"] details.info[open]>p{font-size:16px; opacity:1;}
+  html[data-theme="readable"] #supportDialog h2{text-transform:none;}
+  html[data-theme="readable"] #supportDialog .support-actions a{font-size:16px; text-transform:none; box-shadow:none;}
+  #zoomVal{min-width:3.2em; text-align:center;}
 </style>
 </head>
 <body>
@@ -450,10 +543,13 @@
   <button id="expsyx">Export .syx</button>
   <input aria-label="Import patch .syx" type="file" id="impsyx" accept=".syx" style="max-width:180px">
   <label class="hint" style="display:flex;gap:4px;align-items:center" title="Screen style. P4 = television white phosphor and P3 = amber terminal, both with CRT scanlines, glow and vignette (after AmberConsole). Remembered between sessions."><select id="theme" style="font:inherit">
+    <option value="readable">Readable (large)</option>
     <option value="lcd">LCD</option>
     <option value="p4">P4 television</option>
     <option value="p3">P3 amber</option>
   </select></label>
+  <span id="zoomwrap" style="display:inline-flex;gap:4px;align-items:center" title="Text and control size for this page. Remembered between sessions.">
+    <button id="zoomOut" aria-label="Smaller text">A−</button><span id="zoomVal" class="hint">100%</span><button id="zoomIn" aria-label="Larger text">A+</button></span>
   <label class="hint" id="motionwrap" style="display:none;gap:4px;align-items:center"
          title="The grain animates unless your system asks for reduced motion. Tick this to make it move anyway.">
     <input type="checkbox" id="grainmotion"> grain motion</label>
@@ -2530,7 +2626,27 @@ function setTheme(t){
   if(typeof patch!=="undefined" && patch) render();
 }
 $("theme").onchange=e=>setTheme(e.target.value);
-try{ setTheme(localStorage.getItem("ms70_theme")||"lcd"); }catch(_){ setTheme("lcd"); }
+try{ setTheme(localStorage.getItem("ms70_theme")||"readable"); }catch(_){ setTheme("readable"); }
+// Page zoom (fork addition). CSS zoom on <body> scales canvases and the fixed
+// notice bar too; knob drags use clientY deltas, so pointer math is unaffected.
+const ZOOMS=[0.9,1,1.15,1.3,1.5];
+let uiZoom=1;
+function setZoom(z){
+  if(!ZOOMS.includes(z)) z=1;
+  uiZoom=z;
+  document.documentElement.style.setProperty("--ui-zoom",String(z));
+  $("zoomVal").textContent=Math.round(z*100)+"%";
+  $("zoomOut").disabled=z===ZOOMS[0];
+  $("zoomIn").disabled=z===ZOOMS[ZOOMS.length-1];
+  try{ localStorage.setItem("ms70_zoom",String(z)); }catch(_){}
+}
+function stepZoom(d){
+  const i=Math.min(ZOOMS.length-1,Math.max(0,ZOOMS.indexOf(uiZoom)+d));
+  setZoom(ZOOMS[i]);
+}
+$("zoomOut").onclick=()=>stepZoom(-1);
+$("zoomIn").onclick=()=>stepZoom(1);
+try{ setZoom(parseFloat(localStorage.getItem("ms70_zoom"))||1); }catch(_){ setZoom(1); }
 $("connect").onclick=midiAction(connect);
 $("reread").onclick=midiAction(reread);
 $("trace").onchange=e=>{TRACE=e.target.checked;log("MIDI trace "+(TRACE?"ON":"off"));};
@@ -3918,6 +4034,7 @@ function setupNavigation(){
   const actions=document.createElement("div");actions.className="toolbar-actions";
   actions.appendChild(toolbar.querySelector('[aria-label="Pedal performance controls"]'));
   for(const id of ["openLibrary","openEffects","openNamCab","openSettings"])actions.appendChild($(id));
+  actions.appendChild($("zoomwrap"));  // fork addition: text size stays one click away
   toolbar.append(identity,actions);
   const selectLibrary=local=>{
     $("pedalPane").hidden=local;$("browserPane").hidden=!local;
