@@ -522,6 +522,24 @@
      active header. Light on dark headers, #666 on the yellow one. */
   .slot h3 .grip{color:var(--dim);}
   html[data-theme="readable"] .slot.padactive h3 .grip{color:#666;}
+
+  /* Slot effect dropdown: customizable select (Chrome/Edge 135+). Browsers
+     without it ignore the rule and keep the native list. */
+  html[data-theme="readable"] select.fxsel,
+  html[data-theme="readable"] select.fxsel::picker(select){appearance:base-select;}
+  html[data-theme="readable"] select.fxsel::picker(select){
+    background:var(--lcd-lit); color:var(--ink); border:2px solid var(--ink-faint);
+    border-radius:6px; max-height:70vh; padding:4px 0;}
+  html[data-theme="readable"] select.fxsel optgroup{font-weight:700; color:var(--hot); padding-top:6px;}
+  html[data-theme="readable"] select.fxsel option{font-weight:400; color:var(--ink); padding:4px 14px; font-size:17px;}
+  html[data-theme="readable"] select.fxsel option:hover,
+  html[data-theme="readable"] select.fxsel option:focus{background:var(--hot); color:#111; outline:none;}
+  html[data-theme="readable"] select.fxsel option:checked{font-weight:700;}
+  #fxPreview{position:fixed; inset:auto; margin:0; padding:10px; width:300px;
+    background:#000; color:var(--ink); border:2px solid var(--hot); border-radius:6px;
+    font:600 19px/1.3 "Segoe UI",system-ui,sans-serif; pointer-events:none;}
+  #fxPreview img{display:block; width:278px; height:139px; image-rendering:pixelated; margin-bottom:8px;}
+  #fxPreview .cat{font-weight:400; font-size:15px; color:var(--ink-soft);}
 </style>
 </head>
 <body>
@@ -2239,6 +2257,56 @@ function drawCover(cv,b64){
     for(let bit=0;bit<8;bit++) if(byte&(1<<(7-bit))) ctx.fillRect(xb*8+bit,y,1,1);
   }
 }
+// ---- Effect preview in the slot dropdown (fork addition, Readable theme) ----
+// With appearance:base-select the open list is real DOM, so hovering or
+// arrowing onto an effect shows its pedal-screen cover beside the list. The
+// <select> itself is untouched: value, onchange and MIDI paths are the same.
+// effectOptions() reruns on every render(), so covers are cached per theme.
+const coverCache=new Map();
+function coverURL(e){
+  const key=e.id+"|"+(document.documentElement.dataset.theme||"lcd");
+  if(!coverCache.has(key)){
+    const cv=document.createElement("canvas");cv.width=128;cv.height=64;
+    drawCover(cv,e.cover);coverCache.set(key,cv.toDataURL());
+  }
+  return coverCache.get(key);
+}
+// A manual popover so it lands in the top layer ABOVE the open picker; parented
+// to <html>, not <body>, so the A-/A+ body zoom doesn't skew its coordinates.
+const fxPreview=document.createElement("div");
+fxPreview.id="fxPreview";fxPreview.popover="manual";
+fxPreview.innerHTML='<img alt=""><div class="nm"></div><div class="cat"></div>';
+document.documentElement.appendChild(fxPreview);
+let fxPreviewSel=null;
+function pickerOpen(sel){ try{ return sel.matches(":open"); }catch(_){ return false; } }
+function hideFxPreview(){
+  fxPreviewSel=null;
+  if(fxPreview.matches(":popover-open")) fxPreview.hidePopover();
+}
+function watchFxPreview(){
+  if(!fxPreviewSel) return;
+  if(!pickerOpen(fxPreviewSel)){ hideFxPreview(); return; }
+  requestAnimationFrame(watchFxPreview);
+}
+function showFxPreview(opt){
+  if(document.documentElement.dataset.theme!=="readable") return;
+  const e=BYID[+opt.value], sel=opt.closest("select");
+  if(!e||!sel||!pickerOpen(sel)){ hideFxPreview(); return; }
+  fxPreview.querySelector("img").src=coverURL(e);
+  fxPreview.querySelector(".nm").textContent=e.name+(e.cover?"":"  (no image)");
+  fxPreview.querySelector(".cat").textContent=[e.category,e.credit].filter(Boolean).join(" · ");
+  if(!fxPreview.matches(":popover-open")) fxPreview.showPopover();
+  const r=opt.getBoundingClientRect(), W=fxPreview.offsetWidth, H=fxPreview.offsetHeight;
+  let x=r.right+12; if(x+W>innerWidth-8) x=Math.max(8,r.left-W-12);
+  const y=Math.min(Math.max(8,r.top+r.height/2-H/2),innerHeight-H-8);
+  fxPreview.style.left=x+"px"; fxPreview.style.top=y+"px";
+  if(fxPreviewSel!==sel){ fxPreviewSel=sel; requestAnimationFrame(watchFxPreview); }
+}
+for(const type of ["mouseover","focusin"])
+  document.addEventListener(type,ev=>{
+    const o=ev.target.closest&&ev.target.closest("select.fxsel option");
+    if(o) showFxPreview(o);
+  });
 function effectOptions(sel,unknownId,currentId){
   sel.innerHTML="";
   const mk=(v,t)=>{const o=document.createElement("option");o.value=v;o.textContent=t;return o;};
@@ -2532,6 +2600,7 @@ function render(){
       const t=ev.dataTransfer.getData("text/plain");
       if(t&&t[0]==="S") return slotSwap(+t.slice(1), s);});
     const sel=document.createElement("select");
+    sel.className="fxsel";
     sel.setAttribute("aria-label",`Slot ${s+1} effect`);
     effectOptions(sel, e && !(DB.probes||[]).some(p=>p.id===eid)?0:eid, eid); sel.value=eid;
     sel.onchange=midiAction(()=>setSlotEffect(s,BYID[+sel.value]));
