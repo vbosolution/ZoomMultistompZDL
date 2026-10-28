@@ -527,23 +527,54 @@
   .slot h3 .grip{color:var(--dim);}
   html[data-theme="readable"] .slot.padactive h3 .grip{color:#666;}
 
-  /* Slot effect dropdown: customizable select (Chrome/Edge 135+). Browsers
-     without it ignore the rule and keep the native list. */
-  html[data-theme="readable"] select.fxsel,
-  html[data-theme="readable"] select.fxsel::picker(select){appearance:base-select;}
-  html[data-theme="readable"] select.fxsel::picker(select){
-    background:var(--lcd-lit); color:var(--ink); border:2px solid var(--ink-faint);
-    border-radius:6px; max-height:70vh; padding:4px 0;}
-  html[data-theme="readable"] select.fxsel optgroup{font-weight:700; color:var(--hot); padding-top:6px;}
-  html[data-theme="readable"] select.fxsel option{font-weight:400; color:var(--ink); padding:4px 14px; font-size:17px;}
-  html[data-theme="readable"] select.fxsel option:hover,
-  html[data-theme="readable"] select.fxsel option:focus{background:var(--hot); color:#111; outline:none;}
-  html[data-theme="readable"] select.fxsel option:checked{font-weight:700;}
-  #fxPreview{position:fixed; inset:auto; margin:0; padding:10px; width:300px;
-    background:#000; color:var(--ink); border:2px solid var(--hot); border-radius:6px;
-    font:600 19px/1.3 "Segoe UI",system-ui,sans-serif; pointer-events:none;}
-  #fxPreview img{display:block; width:278px; height:139px; image-rendering:pixelated; margin-bottom:8px;}
-  #fxPreview .cat{font-weight:400; font-size:15px; color:var(--ink-soft);}
+  /* Effect picker (fork addition): in Readable the slot's <select> is replaced
+     by a button that opens a searchable list with covers. Other themes keep
+     the native dropdown. */
+  .fxpick{display:none;}
+  html[data-theme="readable"] select.fxsel{display:none;}
+  html[data-theme="readable"] .fxpick{display:flex; align-items:center; justify-content:space-between; gap:8px;
+    width:100%; min-height:40px; padding:6px 12px; text-align:left; font-size:17px;
+    background:var(--lcd-lit); color:var(--ink); border:2px solid var(--ink-faint); border-radius:6px; cursor:pointer;}
+  html[data-theme="readable"] .fxpick::after{content:"▾"; color:var(--hot);}
+  html[data-theme="readable"] .fxpick:hover{border-color:var(--hot);}
+  #fxPicker{zoom:var(--ui-zoom,1); width:min(760px,calc(94vw / var(--ui-zoom,1)));
+    height:min(960px,calc(86vh / var(--ui-zoom,1))); max-width:none; max-height:none;
+    padding:0; background:var(--lcd); color:var(--ink); border:2px solid var(--hot); border-radius:8px;
+    font:400 17px/1.3 "Segoe UI",system-ui,sans-serif;}
+  #fxPicker[open]{display:flex; flex-direction:column;}
+  #fxPicker::backdrop{background:rgba(0,0,0,.6);}
+  #fxPicker .fxp-head{display:flex; align-items:center; gap:8px; padding:10px 12px 6px;}
+  #fxPicker .fxp-title{flex:1; font-size:19px; color:var(--hot);}
+  #fxPicker button{font:inherit; text-transform:none; letter-spacing:normal; color:var(--ink); background:var(--lcd-lit); border:2px solid var(--ink-faint);
+    border-radius:6px; cursor:pointer;}
+  #fxPicker .fxp-x{width:40px; height:40px; font-size:18px;}
+  #fxPicker .fxp-q{margin:0 12px; padding:8px 12px; font:inherit; font-size:18px; color:var(--ink);
+    background:#000; border:2px solid var(--ink-faint); border-radius:6px;}
+  #fxPicker .fxp-q:focus{border-color:var(--hot); outline:none;}
+  #fxPicker .fxp-tabs{display:flex; gap:6px; padding:8px 12px 4px; overflow-x:auto; flex:none;}
+  #fxPicker .fxp-tabs button{padding:6px 12px; min-height:38px; white-space:nowrap; font-size:16px;}
+  #fxPicker .fxp-tabs button[aria-selected="true"]{background:var(--hot); color:#111; border-color:var(--hot); font-weight:700;}
+  #fxPicker .fxp-opts{display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px; padding:4px 12px 8px;
+    font-size:15px; color:var(--ink-soft);}
+  #fxPicker .fxp-opts label{display:inline-flex; align-items:center; gap:6px; cursor:pointer;}
+  #fxPicker .fxp-opts input{width:20px; height:20px; accent-color:var(--hot);}
+  #fxPicker .fxp-opts label.off{opacity:.45; cursor:default;}
+  #fxPicker .fxp-note{color:var(--ink-faint);}
+  #fxPicker .fxp-list{flex:1; overflow-y:auto; border-top:1px solid var(--lcd-deep); padding-bottom:8px;}
+  #fxPicker .fxp-grp{position:sticky; top:0; z-index:1; padding:8px 12px 4px; background:var(--lcd);
+    color:var(--hot); font-weight:700; font-size:15px;}
+  #fxPicker .fxp-row{display:grid; grid-template-columns:96px 1fr auto; align-items:center; gap:12px; width:100%;
+    padding:5px 12px; text-align:left; background:transparent; border:0; border-left:4px solid transparent; border-radius:0;}
+  #fxPicker .fxp-row img{width:96px; height:48px; image-rendering:pixelated; background:#000; border-radius:3px;}
+  #fxPicker .fxp-row .nm{font-size:18px;}
+  #fxPicker .fxp-row .fxp-sub{display:block; font-size:14px; color:var(--ink-soft);}
+  #fxPicker .fxp-row .dt{font-size:14px; color:var(--ink-faint); white-space:nowrap;}
+  #fxPicker .fxp-row.cur{border-left-color:var(--hot);}
+  #fxPicker .fxp-row.cur .nm{font-weight:700;}
+  #fxPicker .fxp-row:hover, #fxPicker .fxp-row.act{background:var(--hot); color:#111;}
+  #fxPicker .fxp-row:hover .fxp-sub, #fxPicker .fxp-row.act .fxp-sub,
+  #fxPicker .fxp-row:hover .dt, #fxPicker .fxp-row.act .dt{color:#333;}
+  #fxPicker .fxp-empty{padding:24px 12px; color:var(--ink-soft);}
 
   /* ---- Phone / touch (fork addition) ------------------------------------- */
   .swapbtn{display:none;}
@@ -587,6 +618,10 @@
     html[data-theme="readable"] .knobs{justify-content:space-around;}
     html[data-theme="readable"] #noticeBar{height:56px; padding:8px 10px; font-size:15px;}
     html[data-theme="readable"] #noticeText{max-height:40px;}
+    #fxPicker{zoom:1; width:100vw; height:100dvh; margin:0; border:0; border-radius:0;}
+    #fxPicker .fxp-row{grid-template-columns:80px 1fr auto; min-height:56px;}
+    #fxPicker .fxp-row img{width:80px; height:40px;}
+    #fxPicker .fxp-x{width:48px; height:44px;}
   }
 </style>
 </head>
@@ -2307,11 +2342,11 @@ function drawCover(cv,b64){
     for(let bit=0;bit<8;bit++) if(byte&(1<<(7-bit))) ctx.fillRect(xb*8+bit,y,1,1);
   }
 }
-// ---- Effect preview in the slot dropdown (fork addition, Readable theme) ----
-// With appearance:base-select the open list is real DOM, so hovering or
-// arrowing onto an effect shows its pedal-screen cover beside the list. The
-// <select> itself is untouched: value, onchange and MIDI paths are the same.
-// effectOptions() reruns on every render(), so covers are cached per theme.
+// ---- Effect picker (fork addition, Readable theme) ----
+// The slot's <select> stays the source of truth (options, value, onchange and
+// MIDI paths are the same); the picker only lists its options with covers,
+// search and tabs, then sets the value and fires "change".
+// render() rebuilds the options often, so covers are cached per theme.
 const coverCache=new Map();
 function coverURL(e){
   const key=e.id+"|"+(document.documentElement.dataset.theme||"lcd");
@@ -2321,42 +2356,142 @@ function coverURL(e){
   }
   return coverCache.get(key);
 }
-// A manual popover so it lands in the top layer ABOVE the open picker; parented
-// to <html>, not <body>, so the A-/A+ body zoom doesn't skew its coordinates.
-const fxPreview=document.createElement("div");
-fxPreview.id="fxPreview";fxPreview.popover="manual";
-fxPreview.innerHTML='<img alt=""><div class="nm"></div><div class="cat"></div>';
-document.documentElement.appendChild(fxPreview);
-let fxPreviewSel=null;
-function pickerOpen(sel){ try{ return sel.matches(":open"); }catch(_){ return false; } }
-function hideFxPreview(){
-  fxPreviewSel=null;
-  if(fxPreview.matches(":popover-open")) fxPreview.hidePopover();
+const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d;}catch{return d;}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}};
+// When each named capture/cab was first seen by this editor (stand-in for an
+// install date until the pedal's own file dates are decoded). Noted at load
+// and whenever the picker opens (a loader tab may have added one since).
+function seenKey(e){const i=e.capInfo;return i?(e.namSlot?"n"+e.namSlot+":"+i.shortName:"c"+e.cabSlot+":"+i.name):"";}
+function noteSeen(){
+  const m=lsGet("ms70_fxseen",{});let changed=false;
+  for(const e of DB.custom){const k=seenKey(e);if(k&&!m[k]){m[k]=Date.now();changed=true;}}
+  if(changed)lsSet("ms70_fxseen",m);
 }
-function watchFxPreview(){
-  if(!fxPreviewSel) return;
-  if(!pickerOpen(fxPreviewSel)){ hideFxPreview(); return; }
-  requestAnimationFrame(watchFxPreview);
+noteSeen();
+const fxDate=e=>e.pedalDate||lsGet("ms70_fxseen",{})[seenKey(e)]||0;
+const STOCK_IDS=new Set(DB.stock.map(e=>e.id));
+const fxKind=e=>!e?"custom":e.namSlot?"nam":e.cabSlot?"cab":STOCK_IDS.has(e.id)?"stock":"custom";
+const FXP_TABS=[["all","All"],["recent","Recent"],["nam","NAM"],["cab","Cab"],["custom","Custom"],["stock","Stock"]];
+// A modal <dialog> parented to <html> (like the A-/A+ zoom target's sibling) so
+// the body zoom doesn't double up; the dialog applies --ui-zoom itself.
+const fxPicker=document.createElement("dialog");
+fxPicker.id="fxPicker";fxPicker.setAttribute("aria-label","Choose effect");
+fxPicker.innerHTML='<div class="fxp-head"><b class="fxp-title"></b><button type="button" class="fxp-x" aria-label="Close">✕</button></div>'
+  +'<input type="search" class="fxp-q" placeholder="Search: name, NAM, cab, pack, file…" aria-label="Search effects" autocomplete="off" spellcheck="false">'
+  +'<div class="fxp-tabs" role="tablist"></div>'
+  +'<div class="fxp-opts"><label class="fxp-newl"><input type="checkbox" class="fxp-new"> Newest first</label>'
+  +'<label class="fxp-pedl"><input type="checkbox" class="fxp-ped"> On pedal only</label><span class="fxp-note"></span></div>'
+  +'<div class="fxp-list" role="listbox"></div>';
+document.documentElement.appendChild(fxPicker);
+const fxq=c=>fxPicker.querySelector(c);
+const fxp={sel:null,tab:lsGet("ms70_fxtab","all"),rows:[],act:-1,pedal:null};
+if(!FXP_TABS.some(t=>t[0]===fxp.tab))fxp.tab="all";
+fxq(".fxp-new").checked=!!lsGet("ms70_fxnewest",false);
+fxq(".fxp-ped").checked=!!lsGet("ms70_fxonpedal",false);
+// Effect IDs actually on the pedal, from the Effects panel's scan (fsFiles).
+// Zoom's own files are read only on demand (fsAllIds, one header each).
+async function fxpPedalSet(){
+  if(typeof fsFiles==="undefined"||!fsFiles)return null;
+  if(fxp.pedal&&fxp.pedal.files===fsFiles)return fxp.pedal.set;
+  if(fsFiles.files.some(f=>/\.ZDL$/i.test(f.name)&&f.info===undefined)){
+    fxq(".fxp-note").textContent="Reading effect IDs from the pedal…";
+    if(await midiAction(fsAllIds)()===false)return null;
+  }
+  const set=new Set(fsFiles.files.filter(f=>f.info).map(f=>f.info.gid+":"+f.info.fxid));
+  fxp.pedal={files:fsFiles,set};log("[FxPicker] pedal has "+set.size+" effect IDs");
+  return set;
 }
-function showFxPreview(opt){
-  if(document.documentElement.dataset.theme!=="readable") return;
-  const e=BYID[+opt.value], sel=opt.closest("select");
-  if(!e||!sel||!pickerOpen(sel)){ hideFxPreview(); return; }
-  fxPreview.querySelector("img").src=coverURL(e);
-  fxPreview.querySelector(".nm").textContent=e.name+(e.cover?"":"  (no image)");
-  fxPreview.querySelector(".cat").textContent=[e.category,e.credit].filter(Boolean).join(" · ");
-  if(!fxPreview.matches(":popover-open")) fxPreview.showPopover();
-  const r=opt.getBoundingClientRect(), W=fxPreview.offsetWidth, H=fxPreview.offsetHeight;
-  let x=r.right+12; if(x+W>innerWidth-8) x=Math.max(8,r.left-W-12);
-  const y=Math.min(Math.max(8,r.top+r.height/2-H/2),innerHeight-H-8);
-  fxPreview.style.left=x+"px"; fxPreview.style.top=y+"px";
-  if(fxPreviewSel!==sel){ fxPreviewSel=sel; requestAnimationFrame(watchFxPreview); }
+function fxpEntries(){
+  const out=[];let group="";
+  for(const n of fxp.sel.children){
+    const opts=n.tagName==="OPTGROUP"?n.children:[n];if(n.tagName==="OPTGROUP")group=n.label;
+    for(const o of opts){const id=+o.value,e=BYID[id];
+      out.push({id,e,label:o.textContent,group:n.tagName==="OPTGROUP"?group:"",kind:id?fxKind(e):"none",
+        full:e?capFull(e):"",date:e&&(e.namSlot||e.cabSlot)?fxDate(e):0});}
+  }
+  return out;
 }
-for(const type of ["mouseover","focusin"])
-  document.addEventListener(type,ev=>{
-    const o=ev.target.closest&&ev.target.closest("select.fxsel option");
-    if(o) showFxPreview(o);
-  });
+async function fxpRender(){
+  const all=fxpEntries(),cur=+fxp.sel.value,q=fxq(".fxp-q").value.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const gen=fxp.gen=(fxp.gen||0)+1;
+  const pedOn=fxq(".fxp-ped").checked,pedal=pedOn?await fxpPedalSet():null,note=fxq(".fxp-note");
+  if(gen!==fxp.gen||!fxp.sel)return;   // a newer render (typing) or the picker closed meanwhile
+  fxq(".fxp-pedl").classList.toggle("off",typeof fsFiles==="undefined"||!fsFiles);
+  note.textContent=pedOn&&!pedal?"Connect, then Effects → Scan, to filter by the pedal.":pedal?pedal.size+" effect IDs on the pedal":"";
+  const hit=r=>{if(pedal&&r.e&&!pedal.has(r.e.gid+":"+r.e.fxid))return false;
+    if(!q.length)return true;if(!r.e)return false;
+    // Word-start match: "nam" finds NAMLite-…, not Dy-nam-ics.
+    const words=[r.label,r.full,r.e.category,r.e.credit,r.group].join(" ").toLowerCase().split(/[^a-z0-9]+/);
+    return q.every(w=>words.some(x=>x.startsWith(w)));};
+  const shown=all.filter(hit);
+  const recent=lsGet("ms70_fxrecent",[]);
+  const inTab=(t,list)=>t==="all"?list:t==="recent"?recent.map(id=>list.find(r=>r.id===id)).filter(Boolean)
+    :list.filter(r=>r.kind===t);
+  const tabs=fxq(".fxp-tabs");tabs.textContent="";
+  for(const [t,lbl] of FXP_TABS){const b=document.createElement("button");b.type="button";b.setAttribute("role","tab");
+    b.setAttribute("aria-selected",String(t===fxp.tab));b.textContent=lbl+" ("+inTab(t,shown).length+")";
+    b.onclick=()=>{fxp.tab=t;lsSet("ms70_fxtab",t);fxpRender();};tabs.appendChild(b);}
+  const dated=fxp.tab==="nam"||fxp.tab==="cab";
+  fxq(".fxp-newl").hidden=!dated;
+  let rows=inTab(fxp.tab,shown);
+  if(dated&&fxq(".fxp-new").checked)rows=[...rows].sort((a,b)=>b.date-a.date);
+  const list=fxq(".fxp-list");list.textContent="";fxp.rows=[];fxp.act=-1;
+  let last=null;const grouped=fxp.tab!=="recent"&&!(dated&&fxq(".fxp-new").checked);
+  for(const r of rows){
+    if(grouped&&r.group&&r.group!==last){const h=document.createElement("div");h.className="fxp-grp";h.textContent=r.group;list.appendChild(h);}
+    last=r.group;
+    const b=document.createElement("button");b.type="button";b.className="fxp-row"+(r.id===cur?" cur":"");
+    b.setAttribute("role","option");b.setAttribute("aria-selected",String(r.id===cur));b.dataset.id=r.id;
+    const img=document.createElement("img");img.alt="";if(r.e)img.src=coverURL(r.e);
+    const t=document.createElement("span");const nm=document.createElement("span");nm.className="nm";
+    nm.textContent=r.id?r.label:"— Empty slot (no effect)";t.appendChild(nm);
+    // Custom effects all report category "Delay" (pedal group 8), so only stock shows it.
+    const sub=r.full||(r.e?[r.kind==="stock"?r.e.category:"",r.e.credit].filter(Boolean).join(" · "):"");
+    if(sub){const s=document.createElement("span");s.className="fxp-sub";s.textContent=sub;t.appendChild(s);}
+    const d=document.createElement("span");d.className="dt";
+    if(r.date){const x=new Date(r.date);d.textContent=(r.e.pedalDate?"":"seen ")+x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");}
+    b.append(img,t,d);b.onclick=()=>fxpPick(r.id);
+    list.appendChild(b);fxp.rows.push(b);
+  }
+  if(!rows.length){const z=document.createElement("div");z.className="fxp-empty";
+    z.textContent=fxp.tab==="recent"&&!q.length?"Nothing picked yet.":"No effect matches.";list.appendChild(z);}
+  const c=fxp.rows.findIndex(b=>+b.dataset.id===cur);
+  if(c>=0)fxp.rows[c].scrollIntoView({block:"center"});else list.scrollTop=0;
+}
+function fxpMove(d){
+  if(!fxp.rows.length)return;
+  if(fxp.act>=0)fxp.rows[fxp.act].classList.remove("act");
+  fxp.act=Math.max(0,Math.min(fxp.rows.length-1,fxp.act<0?(d>0?0:fxp.rows.length-1):fxp.act+d));
+  fxp.rows[fxp.act].classList.add("act");fxp.rows[fxp.act].scrollIntoView({block:"nearest"});
+}
+function fxpPick(id){
+  const sel=fxp.sel;fxPicker.close();
+  if(id){lsSet("ms70_fxrecent",[id,...lsGet("ms70_fxrecent",[]).filter(x=>x!==id)].slice(0,12));}
+  if(!sel||+sel.value===id)return;
+  log("[FxPicker] "+(sel.getAttribute("aria-label")||"slot")+" → "+(BYID[id]?BYID[id].name:"empty"));
+  sel.value=id;sel.dispatchEvent(new Event("change"));
+}
+function openFxPicker(sel,s){
+  fxp.sel=sel;noteSeen();
+  fxq(".fxp-title").textContent="Slot "+(s+1)+" — choose effect";
+  fxq(".fxp-q").value="";
+  fxPicker.showModal();fxpRender();
+  if(!matchMedia("(pointer:coarse)").matches)fxq(".fxp-q").focus();   // no surprise keyboard on phones
+  else fxq(".fxp-x").focus();
+}
+fxq(".fxp-x").onclick=()=>fxPicker.close();
+fxPicker.addEventListener("click",ev=>{   // backdrop: a click outside the dialog box
+  if(ev.target!==fxPicker)return;const r=fxPicker.getBoundingClientRect();
+  if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)fxPicker.close();});
+fxq(".fxp-q").addEventListener("input",()=>fxpRender());
+fxq(".fxp-new").onchange=ev=>{lsSet("ms70_fxnewest",ev.target.checked);fxpRender();};
+fxq(".fxp-ped").onchange=ev=>{lsSet("ms70_fxonpedal",ev.target.checked);fxpRender();};
+fxPicker.addEventListener("keydown",ev=>{
+  if(ev.key==="ArrowDown"||ev.key==="ArrowUp"){ev.preventDefault();fxpMove(ev.key==="ArrowDown"?1:-1);}
+  else if(ev.key==="Enter"&&ev.target.classList.contains("fxp-q")){ev.preventDefault();
+    const b=fxp.rows[fxp.act>=0?fxp.act:0];if(b)fxpPick(+b.dataset.id);}
+});
+fxPicker.addEventListener("close",()=>{fxp.sel=null;});
 // fork addition: the long name behind a NAM capture / cab (loader record), for search and tooltips.
 const capFull=e=>{const i=e.capInfo;if(!i)return "";
   return [i.pack?.title,i.capture&&i.capture!=="Custom NAM"?i.capture:"",i.sourceFile||i.source].filter(Boolean).join(" · ");};
@@ -2675,6 +2810,11 @@ function render(){
     effectOptions(sel, e && !(DB.probes||[]).some(p=>p.id===eid)?0:eid, eid); sel.value=eid;
     sel.onchange=midiAction(()=>setSlotEffect(s,BYID[+sel.value]));
     div.appendChild(sel);
+    const pb=document.createElement("button");   // fork addition: opens the effect picker (Readable)
+    pb.type="button";pb.className="fxpick";pb.textContent=sel.selectedOptions[0]?.textContent||"+ Add effect";
+    pb.setAttribute("aria-label",`Slot ${s+1} effect: ${pb.textContent}`);
+    pb.onclick=()=>openFxPicker(sel,s);
+    div.appendChild(pb);
     const vs=e&&(e.namSlot||e.cabSlot)&&variantSiblings(e);
     if(vs&&vs.list.length>1&&vs.at>=0)div.appendChild(variantBar(s,vs));
     if(eid){
@@ -3288,6 +3428,12 @@ async function fsList(){
     const end=d.indexOf(0,14), name=String.fromCharCode(...d.slice(14,end>14&&end<26?end:26));
     if(!name)break;
     files.push({name,size:d[29]+d[30]*128+d[31]*16384+d[32]*2097152+d[33]*268435456});
+    // fork addition, read-only probe: the undecoded bytes of a directory entry
+    // (may hold a FAT-style date). Logged for NAM/cab files plus a few others.
+    if(/^(NAM|C)\d/i.test(name)||files.length<=3)
+      log("[FileProbe] "+name+" | 5-13: "+Array.from(d.slice(5,14),b=>b.toString(16).padStart(2,"0")).join(" ")
+        +" | 26-28: "+Array.from(d.slice(26,29),b=>b.toString(16).padStart(2,"0")).join(" ")
+        +" | 34+: "+Array.from(d.slice(34),b=>b.toString(16).padStart(2,"0")).join(" "));
     r=await fsAsk([0x60,0x26,0,0,...fsName("*")]);
   }
   await fsClose();
