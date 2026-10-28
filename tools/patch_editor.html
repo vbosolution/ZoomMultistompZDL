@@ -983,6 +983,7 @@ function syncNamCaptureNames(){
  for(const e of DB.custom.filter(e=>e.namSlot)){
   const item=saved.find(x=>x&&x.slot===e.namSlot&&/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,7}$/.test(x.shortName));
   const short=item?.shortName||e.captureName;
+  e.capInfo=item||null;   // fork addition: full capture name for the effect picker
   const name=short?'NAMLite-'+short:'NAMLite — capture '+e.namSlot;
   if(e.name!==name||e.namNamed!==!!short){e.name=name;e.namNamed=!!short;changed=true;}
   const k3=e.params&&e.params[2];   // split captures: knob 3 sets the dry side's level
@@ -1001,6 +1002,7 @@ function syncNamCaptureNames(){
  for(const e of DB.custom.filter(e=>e.cabSlot)){
   const item=cabs.find(x=>x&&x.slot===e.cabSlot&&/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,7}$/.test(x.name));
   const short=item?.name||e.captureName;
+  e.capInfo=item||null;   // fork addition: the cab's record for the effect picker
   const name=short?'CabIR-'+short:'CabIR — slot '+e.cabSlot;
   if(e.name!==name||e.cabNamed!==!!short){e.name=name;e.cabNamed=!!short;changed=true;}
   const cover=(item&&COVER_BLOCKS.cab&&coverB64(COVER_BLOCKS.cab,item.name,item.icon))||NAM_BASE_COVERS.get(e.id);
@@ -2355,18 +2357,27 @@ for(const type of ["mouseover","focusin"])
     const o=ev.target.closest&&ev.target.closest("select.fxsel option");
     if(o) showFxPreview(o);
   });
+// fork addition: the long name behind a NAM capture / cab (loader record), for search and tooltips.
+const capFull=e=>{const i=e.capInfo;if(!i)return "";
+  return [i.pack?.title,i.capture&&i.capture!=="Custom NAM"?i.capture:"",i.sourceFile||i.source].filter(Boolean).join(" · ");};
 function effectOptions(sel,unknownId,currentId){
   sel.innerHTML="";
   const mk=(v,t)=>{const o=document.createElement("option");o.value=v;o.textContent=t;return o;};
   sel.appendChild(mk(0,"+ Add effect"));
   if(unknownId) sel.appendChild(mk(unknownId,BYID[unknownId]?BYID[unknownId].name:"unknown effect 0x"+unknownId.toString(16)));
-  const gC=document.createElement("optgroup");gC.label="★ Custom (this repo)";
   // Unnamed NAM capture / CabIR slots are reserved IDs, not effects you have:
   // list them only when this slot already uses one. Named ones come from the
   // loader page (this browser) or from files staged in dist/.
   const reserved=e=>(e.namSlot&&!e.namNamed)||(e.cabSlot&&!e.cabNamed);
-  for(const e of DB.custom) if(!e.credit&&!(reserved(e)&&e.id!==currentId)) gC.appendChild(mk(e.id,e.name));
-  sel.appendChild(gC);
+  // fork addition: own groups for NAM captures and cabs, then the other custom effects A-Z.
+  // (Custom effects all sit in pedal group 8 "Delay", so their category says nothing.)
+  const group=(label,list)=>{if(!list.length)return;const g=document.createElement("optgroup");g.label=label;
+    for(const e of list){const o=mk(e.id,e.name),full=capFull(e);if(full)o.title=full;g.appendChild(o);}sel.appendChild(g);};
+  const mine=DB.custom.filter(e=>!e.credit&&!(reserved(e)&&e.id!==currentId));
+  const byName=(a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true});
+  group("★ My NAM captures",mine.filter(e=>e.namSlot).sort(byName));
+  group("★ My cabs",mine.filter(e=>e.cabSlot).sort(byName));
+  group("★ Custom effects",mine.filter(e=>!e.namSlot&&!e.cabSlot).sort(byName));
   // Effects made by others (third-party packs in dist/): one group per maker, credited.
   const makers=new Map();for(const e of DB.custom) if(e.credit){if(!makers.has(e.credit))makers.set(e.credit,[]);makers.get(e.credit).push(e);}
   for(const [credit,list] of makers){const g=document.createElement("optgroup");g.label="\u2605 "+credit;for(const e of list)g.appendChild(mk(e.id,e.name));sel.appendChild(g);}
