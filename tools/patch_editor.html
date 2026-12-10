@@ -1012,12 +1012,21 @@ Promise.all([['nam','nam_template/multi.json'],['cab','cab_template/cab.json']].
  .then(()=>{if(syncNamCaptureNames())render();});
 // Names follow the browser's exported capture slots; IDs are reserved in DB.
 const NAM_BASE_COSTS=new Map(DB.custom.filter(e=>e.namSlot).map(e=>[e.namSlot,e.cost]));
+// fork addition: a capture/cab found on the pedal (e.pedalFile, set by
+// fsMarkPedalCaps after a scan) is listed even when this browser has no loader
+// record of it. Its name comes from the file name, which keeps only the first
+// letters, so the slot number is added to tell them apart.
+function pedalCapName(e){
+ const slot=e.namSlot||e.cabSlot,stem=e.pedalFile.replace(/\.ZDL$/i,'');
+ const short=stem.replace(new RegExp('^(NAM|C)0*'+slot,'i'),'');
+ return (short&&short!==stem?short:stem)+' (slot '+slot+')';
+}
 function syncNamCaptureNames(){
  let saved=[];try{saved=JSON.parse(localStorage.getItem('namlite-captures-v1')||'[]');}catch{}
  if(!Array.isArray(saved))saved=[];let changed=false;
  for(const e of DB.custom.filter(e=>e.namSlot)){
   const item=saved.find(x=>x&&x.slot===e.namSlot&&/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,7}$/.test(x.shortName));
-  const short=item?.shortName||e.captureName;
+  const short=item?.shortName||(e.pedalFile&&pedalCapName(e))||e.captureName;
   e.capInfo=item||null;   // fork addition: full capture name for the effect picker
   const name=short?'NAMLite-'+short:'NAMLite — capture '+e.namSlot;
   if(e.name!==name||e.namNamed!==!!short){e.name=name;e.namNamed=!!short;changed=true;}
@@ -1036,7 +1045,7 @@ function syncNamCaptureNames(){
  if(!Array.isArray(cabs))cabs=[];
  for(const e of DB.custom.filter(e=>e.cabSlot)){
   const item=cabs.find(x=>x&&x.slot===e.cabSlot&&/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,7}$/.test(x.name));
-  const short=item?.name||e.captureName;
+  const short=item?.name||(e.pedalFile&&pedalCapName(e))||e.captureName;
   e.capInfo=item||null;   // fork addition: the cab's record for the effect picker
   const name=short?'CabIR-'+short:'CabIR — slot '+e.cabSlot;
   if(e.name!==name||e.cabNamed!==!!short){e.name=name;e.cabNamed=!!short;changed=true;}
@@ -2454,7 +2463,9 @@ async function fxpRender(){
     list.appendChild(b);fxp.rows.push(b);
   }
   if(!rows.length){const z=document.createElement("div");z.className="fxp-empty";
-    z.textContent=fxp.tab==="recent"&&!q.length?"Nothing picked yet.":"No effect matches.";list.appendChild(z);}
+    z.textContent=fxp.tab==="recent"&&!q.length?"Nothing picked yet."
+      :dated&&!q.length&&(typeof fsFiles==="undefined"||!fsFiles)?"None known in this browser. Connect, then open NAM / Cab to read them from the pedal."
+      :"No effect matches.";list.appendChild(z);}
   const c=fxp.rows.findIndex(b=>+b.dataset.id===cur);
   if(c>=0)fxp.rows[c].scrollIntoView({block:"center"});else list.scrollTop=0;
 }
@@ -2493,7 +2504,7 @@ fxPicker.addEventListener("keydown",ev=>{
 });
 fxPicker.addEventListener("close",()=>{fxp.sel=null;});
 // fork addition: the long name behind a NAM capture / cab (loader record), for search and tooltips.
-const capFull=e=>{const i=e.capInfo;if(!i)return "";
+const capFull=e=>{const i=e.capInfo;if(!i)return e.pedalFile||"";
   return [i.pack?.title,i.capture&&i.capture!=="Custom NAM"?i.capture:"",i.sourceFile||i.source].filter(Boolean).join(" · ");};
 function effectOptions(sel,unknownId,currentId){
   sel.innerHTML="";
@@ -2723,7 +2734,7 @@ async function setSlotEffect(s,ne,{keepParams=false}={}){
   await materialize();
   log("wrote patch to buffer — effect set to "+(ne?ne.name:"empty"));
   const nid=f[1]>>>0;
-  if(nid && !seenOnPedal.has(nid) && library.filter(Boolean).length>0){
+  if(nid && !seenOnPedal.has(nid) && !ne?.pedalFile && library.filter(Boolean).length>0){
     log(`"${ne?ne.name:"?"}" has not appeared in any patch on this pedal. The list `
        +`here is the full catalogue from every MS/G1/B1 model, not what is `
        +`installed on YOUR unit — if Effect Manager has not written it, the slot `
@@ -3684,7 +3695,20 @@ function fsCaptures(){
     return {f,nam,slot};
   }).filter(c=>c.slot).sort((a,b)=>b.nam-a.nam||a.slot-b.slot);
 }
+// fork addition: note which capture/cab slots the pedal really has, for the effect list.
+function fsMarkPedalCaps(){
+  if(!fsFiles)return false;
+  const caps=fsCaptures();let changed=false;
+  for(const e of DB.custom){
+    if(!e.namSlot&&!e.cabSlot)continue;
+    const c=caps.find(c=>c.nam?c.slot===e.namSlot:c.slot===e.cabSlot),file=c?c.f.name:"";
+    if((e.pedalFile||"")!==file){e.pedalFile=file;changed=true;}
+  }
+  if(changed)log("[FxPicker] on the pedal: "+caps.filter(c=>c.nam).length+" NAM, "+caps.filter(c=>!c.nam).length+" cabs");
+  return changed;
+}
 function fsRenderNam(){
+  if(fsMarkPedalCaps()){syncNamCaptureNames();render();}
   const rows=$("fxNamRows");rows.textContent="";
   const caps=fsCaptures(),reg=NAMLoader.readRegistry(localStorage),bank=CabLoader.readCabs(localStorage);
   if(fsFiles&&caps.length){
