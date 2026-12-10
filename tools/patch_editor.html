@@ -2393,22 +2393,32 @@ fxPicker.innerHTML='<div class="fxp-head"><b class="fxp-title"></b><button type=
   +'<div class="fxp-list" role="listbox"></div>';
 document.documentElement.appendChild(fxPicker);
 const fxq=c=>fxPicker.querySelector(c);
-const fxp={sel:null,tab:lsGet("ms70_fxtab","all"),rows:[],act:-1,pedal:null};
+const fxp={sel:null,tab:lsGet("ms70_fxtab","all"),rows:[],act:-1,reading:null};
 if(!FXP_TABS.some(t=>t[0]===fxp.tab))fxp.tab="all";
 fxq(".fxp-new").checked=!!lsGet("ms70_fxnewest",false);
 fxq(".fxp-ped").checked=!!lsGet("ms70_fxonpedal",false);
-// Effect IDs actually on the pedal, from the Effects panel's scan (fsFiles).
-// Zoom's own files are read only on demand (fsAllIds, one header each).
-async function fxpPedalSet(){
+// Effect IDs known to be on the pedal, from the Effects panel's scan (fsFiles).
+// The scan reads our own files' IDs, so captures and cabs can be filtered at
+// once; Zoom's files (left: how many are unread) are read in the background,
+// only while the open tab needs them, and a pick interrupts that.
+function fxpPedalSet(){
   if(typeof fsFiles==="undefined"||!fsFiles)return null;
-  if(fxp.pedal&&fxp.pedal.files===fsFiles)return fxp.pedal.set;
-  if(fsFiles.files.some(f=>/\.ZDL$/i.test(f.name)&&f.info===undefined)){
-    fxq(".fxp-note").textContent="Reading effect IDs from the pedal…";
-    if(await midiAction(fsAllIds)()===false)return null;
-  }
-  const set=new Set(fsFiles.files.filter(f=>f.info).map(f=>f.info.gid+":"+f.info.fxid));
-  fxp.pedal={files:fsFiles,set};log("[FxPicker] pedal has "+set.size+" effect IDs");
-  return set;
+  const zdl=fsFiles.files.filter(f=>/\.ZDL$/i.test(f.name));
+  return {set:new Set(zdl.filter(f=>f.info).map(f=>f.info.gid+":"+f.info.fxid)),left:zdl.filter(f=>f.info===undefined).length};
+}
+const fxpWantIds=()=>fxPicker.open&&fxq(".fxp-ped").checked&&fxp.tab!=="nam"&&fxp.tab!=="cab";
+async function fxpReadIds(){
+  if(fxp.reading||!midiOut||!fxpWantIds())return;
+  fxp.reading=midiAction(async()=>{
+    const rest=fsFiles.files.filter(f=>/\.ZDL$/i.test(f.name)&&f.info===undefined);
+    for(const [i,f] of rest.entries()){
+      if(!fxpWantIds())break;
+      fxq(".fxp-note").textContent="Checking Zoom's effects on the pedal: "+(i+1)+" of "+rest.length+"…";
+      f.info=await fsHead(f);
+    }
+  })();
+  const ok=await fxp.reading;fxp.reading=null;
+  if(fxPicker.open&&fxp.sel)fxpRender({keep:true,read:ok!==false});   // no retry loop after a failure
 }
 function fxpEntries(){
   const out=[];let group="";
@@ -2420,14 +2430,14 @@ function fxpEntries(){
   }
   return out;
 }
-async function fxpRender(){
+function fxpRender({keep=false,read=true}={}){
   const all=fxpEntries(),cur=+fxp.sel.value,q=fxq(".fxp-q").value.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
-  const gen=fxp.gen=(fxp.gen||0)+1;
-  const pedOn=fxq(".fxp-ped").checked,pedal=pedOn?await fxpPedalSet():null,note=fxq(".fxp-note");
-  if(gen!==fxp.gen||!fxp.sel)return;   // a newer render (typing) or the picker closed meanwhile
+  const pedOn=fxq(".fxp-ped").checked,pedal=pedOn?fxpPedalSet():null,note=fxq(".fxp-note");
   fxq(".fxp-pedl").classList.toggle("off",typeof fsFiles==="undefined"||!fsFiles);
-  note.textContent=pedOn&&!pedal?"Connect, then Effects → Read the pedal, to filter by the pedal.":pedal?pedal.size+" effect IDs on the pedal":"";
-  const hit=r=>{if(pedal&&r.e&&!pedal.has(r.e.gid+":"+r.e.fxid))return false;
+  note.textContent=pedOn&&!pedal?"Connect, then Effects → Read the pedal, to filter by the pedal.":pedal?pedal.left?"":pedal.set.size+" effects on the pedal":"";
+  if(pedal&&pedal.left&&read)fxpReadIds();
+  const hit=r=>{   // until Zoom's files are read, only captures and cabs can be ruled out
+    if(pedal&&r.e&&(!pedal.left||r.kind==="nam"||r.kind==="cab")&&!pedal.set.has(r.e.gid+":"+r.e.fxid))return false;
     if(!q.length)return true;if(!r.e)return false;
     // Word-start match: "nam" finds NAMLite-…, not Dy-nam-ics.
     const words=[r.label,r.full,r.e.category,r.e.credit,r.group].join(" ").toLowerCase().split(/[^a-z0-9]+/);
@@ -2444,7 +2454,7 @@ async function fxpRender(){
   fxq(".fxp-newl").hidden=!dated;
   let rows=inTab(fxp.tab,shown);
   if(dated&&fxq(".fxp-new").checked)rows=[...rows].sort((a,b)=>b.date-a.date);
-  const list=fxq(".fxp-list");list.textContent="";fxp.rows=[];fxp.act=-1;
+  const list=fxq(".fxp-list"),top=list.scrollTop;list.textContent="";fxp.rows=[];fxp.act=-1;
   let last=null;const grouped=fxp.tab!=="recent"&&!(dated&&fxq(".fxp-new").checked);
   for(const r of rows){
     if(grouped&&r.group&&r.group!==last){const h=document.createElement("div");h.className="fxp-grp";h.textContent=r.group;list.appendChild(h);}
@@ -2467,7 +2477,7 @@ async function fxpRender(){
       :dated&&!q.length&&(typeof fsFiles==="undefined"||!fsFiles)?"None known in this browser. Connect, then Effects → Read the pedal."
       :"No effect matches.";list.appendChild(z);}
   const c=fxp.rows.findIndex(b=>+b.dataset.id===cur);
-  if(c>=0)fxp.rows[c].scrollIntoView({block:"center"});else list.scrollTop=0;
+  if(keep)list.scrollTop=top;else if(c>=0)fxp.rows[c].scrollIntoView({block:"center"});else list.scrollTop=0;
 }
 function fxpMove(d){
   if(!fxp.rows.length)return;
@@ -2475,8 +2485,9 @@ function fxpMove(d){
   fxp.act=Math.max(0,Math.min(fxp.rows.length-1,fxp.act<0?(d>0?0:fxp.rows.length-1):fxp.act+d));
   fxp.rows[fxp.act].classList.add("act");fxp.rows[fxp.act].scrollIntoView({block:"nearest"});
 }
-function fxpPick(id){
+async function fxpPick(id){
   const sel=fxp.sel;fxPicker.close();
+  if(fxp.reading)await fxp.reading;   // stops after the file being read; the slot change needs the MIDI line
   if(id){lsSet("ms70_fxrecent",[id,...lsGet("ms70_fxrecent",[]).filter(x=>x!==id)].slice(0,12));}
   if(!sel||+sel.value===id)return;
   log("[FxPicker] "+(sel.getAttribute("aria-label")||"slot")+" → "+(BYID[id]?BYID[id].name:"empty"));
