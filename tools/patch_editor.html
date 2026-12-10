@@ -2426,7 +2426,7 @@ async function fxpRender(){
   const pedOn=fxq(".fxp-ped").checked,pedal=pedOn?await fxpPedalSet():null,note=fxq(".fxp-note");
   if(gen!==fxp.gen||!fxp.sel)return;   // a newer render (typing) or the picker closed meanwhile
   fxq(".fxp-pedl").classList.toggle("off",typeof fsFiles==="undefined"||!fsFiles);
-  note.textContent=pedOn&&!pedal?"Connect, then Effects → Scan, to filter by the pedal.":pedal?pedal.size+" effect IDs on the pedal":"";
+  note.textContent=pedOn&&!pedal?"Connect, then Effects → Read the pedal, to filter by the pedal.":pedal?pedal.size+" effect IDs on the pedal":"";
   const hit=r=>{if(pedal&&r.e&&!pedal.has(r.e.gid+":"+r.e.fxid))return false;
     if(!q.length)return true;if(!r.e)return false;
     // Word-start match: "nam" finds NAMLite-…, not Dy-nam-ics.
@@ -2464,7 +2464,7 @@ async function fxpRender(){
   }
   if(!rows.length){const z=document.createElement("div");z.className="fxp-empty";
     z.textContent=fxp.tab==="recent"&&!q.length?"Nothing picked yet."
-      :dated&&!q.length&&(typeof fsFiles==="undefined"||!fsFiles)?"None known in this browser. Connect, then open NAM / Cab to read them from the pedal."
+      :dated&&!q.length&&(typeof fsFiles==="undefined"||!fsFiles)?"None known in this browser. Connect, then Effects → Read the pedal."
       :"No effect matches.";list.appendChild(z);}
   const c=fxp.rows.findIndex(b=>+b.dataset.id===cur);
   if(c>=0)fxp.rows[c].scrollIntoView({block:"center"});else list.scrollTop=0;
