@@ -1067,7 +1067,7 @@ function loadPedalCaps(){
  for(const e of DB.custom){
   if(!e.namSlot&&!e.cabSlot)continue;
   const f=m[e.namSlot?'n'+e.namSlot:'c'+e.cabSlot];
-  e.pedalFile=typeof f==='string'&&/^(NAM|C)\d[^.]*\.ZDL$/i.test(f)?f:'';
+  e.pedalFile=typeof f==='string'&&/^[^.]{1,12}\.ZDL$/i.test(f)?f:'';
  }
 }
 loadPedalCaps();
@@ -3627,7 +3627,9 @@ async function fsScan(){
   fsSay("Reading the file list…");
   const files=await fsList();
   // Versions of our effects and loader files only; Zoom's effects are read when an install needs their IDs.
-  const ours=files.filter(f=>fsMaybeOurs(f.name));
+  // fork addition: captures and cabs may have been renamed (petrucci.ZDL), so every file
+  // big enough to be one (cabs ~15 KB, captures 18 KB and up) is checked by its effect ID.
+  const ours=files.filter(f=>fsMaybeOurs(f.name)||(/\.ZDL$/i.test(f.name)&&f.size>=14000));
   fsSay(files.length+" files. Reading our effects' versions…");
   for(const [i,f] of ours.entries()){
     if(i%10===0)$("fxStatus").textContent="Reading our effects' versions: "+(i+1)+" of "+ours.length+"…";
@@ -3748,9 +3750,10 @@ const namSlotOf=fxid=>fxid>=900&&fxid<=907?fxid-899:fxid>=950&&fxid<=957?fxid-94
 const cabSlotOf=fxid=>fxid>=930&&fxid<=945?fxid-929:fxid>=700&&fxid<=899?fxid-683:0;
 function fsCaptures(){
   if(!fsFiles)return [];
-  return fsFiles.files.filter(f=>f.info&&f.info.gid===8&&/^(NAM|C)\d/i.test(f.name)).map(f=>{
-    const nam=/^NAM/i.test(f.name),slot=nam?namSlotOf(f.info.fxid):cabSlotOf(f.info.fxid);
-    return {f,nam,slot};
+  // By effect ID, not file name: a renamed capture is still that slot's capture.
+  return fsFiles.files.filter(f=>f.info&&f.info.gid===8).map(f=>{
+    const n=namSlotOf(f.info.fxid);
+    return {f,nam:n>0,slot:n||cabSlotOf(f.info.fxid)};
   }).filter(c=>c.slot).sort((a,b)=>b.nam-a.nam||a.slot-b.slot);
 }
 // fork addition: note which capture/cab slots the pedal really has, for the effect list.
@@ -3781,7 +3784,7 @@ function fsRenderNam(){
       const e=nam?reg.find(x=>x.slot===slot):bank.find(x=>x.slot===slot);
       const shown=e?(nam?NAMLoader.pedalName(e.shortName):CabLoader.pedalName(e.name))+" · ":"";
       for(const t of [shown+f.name,(nam?"capture ":"cab ")+slot,f.info.version]){const c=document.createElement("div");c.textContent=t;rows.appendChild(c);}
-      const acts=document.createElement("div");acts.className="acts";const b=document.createElement("button");b.type="button";b.textContent="Remove";b.onclick=midiAction(()=>fsRemove(f.name));acts.appendChild(b);rows.appendChild(acts);
+      const acts=document.createElement("div");acts.className="acts";const b=document.createElement("button");b.type="button";b.textContent="Remove";b.onclick=midiAction(()=>fsRemove(f.name));if(fsOurs(f.name,f.info))acts.appendChild(b);rows.appendChild(acts);
     }
   }
   fsNamSlots();fsCabSlots();

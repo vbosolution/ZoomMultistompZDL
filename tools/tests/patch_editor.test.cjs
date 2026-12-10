@@ -283,5 +283,9 @@ test('captures and cabs found on the pedal are named without a loader record, an
  // a page reload keeps the last read; an unreadable header keeps the cab, a missing file drops it
  c9.pedalFile='';c.fsFiles=null;c.loadPedalCaps();c.syncNamCaptureNames();assert.equal(c9.name,'CabIR-DEATH (slot 9)');assert(!c8.cabNamed);
  assert.equal(scan([{name:'C09DEATH.ZDL',info:null}]),false);assert(c9.cabNamed);
+ // renamed files are known by effect ID; a stock effect is not taken for one
+ assert.equal(scan([f('PETRUCCI.ZDL',953),f('mycab.ZDL',934),f('C09DEATH.ZDL',938),f('NAMEDFX.ZDL',384)]),true);
+ assert.equal(n12.name,'NAMLite-PETRUCCI (slot 12)');assert.equal(c5.name,'CabIR-mycab (slot 5)');assert(!n3.namNamed);
+ n12.pedalFile='';c.loadPedalCaps();assert.equal(n12.pedalFile,'PETRUCCI.ZDL');
  assert.equal(scan([]),true);assert(!c9.cabNamed);c.loadPedalCaps();assert.equal(c9.pedalFile,'');
 });
