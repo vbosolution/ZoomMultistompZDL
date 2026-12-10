@@ -554,6 +554,11 @@
   #fxPicker .fxp-tabs{display:flex; gap:6px; padding:8px 12px 4px; overflow-x:auto; flex:none;}
   #fxPicker .fxp-tabs button{padding:6px 12px; min-height:38px; white-space:nowrap; font-size:16px;}
   #fxPicker .fxp-tabs button[aria-selected="true"]{background:var(--hot); color:#111; border-color:var(--hot); font-weight:700;}
+  #fxPicker .fxp-types{display:flex; flex-wrap:wrap; gap:6px; padding:4px 12px; flex:none;}
+  #fxPicker .fxp-types[hidden]{display:none;}
+  #fxPicker .fxp-types button{padding:3px 11px; min-height:32px; white-space:nowrap; font-size:15px; border-radius:16px;}
+  #fxPicker .fxp-types button[aria-pressed="true"]{background:var(--hot); color:#111; border-color:var(--hot); font-weight:700;}
+  @media (max-width:640px){#fxPicker .fxp-types{flex-wrap:nowrap; overflow-x:auto;} #fxPicker .fxp-types button{flex:none; min-height:44px; border-radius:22px;}}
   #fxPicker .fxp-opts{display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px; padding:4px 12px 8px;
     font-size:15px; color:var(--ink-soft);}
   #fxPicker .fxp-opts label{display:inline-flex; align-items:center; gap:6px; cursor:pointer;}
@@ -2381,6 +2386,21 @@ const fxDate=e=>e.pedalDate||lsGet("ms70_fxseen",{})[seenKey(e)]||0;
 const STOCK_IDS=new Set(DB.stock.map(e=>e.id));
 const fxKind=e=>!e?"custom":e.namSlot?"nam":e.cabSlot?"cab":STOCK_IDS.has(e.id)?"stock":"custom";
 const FXP_TABS=[["all","All"],["recent","Recent"],["nam","NAM"],["cab","Cab"],["custom","Custom"],["stock","Stock"]];
+// What an effect is, for the picker's type buttons. Stock: from the pedal group
+// (some groups have no name in the DB). Custom effects all sit in group 8
+// "Delay", so theirs comes from the descriptions in README.md.
+const FX_TYPES=[["drive","Drive"],["amp","Amp"],["dyn","Comp / Gate"],["filter","Filter / EQ"],["wah","Pedal wah / pitch"],["mod","Mod / Pitch"],
+  ["delay","Delay"],["reverb","Reverb"],["sfx","Synth / SFX"],["bdrive","Bass drive / pre"],["bamp","Bass amp"],["tool","Looper / Visual"]];
+const FX_TYPE_LABEL=Object.fromEntries(FX_TYPES);
+const STOCK_TYPE={Drive:"drive",Amp:"amp",Dynamics:"dyn",Filter:"filter",gid11:"wah",Modulation:"mod",Delay:"delay",Reverb:"reverb",SFX:"sfx",
+  gid12:"bdrive",gid20:"bdrive",gid13:"bdrive",gid22:"bdrive",Pedal:"bamp"};
+const CUSTOM_TYPE={};
+for(const [type,names] of Object.entries({
+  drive:"Dustbox WaveFold DirtBox Oxide Tonic",amp:"Scorch NAMLite",filter:"Flower SyncEQ",mod:"Sweep DualShft Klang EuGate Breather",
+  delay:"Mangle Dissolve Hydra Spiral Spool GridDly",reverb:"Rooms Galactic",
+  sfx:"Microlm Shatter Arrakis Corrupt GenLoss Howl Taffy Stasis Rewire Gyre Choral DubSiren S.GN_L Scrub",
+  tool:"Loop Scope Spectrum Ring Skull"}))for(const n of names.split(" "))CUSTOM_TYPE[n]=type;
+const fxType=e=>!e||e.cabSlot?"":e.namSlot?"amp":STOCK_IDS.has(e.id)?STOCK_TYPE[e.category]||"":CUSTOM_TYPE[e.name.replace(/ \(old.*$/,"")]||"";
 // A modal <dialog> parented to <html> (like the A-/A+ zoom target's sibling) so
 // the body zoom doesn't double up; the dialog applies --ui-zoom itself.
 const fxPicker=document.createElement("dialog");
@@ -2388,12 +2408,13 @@ fxPicker.id="fxPicker";fxPicker.setAttribute("aria-label","Choose effect");
 fxPicker.innerHTML='<div class="fxp-head"><b class="fxp-title"></b><button type="button" class="fxp-x" aria-label="Close">✕</button></div>'
   +'<input type="search" class="fxp-q" placeholder="Search: name, NAM, cab, pack, file…" aria-label="Search effects" autocomplete="off" spellcheck="false">'
   +'<div class="fxp-tabs" role="tablist"></div>'
+  +'<div class="fxp-types" role="group" aria-label="Effect type"></div>'
   +'<div class="fxp-opts"><label class="fxp-newl"><input type="checkbox" class="fxp-new"> Newest first</label>'
   +'<label class="fxp-pedl"><input type="checkbox" class="fxp-ped"> On pedal only</label><span class="fxp-note"></span></div>'
   +'<div class="fxp-list" role="listbox"></div>';
 document.documentElement.appendChild(fxPicker);
 const fxq=c=>fxPicker.querySelector(c);
-const fxp={sel:null,tab:lsGet("ms70_fxtab","all"),rows:[],act:-1,reading:null};
+const fxp={sel:null,tab:lsGet("ms70_fxtab","all"),rows:[],act:-1,reading:null,type:""};
 if(!FXP_TABS.some(t=>t[0]===fxp.tab))fxp.tab="all";
 fxq(".fxp-new").checked=!!lsGet("ms70_fxnewest",false);
 fxq(".fxp-ped").checked=!!lsGet("ms70_fxonpedal",false);
@@ -2425,7 +2446,8 @@ function fxpEntries(){
   for(const n of fxp.sel.children){
     const opts=n.tagName==="OPTGROUP"?n.children:[n];if(n.tagName==="OPTGROUP")group=n.label;
     for(const o of opts){const id=+o.value,e=BYID[id];
-      out.push({id,e,label:o.textContent,group:n.tagName==="OPTGROUP"?group:"",kind:id?fxKind(e):"none",
+      out.push({id,e,label:o.textContent,kind:id?fxKind(e):"none",type:fxType(e),
+        group:n.tagName!=="OPTGROUP"?"":id&&fxKind(e)==="stock"&&fxType(e)?"Stock · "+FX_TYPE_LABEL[fxType(e)]:group,
         full:e?capFull(e):"",date:e&&(e.namSlot||e.cabSlot)?fxDate(e):0});}
   }
   return out;
@@ -2440,7 +2462,7 @@ function fxpRender({keep=false,read=true}={}){
     if(pedal&&r.e&&(!pedal.left||r.kind==="nam"||r.kind==="cab")&&!pedal.set.has(r.e.gid+":"+r.e.fxid))return false;
     if(!q.length)return true;if(!r.e)return false;
     // Word-start match: "nam" finds NAMLite-…, not Dy-nam-ics.
-    const words=[r.label,r.full,r.e.category,r.e.credit,r.group].join(" ").toLowerCase().split(/[^a-z0-9]+/);
+    const words=[r.label,r.full,FX_TYPE_LABEL[r.type],r.kind==="stock"?r.e.category:"",r.e.credit,r.group].join(" ").toLowerCase().split(/[^a-z0-9]+/);
     return q.every(w=>words.some(x=>x.startsWith(w)));};
   const shown=all.filter(hit);
   const recent=lsGet("ms70_fxrecent",[]);
@@ -2453,6 +2475,18 @@ function fxpRender({keep=false,read=true}={}){
   const dated=fxp.tab==="nam"||fxp.tab==="cab";
   fxq(".fxp-newl").hidden=!dated;
   let rows=inTab(fxp.tab,shown);
+  // Type buttons: those with something to show in this tab; pressing one again clears it.
+  const types=fxq(".fxp-types"),typed=["all","custom","stock"].includes(fxp.tab);
+  const left=types.scrollLeft;types.hidden=!typed;types.textContent="";
+  if(typed){
+    const inT=rows;
+    for(const [k,lbl] of [["","All types"],...FX_TYPES]){
+      const n=inT.filter(r=>r.type===k).length;if(k&&!n&&fxp.type!==k)continue;
+      const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",String(fxp.type===k));
+      b.textContent=k?lbl+" ("+n+")":lbl;b.onclick=()=>{fxp.type=fxp.type===k?"":k;fxpRender();};types.appendChild(b);}
+    types.scrollLeft=left;   // phones: the row scrolls sideways
+    if(fxp.type)rows=inT.filter(r=>r.type===fxp.type);
+  }
   if(dated&&fxq(".fxp-new").checked)rows=[...rows].sort((a,b)=>b.date-a.date);
   const list=fxq(".fxp-list"),top=list.scrollTop;list.textContent="";fxp.rows=[];fxp.act=-1;
   let last=null;const grouped=fxp.tab!=="recent"&&!(dated&&fxq(".fxp-new").checked);
@@ -2464,8 +2498,8 @@ function fxpRender({keep=false,read=true}={}){
     const img=document.createElement("img");img.alt="";if(r.e)img.src=coverURL(r.e);
     const t=document.createElement("span");const nm=document.createElement("span");nm.className="nm";
     nm.textContent=r.id?r.label:"— Empty slot (no effect)";t.appendChild(nm);
-    // Custom effects all report category "Delay" (pedal group 8), so only stock shows it.
-    const sub=r.full||(r.e?[r.kind==="stock"?r.e.category:"",r.e.credit].filter(Boolean).join(" · "):"");
+    // The unnamed pedal groups repeat the same effects (guitar/bass models): show which group.
+    const sub=r.full||(r.e?[FX_TYPE_LABEL[r.type],/^gid/.test(r.e.category)?"group "+r.e.category.slice(3):"",r.e.credit].filter(Boolean).join(" · "):"");
     if(sub){const s=document.createElement("span");s.className="fxp-sub";s.textContent=sub;t.appendChild(s);}
     const d=document.createElement("span");d.className="dt";
     if(r.date){const x=new Date(r.date);d.textContent=(r.e.pedalDate?"":"seen ")+x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");}
@@ -2475,6 +2509,7 @@ function fxpRender({keep=false,read=true}={}){
   if(!rows.length){const z=document.createElement("div");z.className="fxp-empty";
     z.textContent=fxp.tab==="recent"&&!q.length?"Nothing picked yet."
       :dated&&!q.length&&(typeof fsFiles==="undefined"||!fsFiles)?"None known in this browser. Connect, then Effects → Read the pedal."
+      :typed&&fxp.type?"No effect matches in "+FX_TYPE_LABEL[fxp.type]+". Choose All types to look everywhere."
       :"No effect matches.";list.appendChild(z);}
   const c=fxp.rows.findIndex(b=>+b.dataset.id===cur);
   if(keep)list.scrollTop=top;else if(c>=0)fxp.rows[c].scrollIntoView({block:"center"});else list.scrollTop=0;
@@ -2494,7 +2529,7 @@ async function fxpPick(id){
   sel.value=id;sel.dispatchEvent(new Event("change"));
 }
 function openFxPicker(sel,s){
-  fxp.sel=sel;noteSeen();
+  fxp.sel=sel;fxp.type="";noteSeen();
   fxq(".fxp-title").textContent="Slot "+(s+1)+" — choose effect";
   fxq(".fxp-q").value="";
   fxPicker.showModal();fxpRender();
