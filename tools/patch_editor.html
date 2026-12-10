@@ -767,7 +767,7 @@
 </dialog>
 <dialog id="effectsDrawer" class="drawer" aria-labelledby="effectsTitle">
   <div class="drawer-head"><h2 id="effectsTitle">Effects on the pedal</h2><button type="button" data-close="effectsDrawer" aria-label="Close effects">✕</button></div>
-  <p class="hint">Install, update and remove this project's effects over USB, without Zoom Effect Manager. Tested on the MS-70CDR with firmware 2.10. Zoom's own effects are never removed here; missing ones can be put back from Zoom's updater, below. After a change, power-cycle the pedal to load it. Don't touch the pedal or the cable while a write runs.</p>
+  <p class="hint">Install, update and remove this project's effects over USB, without Zoom Effect Manager. Tested on the MS-70CDR with firmware 2.10; experimental on the MS-50G (click “Enable writes” first). Zoom's own effects are never removed here; missing ones can be put back from Zoom's updater, below. After a change, power-cycle the pedal to load it. Don't touch the pedal or the cable while a write runs.</p>
   <div class="bar">
     <button id="fxScan" type="button">Read the pedal</button>
     <button id="fxBackup" type="button" title="Read every file from the pedal into a zip: the backup to restore from if anything goes wrong">Back up all files</button>
@@ -780,6 +780,11 @@
     <div class="bar"><input type="file" id="fxUpdater" accept=".zip,.bin" aria-label="Choose Zoom's updater (.zip) or its FS.bin"><button id="fxReadUpdater" type="button">Read it</button></div>
     <p id="fxStockStatus" class="hint" role="status" aria-live="polite"></p>
     <div id="fxStockRows" class="fx-rows" role="table" aria-label="Zoom's effects in the updater"></div>
+  </details>
+  <details><summary>Restore from a backup</summary>
+    <p class="hint">Puts back the effects in a “Back up all files” .zip that the pedal lacks or holds in another version, then the backup's effect list. Nothing is removed. Patches are not part of it: they have their own backup in Settings → Advanced.</p>
+    <div class="bar"><input type="file" id="fxRestoreFile" accept=".zip" aria-label="Choose a backup .zip"><button id="fxRestore" type="button">Restore</button></div>
+    <p id="fxRestoreStatus" class="hint" role="status" aria-live="polite"></p>
   </details>
   <details><summary>Install a file from your computer</summary>
     <p class="hint">For files made by the NAM and cab loaders (NAM… and C… files). Other files are refused.</p>
@@ -3518,7 +3523,18 @@ function fsChunk(r){
   const t=d.slice(-5), crc=(t[0]+(t[1]<<7)+(t[2]<<14)+(t[3]<<21)+((t[4]&0x0f)<<28))>>>0;
   return {data,ok:((crc^0xffffffff)>>>0)===fsCrc(data)};
 }
+// A block that fails its checksum was damaged on the way (another app talking to
+// the pedal at the same time); reading is harmless, so the file is read again.
+const FS_READ_TRIES=3;
 async function fsRead(name,maxBlocks=256){
+  for(let attempt=1;;attempt++){
+    try{return await fsReadOnce(name,maxBlocks);}
+    catch(e){if(!e.badBlock||attempt>=FS_READ_TRIES)throw e;}
+    log("Reading "+name+": a block failed its checksum; reading it again ("+(attempt+1)+" of "+FS_READ_TRIES+").");
+    await sleep(300);
+  }
+}
+async function fsReadOnce(name,maxBlocks){
   const out=[];
   await fsAsk([0x60,0x20,0x02,0,0,0,0,0,0,0,0,0,...fsName(name)]);
   try{
@@ -3526,7 +3542,7 @@ async function fsRead(name,maxBlocks=256){
       await fsAsk([0x60,0x05,0]);await fsAsk([0x60,0x22,0x14,0x2f,0x60,0,0x0c,0,0x04,0,0,0]);
       const c=fsChunk(await fsAsk([0x60,0x05,0]));
       if(c.end)break;
-      if(!c.ok)throw new Error("Reading "+name+": a block failed its checksum.");
+      if(!c.ok)throw Object.assign(new Error("Reading "+name+": a block failed its checksum "+FS_READ_TRIES+" times. Close any other app using the pedal and try again."),{badBlock:true});
       out.push(...c.data);
     }
   }finally{await fsClose();}
@@ -3553,7 +3569,11 @@ async function fsDelete(name){
   await fsAsk([0x60,0x24,...fsName(name)]);await fsClose();
 }
 function fsInfo(b){
-  if(!b||b.length<0x50||String.fromCharCode(...b.slice(4,8))!=="SIZE"||b[0x4c]!==0x7f||String.fromCharCode(...b.slice(0x4d,0x50))!=="ELF")return null;
+  if(!b||b.length<0x50||String.fromCharCode(...b.slice(4,8))!=="SIZE")return null;
+  // The ELF follows the header, whose length is the word at 0x0C plus 0x14: 0x4C,
+  // or longer with more chunks (the MS-50G's amps carry a 'CABI' chunk: 0x14C).
+  const e=0x14+(b[12]|b[13]<<8|b[14]<<16|b[15]<<24);
+  if(e<0x4c||e+4>b.length||b[e]!==0x7f||String.fromCharCode(...b.slice(e+1,e+4))!=="ELF")return null;
   return {gid:b[0x3c],fxid:b[0x40]|b[0x41]<<8,version:String.fromCharCode(...b.slice(0x44,0x48))};
 }
 // FLST_SEQ.ZDT sections: '>>>' 00 <group> 8 x 00, 13-byte records (name padded to 12, then 00), '<<<' 00 ...
@@ -3612,8 +3632,34 @@ async function fsAllIds(){
   }
 }
 function fsSay(text,warn){$("fxStatus").textContent=text;if(warn)banner(text);log("effects: "+text,warn?"warn":undefined);}
+/* Installing on the MS-50G (experimental, from upstream 9764262): same file
+   transfer, effect list and effect format as the MS-70CDR. Unlocked once its
+   patch write test passed (WRITE_TRIAL), and asked once per session. Every
+   file is still read back. */
+const FS_TRIAL_MODELS={0x58:"MS-50G"};
+let fsTrialOk=false;
 function fsCanWrite(){
-  if(DEVID!==0x61||READ_ONLY)throw new Error("Installing is only enabled on the MS-70CDR (the tested pedal). Reading and backing up work on any pedal.");
+  if(DEVID===0x61&&!READ_ONLY)return;
+  const model=FS_TRIAL_MODELS[DEVID];
+  if(model&&WRITE_TRIAL&&!READ_ONLY){
+    if(!fsTrialOk&&!confirm(`Install and remove effects on this ${model}? (experimental)\n\n`
+       +`It uses the same file transfer as the MS-70CDR and reads every file back to check it.\n\n`
+       +`Click “Back up all files” first, so you can put everything back.`))throw new Error("Nothing was changed.");
+    fsTrialOk=true;return;
+  }
+  if(model)throw new Error(`On the ${model}, click “Enable writes (experimental)” in the bottom bar first: installing unlocks once its write test passes.`);
+  throw new Error("Installing is only enabled on the MS-70CDR and, experimentally, the MS-50G. Reading and backing up work on any pedal.");
+}
+/* Storage is counted in blocks: a file takes whole blocks of 4,090 bytes, which
+   the free bytes the pedal reports don't show (upstream ef6d0ff; both updaters'
+   file systems have 700 blocks and 200 file slots). */
+const FS_BLOCK_DATA=4090,FS_SPARE=3,FS_LIMITS={blocks:700,files:200};
+const fsBlocks=n=>Math.max(1,Math.ceil(n/FS_BLOCK_DATA));
+// Throws unless adding `blocks` and `files` to the pedal's files leaves room.
+function fsRoomCheck(what,blocks,files){
+  const used=fsFiles.files.reduce((t,f)=>t+fsBlocks(f.size),0);
+  if(fsFiles.files.length+files>FS_LIMITS.files)throw new Error("The pedal has no free file slot for "+what+" ("+fsFiles.files.length+" of "+FS_LIMITS.files+" used). Remove an effect first.");
+  if(blocks>0&&used+blocks>FS_LIMITS.blocks-FS_SPARE)throw new Error("Not enough room on the pedal for "+what+": it needs "+blocks+" more block(s), and "+used+" of "+FS_LIMITS.blocks+" are used. Remove an effect first.");
 }
 async function fsLoadIndex(){
   if(fsIndex)return fsIndex;
@@ -3687,6 +3733,7 @@ async function fsInstall(name,data,{stock=false,confirmed=false,rescan=true}={})
     const current=await fsRead(existing.name);
     if(current.length===data.length&&current.every((b,i)=>b===data[i])){fsSay(existing.name+" is already this exact build.");return true;}
     if(!confirmed&&!confirm("Replace "+existing.name+" "+existing.info.version+" with "+info.version+" ("+data.length+" bytes)? Don't touch the pedal or the cable."))return false;
+    fsRoomCheck(existing.name,fsBlocks(data.length)-fsBlocks(existing.size),0);
     fsOffer(current,"pedal-"+existing.name);
     fsSay("Writing "+existing.name+"…");
     await fsWrite(existing.name,data);
@@ -3698,12 +3745,15 @@ async function fsInstall(name,data,{stock=false,confirmed=false,rescan=true}={})
     const file=name.toUpperCase();
     if(!/^[A-Z0-9_]{1,8}\.ZDL$/.test(file))throw new Error(name+": the pedal needs a name of at most 8 characters plus .ZDL.");
     if(fsFiles.free!=null&&fsFiles.free<data.length+8192)throw new Error("Not enough space on the pedal ("+Math.round(fsFiles.free/1024)+" KB free).");
+    fsRoomCheck(file,fsBlocks(data.length),1);
     const list=await fsKeepList();
     if(fsListHas(list,file))throw new Error("The effect list already names "+file+" although the file is missing. Nothing was changed.");
     const updated=fsListWith(list,info.gid,file);
     if(!confirmed&&!confirm("Install "+file+" ("+info.version+", "+data.length+" bytes)? It is added to the pedal's effect list. The current effect list is offered for saving first: save it. Don't touch the pedal or the cable."))return false;
     fsSay("Writing "+file+"…");
-    await fsWrite(file,data);
+    // A half-written file must not stay: the next install would take it for the effect itself.
+    try{await fsWrite(file,data);}
+    catch(err){await fsDelete(file).catch(()=>{});throw new Error(err.message+" The effect list is unchanged.");}
     fsSay("Adding "+file+" to the effect list…");
     try{await fsWrite(FS_LIST,updated);}
     catch(err){
@@ -4352,8 +4402,81 @@ async function fsBackup(){
   fsListSaved=true;
   fsSay("Backup ready: "+files.length+" files, every block checksum-checked. Save it.");
 }
+/* ---------- restore from a backup zip (fsBackup's, or Modwerk's pedal page's: files/<name>, order.txt) ----
+   For putting back what Zoom's own updater wipes: it erases the whole effect
+   area and writes Zoom's set. Each effect in the backup that the pedal lacks,
+   or holds at another version, is written and read back; then the backup's
+   effect list. Nothing on the pedal is removed: an effect installed since the
+   backup keeps its record. */
+// backup: its .ZDL files [{name,data}]; list: its FLST_SEQ.ZDT; pedal:
+// fsFiles.files with every head read (fsAllIds); current: the pedal's list now.
+function fsRestorePlan(backup,list,pedal,current){
+  const write=[],keep=[],skip=[],byName=new Map(pedal.map(p=>[p.name.toUpperCase(),p]));
+  for(const e of backup){
+    const info=fsInfo(e.data),p=byName.get(e.name.toUpperCase());
+    if(!info){skip.push({name:e.name,why:"not an effect file"});continue;}
+    if(e.name.length>12){skip.push({name:e.name,why:"name too long for the effect list"});continue;}
+    if(p){
+      if(!p.info||p.info.gid!==info.gid||p.info.fxid!==info.fxid){skip.push({name:e.name,why:"the pedal's "+p.name+" is a different effect"});continue;}
+      if(p.size===e.data.length&&p.info.version===info.version){keep.push(e.name);continue;}
+      write.push({...e,info,replaces:p});continue;
+    }
+    const as=pedal.find(q=>q.info&&q.info.gid===info.gid&&q.info.fxid===info.fxid);
+    if(as){skip.push({name:e.name,why:as.name+" on the pedal has its effect ID "+info.gid+"/"+info.fxid});continue;}
+    write.push({...e,info});
+  }
+  // The backup's list without records for files that won't be on the pedal...
+  const there=new Set([...pedal.map(p=>p.name.toUpperCase()),...write.map(w=>w.name.toUpperCase())]);
+  let out=list.slice();
+  for(const r of fsRecords(list))if(!there.has(r.name.toUpperCase()))out=fsListWithout(out,r.name)||out;
+  // ...plus what the pedal lists now and the backup doesn't (installed since).
+  for(const r of fsRecords(current)){
+    const p=byName.get(r.name.toUpperCase());
+    if(p&&p.info&&!fsListHas(out,r.name))out=fsListWith(out,p.info.gid,r.name);
+  }
+  const bytes=write.reduce((n,w)=>n+w.data.length-(w.replaces?w.replaces.size:0),0);
+  return {write,keep,skip,list:out,bytes};
+}
+async function fsRestore(){
+  fsCanWrite();
+  const f=$("fxRestoreFile").files[0];if(!f)throw new Error("Choose a backup .zip first.");
+  const say=t=>{$("fxRestoreStatus").textContent=t;};
+  say("Unpacking "+f.name+"…");
+  const files=(await ZdlStrip.unzipAll(new Uint8Array(await f.arrayBuffer()),n=>/^files\/[^/]+$/.test(n))).map(e=>({name:e.name.slice(6),data:Array.from(e.data)}));
+  const backupList=files.find(e=>e.name.toUpperCase()===FS_LIST);
+  if(!backupList||backupList.data.length!==4108)throw new Error(f.name+" is not a pedal backup: it has no effect list ("+FS_LIST+").");
+  if(!fsFiles)await fsScan();
+  await fsAllIds(say);
+  const current=await fsKeepList();
+  const plan=fsRestorePlan(files.filter(e=>/\.ZDL$/i.test(e.name)),backupList.data,fsFiles.files,current);
+  for(const s of plan.skip)log("restore: "+s.name+" not restored: "+s.why,"warn");
+  const skipped=plan.skip.length?" "+plan.skip.length+" can't be restored: "+plan.skip.map(s=>s.name).join(", ")+" (the log says why).":"";
+  const sameList=plan.list.every((b,i)=>b===current[i]);
+  if(!plan.write.length&&sameList){say("Nothing to restore: the pedal already has the backup's "+plan.keep.length+" effects and its effect list."+skipped);return;}
+  if(fsFiles.free!=null&&fsFiles.free<plan.bytes+8192)throw new Error("Not enough space on the pedal: the restore needs about "+Math.round(plan.bytes/1024)+" KB, "+Math.round(fsFiles.free/1024)+" KB are free.");
+  fsRoomCheck("the restore",plan.write.reduce((n,w)=>n+fsBlocks(w.data.length)-(w.replaces?fsBlocks(w.replaces.size):0),0),plan.write.filter(w=>!w.replaces).length);
+  const replacing=plan.write.filter(w=>w.replaces).length;
+  if(!confirm("Restore from "+f.name+"? "+plan.write.length+" effect files are written ("+Math.round(plan.write.reduce((n,w)=>n+w.data.length,0)/1024)+" KB"+(replacing?", "+replacing+" of them replacing another version":"")+")"+(sameList?"":", then the backup's effect list")+". "+plan.keep.length+" are already on the pedal. Nothing is removed."+skipped+" The current effect list is offered for saving first: save it. Don't touch the pedal or the cable.")){say("Not restored: nothing was written to the pedal.");return;}
+  for(const [i,w] of plan.write.entries()){
+    say("Writing "+(i+1)+" of "+plan.write.length+": "+w.name+"…");
+    try{await fsWrite(w.name,w.data);}
+    catch(err){await fsScan();throw new Error(err.message+" "+i+" of "+plan.write.length+" files were written before it and the effect list is unchanged: restore again to finish.");}
+  }
+  if(!sameList){
+    say("Writing the effect list…");
+    try{await fsWrite(FS_LIST,plan.list);}
+    catch(err){
+      log("restore: effect list write failed ("+err.message+"); writing the original back","warn");
+      try{await fsWrite(FS_LIST,current);}catch(again){throw new Error(err.message+" Restoring the effect list also failed ("+again.message+"): restore it from your backup before power-cycling.");}
+      throw new Error(err.message+" The effect files are written; the original effect list was written back. Restore again to finish.");
+    }
+  }
+  await fsScan();
+  say("Restored "+plan.write.length+" effect files"+(sameList?"":" and the effect list")+", every one read back identical. Power-cycle the pedal."+skipped);
+}
 $("fxScan").onclick=midiAction(fsScan);
 $("fxBackup").onclick=midiAction(fsBackup);
+$("fxRestore").onclick=midiAction(fsRestore);
 $("fxReadUpdater").onclick=midiAction(fsReadUpdater);
 $("fxNamFile").onchange=fsNamPick;
 $("fxNamName").onchange=()=>{fsNamSlots();fsNamDsp();};

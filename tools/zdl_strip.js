@@ -11,6 +11,13 @@
 (function(root){
 'use strict';
 const ZDL_HEADER=0x4C;   // bytes before the ELF; the size field at 0x10 is the ELF's length
+// The header's own length is the word at 0x0C plus 0x14: 0x4C for most effects,
+// longer when it carries more chunks (the MS-50G's amps add a 'CABI' chunk: 0x14C).
+function zdlHeaderLen(z){
+  if(z.length<0x14||z[4]!==0x53||z[5]!==0x49||z[6]!==0x5A||z[7]!==0x45)return ZDL_HEADER;
+  const n=0x14+(z[12]|z[13]<<8|z[14]<<16|z[15]<<24);
+  return n>=ZDL_HEADER&&n+4<=z.length?n:ZDL_HEADER;
+}
 const SHT_SYMTAB=2,SHT_STRTAB=3,SHT_HASH=5,SHT_DYNAMIC=6,SHT_NOBITS=8,SHT_DYNSYM=11;
 const SHN_LORESERVE=0xff00,STT_SECTION=3,SHF_ALLOC=2;
 // .dynamic entries that hold a file offset, and the section type each points at:
@@ -39,7 +46,8 @@ function packStrings(tab,used){
 
 function strip(zdl){
   zdl=new Uint8Array(zdl);   // a plain copy: slices below are copies, even from a Node Buffer
-  const elf=zdl.subarray(ZDL_HEADER);
+  const hdr=zdlHeaderLen(zdl);
+  const elf=zdl.subarray(hdr);
   if(elf[0]!==0x7f||elf[1]!==0x45||elf[2]!==0x4c||elf[3]!==0x46)throw new Error("not a ZDL");
   const v=view(elf);
   const u16=o=>v.getUint16(o,true),u32=o=>v.getUint32(o,true);
@@ -135,7 +143,7 @@ function strip(zdl){
     const info=(s.type===4||s.type===9)&&s.info?remap(s.info):s.info;   // REL/RELA name the section they apply to
     [s.name,s.type,s.flags,s.addr,s.offset,s.size,link,info,s.align,s.entsize].forEach((x,j)=>ov.setUint32(o+j*4,x,true));});
   ov.setUint32(0x1C,newPhoff,true);ov.setUint32(0x20,newShoff,true);ov.setUint16(0x30,kept.length,true);ov.setUint16(0x32,idx[shstrndx],true);
-  const res=new Uint8Array(ZDL_HEADER+out.length);res.set(zdl.subarray(0,ZDL_HEADER));res.set(out,ZDL_HEADER);
+  const res=new Uint8Array(hdr+out.length);res.set(zdl.subarray(0,hdr));res.set(out,hdr);
   view(res).setUint32(0x10,out.length,true);
   return res;
 }
@@ -144,11 +152,16 @@ function strip(zdl){
 
 // One file from a zip, found by `want(name)`; stored or deflated entries.
 async function unzipOne(bytes,want){
-  const b=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes),v=view(b),dec=new TextDecoder();
+  const [first]=await unzipAll(bytes,want,1);
+  return first?first.data:null;
+}
+// Every entry whose name `want` accepts, in zip order (at most `max`): [{name, data}].
+async function unzipAll(bytes,want=()=>true,max=Infinity){
+  const b=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes),v=view(b),dec=new TextDecoder(),found=[];
   let end=b.length-22;while(end>=0&&v.getUint32(end,true)!==0x06054b50)end--;
   if(end<0)throw new Error("not a zip file");
   let at=v.getUint32(end+16,true);
-  for(let k=v.getUint16(end+10,true);k>0;k--){
+  for(let k=v.getUint16(end+10,true);k>0&&found.length<max;k--){
     if(v.getUint32(at,true)!==0x02014b50)throw new Error("the zip's directory is damaged");
     const method=v.getUint16(at+10,true),csize=v.getUint32(at+20,true),size=v.getUint32(at+24,true),off=v.getUint32(at+42,true);
     const nl=v.getUint16(at+28,true),name=dec.decode(b.subarray(at+46,at+46+nl));
@@ -160,9 +173,9 @@ async function unzipOne(bytes,want){
     else if(method===8)out=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
     else throw new Error(name+" uses a compression this page can't read");
     if(out.length!==size)throw new Error(name+" did not unpack whole");
-    return out;
+    found.push({name,data:out});
   }
-  return null;
+  return found;
 }
 
 // Files in an updater's FS.bin. It holds several directory copies: an entry
@@ -204,6 +217,6 @@ async function updaterEffects(bytes){
   return out.sort((a,b)=>a.file<b.file?-1:a.file>b.file?1:0);
 }
 
-const api={strip,updaterEffects,fsBinFiles,unzipOne};
+const api={strip,updaterEffects,fsBinFiles,unzipOne,unzipAll,zdlHeaderLen};
 if(typeof module!=='undefined')module.exports=api;else root.ZdlStrip=api;
 })(globalThis);
