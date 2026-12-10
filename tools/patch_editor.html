@@ -365,7 +365,8 @@
   label{color:var(--ink-soft);}
   /* A reserved bottom strip keeps notices away from the editing surface. */
   body{padding-bottom:88px!important}
-  dialog.drawer,#patchPasteDialog,#reloadBankDialog{padding-bottom:88px}
+  dialog.drawer,#patchPasteDialog,#reloadBankDialog,#fwDialog{padding-bottom:88px}
+  #fwDialog{width:min(640px,94vw);max-height:92dvh;overflow:auto;box-sizing:border-box} #fwList li{margin:6px 0} #fwLinks a{color:inherit}
   /* Support dialog: the editor's own panel look (border, offset shadow). */
   #supportDialog{max-width:min(560px,92vw);box-sizing:border-box;background:var(--panel);color:var(--ink);
     border:var(--b) solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:26px 28px 24px}
@@ -636,7 +637,7 @@
 
 <div class="bar panel" id="mainToolbar">
   <button id="connect" class="primary">Connect</button>
-  <span id="connectionState" class="hint">● Offline</span>
+  <span id="connectionState" class="hint">● Offline</span><button id="fwBtn" type="button" hidden title="This pedal's firmware: what to do">Firmware</button>
   <span id="currentPatch" class="patch-display">No patch loaded</span>
   <span class="dspmeter" id="dspmeter" role="meter" aria-label="Estimated DSP use" aria-valuemin="0" aria-valuemax="228" hidden><span class="bar"><i></i></span><span class="txt"></span></span>
   <span id="editStatus" class="hint" role="status"></span>
@@ -876,6 +877,14 @@
     <textarea id="patchHexInput" rows="8" style="display:block;width:min(70vw,640px);margin:12px 0" spellcheck="false"></textarea>
     <button value="cancel">Cancel</button><button value="load">Load patch</button>
   </form>
+</dialog>
+<dialog id="fwDialog" aria-labelledby="fwTitle">
+  <h2 id="fwTitle">Firmware</h2>
+  <p id="fwText"></p>
+  <ol id="fwList"></ol>
+  <div id="fwBackups" class="bar"><button type="button" id="fwPatches">Back up patches…</button><button type="button" id="fwEffects">Back up effects…</button></div>
+  <p id="fwLinks">From Zoom: <a id="fw_win" target="_blank" rel="noopener">Windows updater</a> · <a id="fw_mac" target="_blank" rel="noopener">Mac updater</a> · <a id="fw_page" target="_blank" rel="noopener">support page</a></p>
+  <div class="bar"><button type="button" id="fwCopy">Copy the steps</button><button type="button" id="fwCheck">Check again</button><button type="button" id="fwClose">Close</button></div>
 </dialog>
 <dialog id="reloadBankDialog" aria-labelledby="reloadBankTitle" aria-describedby="reloadBankHelp">
   <form method="dialog">
@@ -1124,6 +1133,21 @@ let DEVID=0x61;                         // MS-70CDR
 let READ_ONLY=false;
 // What the pedal said it is, from its identity reply ({id, model, fw}); null until it answers, and after unplugging.
 let PEDAL_ID=null;
+/* fork addition: the firmware this editor was tested with, and where Zoom has
+   it. The editor never writes firmware: Zoom's updater also rewrites the
+   bootloader, which must not depend on a browser tab. wipes: the updater
+   rewrites the effect files too (from the step tables in both updaters).
+   "1.10" is the bootloader's version, so the pedal is in update mode: neither
+   model ever had a firmware 1.10 (Zoom's version histories). */
+const ZOOM_SITE="https://zoomcorp.com",FW_TARGET={
+  0x58:{need:"3.10",wipes:false,win:"/documents/107/MS-50G_v3.10_Win_E_2.zip",mac:"/documents/108/MS-50G_v3.10_Mac_E.zip",page:"/en/us/multi-effects/multistomp-pedals/ms-50g/ms-50g-support/"},
+  0x61:{need:"2.10",wipes:true,win:"/documents/93/MS-70CDR_v2.10_Win_E.zip",mac:"/documents/94/MS-70CDR_v2.10_Mac_E.zip",page:"/en/us/multi-effects/multistomp-pedals/ms-70cdr/ms-70cdr-support/"}};
+// "old", "update" (the pedal is in update mode) or "" (fine, unknown model, or not Zoom's numbering).
+function fwState(p){
+  const t=p&&FW_TARGET[p.id];
+  if(!t||!/^\d\.\d\d$/.test(p.fw))return "";
+  return p.fw==="1.10"?"update":Number(p.fw)<Number(t.need)?"old":"";
+}
 const PEDAL_MODELS={0x61:"MS-70CDR",0x58:"MS-50G",0x5f:"MS-60B"};
 // Siblings that answer with the MS-70CDR's 146-byte patch dump. A user's MS-50G
 // dump (issue #1) decodes cleanly with these tables -- name, all effects, every
@@ -1344,18 +1368,55 @@ async function connect(){
       }
     };
     $("devname").textContent=`${inp.name} ⇄ ${out.name}`;
+    PEDAL_ID=null;
     send([0xf0,0x7e,0x00,0x06,0x01,0xf7]);        // identity request (universal, safe)
     await sleep(40);
+    for(let i=0;i<10&&!PEDAL_ID;i++)await sleep(40);
+    if(!midiOut)return;                            // in update mode (fwSeen): nothing more is sent to it
     await reread();                                // show the CURRENT patch immediately — silent
     // Do NOT auto-read the whole bank: the only way to read a stored patch is to
     // program-change to it, which makes the pedal AUDIBLY load+play each of the
     // 50 patches (the "cracking on connect"). Leave the full read to an explicit
     // "Reload bank" so it only happens when the user wants it (amp muted).
+    if(fwState(PEDAL_ID)==="old"){fwOpen();return;}
     await offerBankReload();
   }catch(e){
     banner("MIDI access failed: "+e.message+" — check: Chrome/Edge? localhost? Did you allow the MIDI permission prompt? Is Zoom Effect Manager closed (it locks the port)?");
   }
 }
+// Every identity reply ends here (Connect, or the pedal plugged in again).
+function fwSeen(){
+  const st=fwState(PEDAL_ID);
+  $("fwBtn").hidden=!st;
+  if(st==="update"){log("[Firmware] the pedal is in update mode; nothing more is sent to it");midiOut=null;updateActionState();fwOpen();}
+  else if($("fwDialog").open)fwRender();
+}
+function fwSteps(p){
+  const t=FW_TARGET[p.id],inUpdate=fwState(p)==="update";
+  return [
+    ...(inUpdate?[]:["Back up your patches and effect files with the buttons below."+(t.wipes?" The updater replaces all effect files: afterwards, Effects → Restore from a backup puts yours back.":"")]),
+    "Download Zoom's "+p.model+" "+t.need+" updater and unzip it.",
+    "Unplug other USB audio and MIDI devices, and close other music software.",
+    ...(inUpdate?[]:["Disconnect the pedal's USB cable, power adapter and batteries. Hold the UP and DOWN cursor keys together while you plug in USB. The screen shows “Ready for firmware update!”."]),
+    "Close this browser tab: it can keep the updater from reaching the pedal.",
+    "Run Zoom's updater, choose “ZOOM MS Series” for MIDI IN and MIDI OUT, then Execute.",
+    "Do NOT unplug anything until the updater says it is complete.",
+    "Restart the pedal normally, open this editor again and click Connect."];
+}
+function fwRender(){
+  const p=PEDAL_ID,st=fwState(p),t=p&&FW_TARGET[p.id],list=$("fwList");list.textContent="";
+  $("fwBackups").hidden=st!=="old";$("fwLinks").hidden=$("fwCopy").hidden=!st;
+  if(!st){
+    $("fwTitle").textContent=t?"Firmware is up to date":"Firmware";
+    $("fwText").textContent=p?p.model+" with firmware "+p.fw+(t?": ready for this editor.":"."):"No pedal connected.";return;
+  }
+  $("fwTitle").textContent=st==="update"?"Your "+p.model+" is in firmware update mode":"Your "+p.model+" has firmware "+p.fw;
+  $("fwText").textContent=st==="update"?"To play or edit, restart it without holding any key. To update it to "+t.need+":"
+    :"This editor needs "+t.need+", Zoom's latest. Until then, installing effects is off and editing is untested. Zoom's own free updater does the update:";
+  for(const x of fwSteps(p)){const li=document.createElement("li");li.textContent=x;list.appendChild(li);}
+  for(const k of ["win","mac","page"])$("fw_"+k).href=ZOOM_SITE+t[k];
+}
+function fwOpen(){const d=$("fwDialog");fwRender();if(!d.open)d.showModal();d.scrollTop=0;}   // showModal scrolls to the first button
 function requestPatch(){ return midiAction(reread)(); }
 async function reread(){                        // explicit: await the dump and report
   if(!midiOut){banner("Connect MIDI first.");return;}
@@ -1486,7 +1547,7 @@ function handleSysex(m){
     log("identity: "+hex(m));
     if(m.length>=7&&m[5]===0x52){
       const fw=m.length>=14?String.fromCharCode(...m.slice(10,14)).replace(/[^ -~]/g,"").trim():"";
-      PEDAL_ID={id:m[6],model:PEDAL_MODELS[m[6]]||"Zoom 0x"+m[6].toString(16),fw};updateEditorHeading();
+      PEDAL_ID={id:m[6],model:PEDAL_MODELS[m[6]]||"Zoom 0x"+m[6].toString(16),fw};updateEditorHeading();fwSeen();
     }
     // Check the model rather than just printing it. Every byte offset in this
     // editor's bit tables was reverse-engineered on an MS-70CDR (device 0x61);
@@ -2087,8 +2148,10 @@ function layoutProblems(p){
 async function enableSiblingWrites(){
   const model=SIBLING_MODELS[DEVID];
   if(!model||!READ_ONLY||!midiOut)return;
+  const oldFw=fwState(PEDAL_ID)==="old";
   if(!confirm(`Enable writes on this ${model}? (experimental)\n\n`
      +`This editor was mapped on an MS-70CDR. Your ${model}'s patches read the same way, but writing is untested.\n\n`
+     +(oldFw?`Its firmware ${PEDAL_ID.fw} is older than the ${FW_TARGET[DEVID].need} this was tested with: updating it first is safer.\n\n`:"")
      +`Back up your patches first (Backup bank).\n\n`
      +`Test: the editor writes the current patch back to the pedal unchanged (not stored) and reads it again. `
      +`Writes unlock only if every byte comes back the same. Any later edit the pedal doesn't keep locks them again.`))return;
@@ -3671,6 +3734,7 @@ function fsSay(text,warn){$("fxStatus").textContent=text;if(warn)banner(text);lo
 const FS_TRIAL_MODELS={0x58:"MS-50G"};
 let fsTrialOk=false;
 function fsCanWrite(){
+  if(fwState(PEDAL_ID))throw new Error("Installing needs firmware "+FW_TARGET[PEDAL_ID.id].need+"; this pedal has "+PEDAL_ID.fw+". Click “Firmware” next to the connection state for how to update it.");
   if(DEVID===0x61&&!READ_ONLY)return;
   const model=FS_TRIAL_MODELS[DEVID];
   if(model&&WRITE_TRIAL&&!READ_ONLY){
@@ -4559,6 +4623,17 @@ async function fsRestore(){
   await fsScan();
   say("Restored "+plan.write.length+" effect files"+(sameList?"":" and the effect list")+", every one read back identical. Power-cycle the pedal."+skipped);
 }
+$("fwBtn").onclick=fwOpen;
+$("fwClose").onclick=()=>$("fwDialog").close();
+$("fwPatches").onclick=()=>{$("fwDialog").close();$("settingsDrawer").showModal();const d=$("bankTools").closest("details");d.open=true;d.scrollIntoView();};
+$("fwEffects").onclick=()=>{$("fwDialog").close();$("effectsDrawer").showModal();};
+$("fwCheck").onclick=()=>{$("fwDialog").close();$("connect").click();};
+$("fwCopy").onclick=async()=>{
+  const p=PEDAL_ID,t=FW_TARGET[p.id];
+  try{await navigator.clipboard.writeText(p.model+" "+p.fw+" → "+t.need+"\n"+fwSteps(p).map((x,i)=>(i+1)+". "+x).join("\n")+"\nWindows: "+ZOOM_SITE+t.win+"\nMac: "+ZOOM_SITE+t.mac);$("fwCopy").textContent="Copied";}
+  catch{$("fwCopy").textContent="Could not copy";}
+  setTimeout(()=>{$("fwCopy").textContent="Copy the steps";},2000);
+};
 $("fxScan").onclick=midiAction(fsScan);
 $("fxBackup").onclick=midiAction(fsBackup);
 $("fxRestore").onclick=midiAction(fsRestore);
@@ -4628,7 +4703,7 @@ function setupNavigation(){
   move("directEditTrial","developerTools");move("showProbes","developerTools",true);
   move("diagpanel","developerTools");move("log","developerTools");$("diagpanel").hidden=false;$("log").hidden=false;$("diagtoggle").hidden=true;
   const identity=document.createElement("div");identity.className="toolbar-identity";
-  for(const id of ["connect","connectionState","currentPatch","dspmeter","storebtn","editStatus"])identity.appendChild($(id));
+  for(const id of ["connect","connectionState","fwBtn","currentPatch","dspmeter","storebtn","editStatus"])identity.appendChild($(id));
   const actions=document.createElement("div");actions.className="toolbar-actions";
   actions.appendChild(toolbar.querySelector('[aria-label="Pedal performance controls"]'));
   for(const id of ["openLibrary","openEffects","openNamCab","openSettings"])actions.appendChild($(id));

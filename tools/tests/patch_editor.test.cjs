@@ -207,7 +207,7 @@ function layoutContext(extra={}){
  const db=src.slice(src.indexOf('const DB='),src.indexOf('\n',src.indexOf('const DB=')));
  vm.runInContext(bits+'\n'+line('const NAMIDX=')+'\n'+line('function getBits(')+'\n'+fn('decodePatch')+'\n'+db
   +'\nvar BYID={};for(const e of DB.custom.concat(DB.stock,DB.legacy||[],DB.probes||[]))BYID[e.id]=e;\n'
-  +line('const SIBLING_MODELS=')+'\n'+fn('layoutProblems')+'\n'+fn('enableSiblingWrites')+'\n'+fn('lockSiblingWrites')
+  +"\nvar PEDAL_ID=null,fwState=()=>'';\n"+line('const SIBLING_MODELS=')+'\n'+fn('layoutProblems')+'\n'+fn('enableSiblingWrites')+'\n'+fn('lockSiblingWrites')
   +'\nthis.decodePatch=decodePatch;this.layoutProblems=layoutProblems;this.enableSiblingWrites=enableSiblingWrites;this.lockSiblingWrites=lockSiblingWrites;',c);
  return c;
 }
@@ -288,4 +288,14 @@ test('captures and cabs found on the pedal are named without a loader record, an
  assert.equal(n12.name,'NAMLite-PETRUCCI (slot 12)');assert.equal(c5.name,'CabIR-mycab (slot 5)');assert(!n3.namNamed);
  n12.pedalFile='';c.loadPedalCaps();assert.equal(n12.pedalFile,'PETRUCCI.ZDL');
  assert.equal(scan([]),true);assert(!c9.cabNamed);c.loadPedalCaps();assert.equal(c9.pedalFile,'');
+});
+test('firmware state: only Zoom numbering below the tested version is old; 1.10 is update mode',()=>{
+ const c=context();vm.runInContext(src.slice(src.indexOf('const ZOOM_SITE='),src.indexOf('\n}',src.indexOf('function fwState('))+2)+';globalThis.fwState=fwState;',c);
+ const st=(id,fw)=>c.fwState({id,fw});
+ for(const v of ['1.00','2.00','2.01','3.00'])assert.equal(st(0x58,v),'old',v);
+ for(const v of ['1.00','2.00'])assert.equal(st(0x61,v),'old',v);
+ assert.equal(st(0x58,'3.10'),'');assert.equal(st(0x61,'2.10'),'');assert.equal(st(0x58,'3.20'),'');
+ assert.equal(st(0x58,'1.10'),'update');assert.equal(st(0x61,'1.10'),'update');
+ for(const v of ['M204','','?','3.1'])assert.equal(st(0x58,v),'',v);
+ assert.equal(st(0x5f,'1.00'),'');assert.equal(st(0x64,'1.00'),'');assert.equal(c.fwState(null),'');
 });

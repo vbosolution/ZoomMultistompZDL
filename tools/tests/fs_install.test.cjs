@@ -17,16 +17,17 @@ function list(names){
  while(out.length<4108)out.push(0);return out;
 }
 // opts.fail(op,name,count): true = the pedal does not answer that write block.
-function pedal(files,{dev=0x58,trial=true,confirm=()=>true}={}){
+function pedal(files,{dev=0x58,trial=true,fw=dev===0x61?'2.10':'3.10',confirm=()=>true}={}){
  const P={files:new Map(Object.entries(files)),writes:[],asked:[],fail:()=>false};
  let open=null,chunk=null,iter=[],blocks=0;
  const el=new Proxy({},{get:(t,k)=>k==='appendChild'||k==='click'?()=>{}:t[k],set:(t,k,v)=>{t[k]=v;return true;}}),els={};
  const c=vm.createContext({console,setTimeout,clearTimeout,Promise,Map,Set,Math,Array,Number,String,Error,Object,Uint8Array,Blob,TextEncoder,JSON,
-  URL:{createObjectURL:()=>'blob:'},DEVID:dev,READ_ONLY:dev!==0x61&&!trial,WRITE_TRIAL:dev!==0x61&&trial,midiOut:{},sleep:async()=>{},log:()=>{},banner:()=>{},
+  URL:{createObjectURL:()=>'blob:'},DEVID:dev,PEDAL_ID:{id:dev,model:'pedal',fw},READ_ONLY:dev!==0x61&&!trial,WRITE_TRIAL:dev!==0x61&&trial,midiOut:{},sleep:async()=>{},log:()=>{},banner:()=>{},
   $:id=>els[id]??={dataset:{},files:[]},confirm:m=>{P.asked.push(m);return confirm(m);},fsRender:()=>{},fsRenderNam:()=>{},fsVersion:parseFloat,PatchLabel:require('../patch_label.js'),
   fetch:async()=>({ok:true,json:async()=>({effects:[]})}),localStorage:{getItem:()=>null,setItem:()=>{}}});
+ vm.runInContext(between('const ZOOM_SITE=','\n}\n')+'\n}\n',c);
  vm.runInContext('let fsWaiter=null,fsFiles=null,fsIndex=null,fsStock=null,fsListSaved=false;\n'+between('const fsHeads=new Map();','function fsRender(){')
-  +between('function fsOffer(','async function fsInstallIndexed(')+between('function fsRestorePlan(','$("fxScan").onclick'),c);
+  +between('function fsOffer(','async function fsInstallIndexed(')+between('function fsRestorePlan(','$("fwBtn").onclick'),c);
  const name=b=>String.fromCharCode(...b.slice(0,b.indexOf(0))).toUpperCase();
  const pack=c.fsPack,crc7=d=>{const x=(c.fsCrc(d)^0xffffffff)>>>0;return [x&127,(x>>>7)&127,(x>>>14)&127,(x>>>21)&127,(x>>>28)&15];};
  const reply=b=>[0xf0,0x52,0,dev,...b,0xf7],ok=reply([0x60,4,0]);
@@ -64,6 +65,10 @@ test('MS-50G: locked until the write test passed; refusing the confirm writes no
  for(const [opts,why] of [[{trial:false},/Enable writes/],[{confirm:()=>false},/Nothing was changed/],[{dev:0x5f},/only enabled/]]){
   const P=pedal(base(),opts);await assert.rejects(P.c.fsInstall('C01abc.ZDL',zdl(930)),why);assert.deepEqual(P.writes,[]);
  }
+});
+test('old firmware, or update mode: installing is refused before anything is sent',async()=>{
+ for(const [dev,fw] of [[0x58,'2.01'],[0x58,'1.10'],[0x61,'2.00']]){const P=pedal(base(),{dev,fw});await assert.rejects(P.c.fsInstall('C01abc.ZDL',zdl(930)),/needs firmware/);assert.deepEqual(P.writes,[]);assert.deepEqual(P.asked,[]);}
+ const P=pedal(base(),{fw:'M204'});assert.equal(await P.c.fsInstall('C01abc.ZDL',zdl(930)),true);
 });
 test('a list write that fails puts the original list back',async()=>{
  const P=pedal(base()),before=P.files.get(LIST).slice();let failed=0;
