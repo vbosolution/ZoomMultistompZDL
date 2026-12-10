@@ -4404,13 +4404,13 @@ function setupNavigation(){
   move("theme","appearanceTools",true);$("theme").setAttribute("aria-label","Screen style");
   const themeLabel=document.createElement("span");themeLabel.textContent="Screen style ";$("theme").before(themeLabel);
   move("motionwrap","appearanceTools");move("ctrlin","controllerTools",true);move("cclearn","controllerTools");move("devname","controllerTools");
-  for(const id of ["store","storebtn"])move(id,"advancedTools");
+  move("store","advancedTools");
   for(const id of ["backup","restoreBtn","restore"])move(id,"bankTools");
   move("trace","diagnosticTools",true);move("diag","diagnosticTools");move("repair","diagnosticTools");
   move("directEditTrial","developerTools");move("showProbes","developerTools",true);
   move("diagpanel","developerTools");move("log","developerTools");$("diagpanel").hidden=false;$("log").hidden=false;$("diagtoggle").hidden=true;
   const identity=document.createElement("div");identity.className="toolbar-identity";
-  for(const id of ["connect","connectionState","currentPatch","dspmeter","editStatus"])identity.appendChild($(id));
+  for(const id of ["connect","connectionState","currentPatch","dspmeter","storebtn","editStatus"])identity.appendChild($(id));
   const actions=document.createElement("div");actions.className="toolbar-actions";
   actions.appendChild(toolbar.querySelector('[aria-label="Pedal performance controls"]'));
   for(const id of ["openLibrary","openEffects","openNamCab","openSettings"])actions.appendChild($(id));
