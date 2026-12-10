@@ -781,6 +781,19 @@
     <p id="fxStockStatus" class="hint" role="status" aria-live="polite"></p>
     <div id="fxStockRows" class="fx-rows" role="table" aria-label="Zoom's effects in the updater"></div>
   </details>
+  <details id="fxLabelBox"><summary>Patch labels</summary>
+    <p class="hint">An effect that leaves the sound alone and shows a patch's number and name on the pedal. Put it in the patch's first slot: after a patch change by MIDI the pedal shows that effect. It takes one of the six slots and 10 DSP.</p>
+    <div id="fxLabelRows"></div>
+    <div class="ident-row">
+      <canvas id="fxLabelPreview" class="lcd-preview" width="256" height="180" role="img" aria-label="How the pedal's screen will show the label"></canvas>
+      <div class="ident-fields">
+        <label>Patch<select id="fxLabelNo"></select></label>
+        <label>Name<input type="text" id="fxLabelName" maxlength="8" placeholder="CLEAN" autocomplete="off" spellcheck="false" title="Up to 8 letters (no accents), numbers, spaces or hyphens"></label>
+      </div>
+    </div>
+    <div class="bar"><button id="fxLabelInstall" type="button" class="primary">Install label</button><button id="fxLabelSave" type="button">Save .ZDL</button></div>
+    <p id="fxLabelStatus" class="hint" role="status" aria-live="polite"></p>
+  </details>
   <details><summary>Restore from a backup</summary>
     <p class="hint">Puts back the effects in a “Back up all files” .zip that the pedal lacks or holds in another version, then the backup's effect list. Nothing is removed. Patches are not part of it: they have their own backup in Settings → Advanced.</p>
     <div class="bar"><input type="file" id="fxRestoreFile" accept=".zip" aria-label="Choose a backup .zip"><button id="fxRestore" type="button">Restore</button></div>
@@ -891,7 +904,7 @@
   <button id="openSupport" type="button" aria-haspopup="dialog" aria-controls="supportDialog" title="Support the ZoomMultistompZDL project"><span aria-hidden="true">♡</span> Support</button>
   <button id="clearNotice" aria-label="Clear notification" title="Clear notification">✕</button>
 </footer>
-<script src="cover_art.js"></script><script src="zdl_strip.js"></script><script src="slot_identity.js"></script><script src="nam_loader.js"></script><script src="cab_loader.js"></script>
+<script src="cover_art.js"></script><script src="zdl_strip.js"></script><script src="slot_identity.js"></script><script src="nam_loader.js"></script><script src="cab_loader.js"></script><script src="patch_label.js"></script>
 <script>
 "use strict";
 /* ---------- patch codec (bit tables ported from g200kg/zoom-ms-utility, MIT) */
@@ -1008,6 +1021,14 @@ const DB={"custom":[{"name":"Arrakis","fxid":473,"gid":8,"category":"Delay","id"
   }
  }
 })();
+// fork addition: patch labels (patch_label.js) use the top cab slots. Their own
+// Mix default, so a label added to a patch starts exactly dry.
+for(const e of DB.custom){
+ const n=e.cabSlot?PatchLabel.patchOfSlot(e.cabSlot):0;if(!n)continue;
+ e.labelNo=n;e.params=e.params.map((k,i)=>i===0?{...k,default:0}:k);
+}
+const LABELS_KEY='ms70_labels';   // patch number -> the label's name, for labels made here
+function readLabels(){try{const m=JSON.parse(localStorage.getItem(LABELS_KEY)||'{}');return m&&typeof m==='object'?m:{};}catch{return {};}}
 // Pictures for captures and cabs named in this browser's loader: drawn from
 // the name and icon chosen there (cover_art.js, the loader's own code), so PE
 // shows what the pedal shows. Loaded from the template manifests; until they
@@ -1015,7 +1036,10 @@ const DB={"custom":[{"name":"Arrakis","fxid":473,"gid":8,"category":"Delay","id"
 const NAM_BASE_COVERS=new Map(DB.custom.filter(e=>e.namSlot||e.cabSlot).map(e=>[e.id,e.cover]));
 let COVER_BLOCKS={};
 function coverB64(block,name,icon){
- try{const px=CoverArt.draw(block,name,icon),b=new Uint8Array(1024);for(let i=0;i<px.length;i++)if(px[i])b[i>>3]|=0x80>>(i&7);
+ try{return pixelsB64(CoverArt.draw(block,name,icon));}catch{return null;}
+}
+function pixelsB64(px){
+ try{const b=new Uint8Array(1024);for(let i=0;i<px.length;i++)if(px[i])b[i>>3]|=0x80>>(i&7);
   let s='';for(const x of b)s+=String.fromCharCode(x);return btoa(s);}catch{return null;}
 }
 Promise.all([['nam','nam_template/multi.json'],['cab','cab_template/cab.json']].map(([k,u])=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(m=>{if(m&&m.cover)COVER_BLOCKS[k]=m.cover;}).catch(()=>{})))
@@ -1053,7 +1077,13 @@ function syncNamCaptureNames(){
  }
  let cabs=[];try{cabs=JSON.parse(localStorage.getItem('cabir-cabs-v1')||'[]');}catch{}
  if(!Array.isArray(cabs))cabs=[];
- for(const e of DB.custom.filter(e=>e.cabSlot)){
+ for(const e of DB.custom.filter(e=>e.labelNo)){
+  const own=String(readLabels()[e.labelNo]||''),name='Label '+e.labelNo+(own?' · '+own:''),on=!!e.pedalFile;   // listed once it is on the pedal
+  if(e.name!==name||e.cabNamed!==on){e.name=name;e.cabNamed=on;changed=true;}
+  const cover=(own&&pixelsB64(PatchLabel.draw(e.labelNo,own)))||NAM_BASE_COVERS.get(e.id);
+  if(e.cover!==cover){e.cover=cover;changed=true;}
+ }
+ for(const e of DB.custom.filter(e=>e.cabSlot&&!e.labelNo)){
   const item=cabs.find(x=>x&&x.slot===e.cabSlot&&/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,7}$/.test(x.name));
   const short=item?.name||(e.pedalFile&&pedalCapName(e))||e.captureName;
   e.capInfo=item||null;   // fork addition: the cab's record for the effect picker
@@ -2401,7 +2431,7 @@ function noteSeen(){
 noteSeen();
 const fxDate=e=>e.pedalDate||lsGet("ms70_fxseen",{})[seenKey(e)]||0;
 const STOCK_IDS=new Set(DB.stock.map(e=>e.id));
-const fxKind=e=>!e?"custom":e.namSlot?"nam":e.cabSlot?"cab":STOCK_IDS.has(e.id)?"stock":"custom";
+const fxKind=e=>!e||e.labelNo?"custom":e.namSlot?"nam":e.cabSlot?"cab":STOCK_IDS.has(e.id)?"stock":"custom";
 const FXP_TABS=[["all","All"],["recent","Recent"],["nam","NAM"],["cab","Cab"],["custom","Custom"],["stock","Stock"]];
 // What an effect is, for the picker's type buttons. Stock: from the pedal group
 // (some groups have no name in the DB). Custom effects all sit in group 8
@@ -2417,7 +2447,7 @@ for(const [type,names] of Object.entries({
   delay:"Mangle Dissolve Hydra Spiral Spool GridDly",reverb:"Rooms Galactic",
   sfx:"Microlm Shatter Arrakis Corrupt GenLoss Howl Taffy Stasis Rewire Gyre Choral DubSiren S.GN_L Scrub",
   tool:"Loop Scope Spectrum Ring Skull"}))for(const n of names.split(" "))CUSTOM_TYPE[n]=type;
-const fxType=e=>!e||e.cabSlot?"":e.namSlot?"amp":STOCK_IDS.has(e.id)?STOCK_TYPE[e.category]||"":CUSTOM_TYPE[e.name.replace(/ \(old.*$/,"")]||"";
+const fxType=e=>e&&e.labelNo?"tool":!e||e.cabSlot?"":e.namSlot?"amp":STOCK_IDS.has(e.id)?STOCK_TYPE[e.category]||"":CUSTOM_TYPE[e.name.replace(/ \(old.*$/,"")]||"";
 // A modal <dialog> parented to <html> (like the A-/A+ zoom target's sibling) so
 // the body zoom doesn't double up; the dialog applies --ui-zoom itself.
 const fxPicker=document.createElement("dialog");
@@ -2585,7 +2615,8 @@ function effectOptions(sel,unknownId,currentId){
   const mine=DB.custom.filter(e=>!e.credit&&!(reserved(e)&&e.id!==currentId));
   const byName=(a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true});
   group("★ My NAM captures",mine.filter(e=>e.namSlot).sort(byName));
-  group("★ My cabs",mine.filter(e=>e.cabSlot).sort(byName));
+  group("★ My cabs",mine.filter(e=>e.cabSlot&&!e.labelNo).sort(byName));
+  group("★ Patch labels",mine.filter(e=>e.labelNo).sort(byName));
   group("★ Custom effects",mine.filter(e=>!e.namSlot&&!e.cabSlot).sort(byName));
   // Effects made by others (third-party packs in dist/): one group per maker, credited.
   const makers=new Map();for(const e of DB.custom) if(e.credit){if(!makers.has(e.credit))makers.set(e.credit,[]);makers.get(e.credit).push(e);}
@@ -3614,9 +3645,10 @@ function fsOurs(name,info){
   if(!info)return false;
   const up=name.toUpperCase();
   if(fsIndex&&fsIndex.some(e=>e.file.toUpperCase()===up&&e.gid===info.gid&&e.fxid===info.fxid))return true;
+  if(PatchLabel.isLabel(up,info))return true;
   return /^(NAM|C)\d/.test(up)&&info.gid===8&&info.fxid>=500&&info.fxid<=957;
 }
-const fsMaybeOurs=name=>/\.ZDL$/i.test(name)&&((fsIndex&&fsIndex.some(e=>e.file.toUpperCase()===name.toUpperCase()))||/^(NAM|C)\d/i.test(name));
+const fsMaybeOurs=name=>/\.ZDL$/i.test(name)&&((fsIndex&&fsIndex.some(e=>e.file.toUpperCase()===name.toUpperCase()))||/^(NAM|C|LBL)\d/i.test(name));
 // One effect's header (ID and version), read once per file version.
 async function fsHead(f){
   const key=f.name.toUpperCase(),known=fsHeads.get(key);
@@ -3708,10 +3740,24 @@ function fsRender(){
   }
 }
 function fsOffer(bytes,name){const a=$("fxSave");a.href=URL.createObjectURL(new Blob([new Uint8Array(bytes)]));a.download=name;a.textContent="Save "+name;a.hidden=false;}
+// fork addition: the list is only changed if it has the known layout, 13-byte
+// steps of section start, records, section end, then zeros (as in Zoom's own).
+function fsListSound(list){
+  let open=false,at=0,sections=0;
+  const mark=c=>list[at]===c&&list[at+1]===c&&list[at+2]===c&&list[at+3]===0;
+  for(;at+13<=list.length;at+=13){
+    if(!open&&mark(0x3e)){open=true;sections++;}
+    else if(open&&mark(0x3c))open=false;
+    else if(open){const n=fsRecord(list,at);if(n&&!/^[^\0.]{1,8}\.[^\0.]{1,3}$/.test(n))return false;}   // Zoom's group 0 has an empty record
+    else break;
+  }
+  return !open&&sections>0&&list.slice(at).every(b=>b===0);
+}
 // Before the first change in a session, read the effect list and offer it for saving.
 async function fsKeepList(){
   const list=await fsRead(FS_LIST);
   if(list.length!==4108)throw new Error("Could not read the effect list back; nothing was changed.");
+  if(!fsListSound(list))throw new Error("The pedal's effect list has a layout this editor doesn't know; nothing was changed.");
   if(!fsListSaved){fsOffer(list,"pedal-"+FS_LIST);fsListSaved=true;}
   return list;
 }
@@ -3798,18 +3844,19 @@ let fsNam=null;   // the chosen capture: {file, text, model}
 // Capture and cab slots from effect IDs (nam_loader.js namFxid, cab_loader.js).
 const namSlotOf=fxid=>fxid>=900&&fxid<=907?fxid-899:fxid>=950&&fxid<=957?fxid-941:fxid>=500&&fxid<=699?fxid-483:0;
 const cabSlotOf=fxid=>fxid>=930&&fxid<=945?fxid-929:fxid>=700&&fxid<=899?fxid-683:0;
-function fsCaptures(){
+// labels: also the patch labels, which sit in the top cab slots (167-216).
+function fsCaptures(labels=false){
   if(!fsFiles)return [];
   // By effect ID, not file name: a renamed capture is still that slot's capture.
   return fsFiles.files.filter(f=>f.info&&f.info.gid===8).map(f=>{
     const n=namSlotOf(f.info.fxid);
     return {f,nam:n>0,slot:n||cabSlotOf(f.info.fxid)};
-  }).filter(c=>c.slot).sort((a,b)=>b.nam-a.nam||a.slot-b.slot);
+  }).filter(c=>c.slot&&(labels||c.nam||c.slot<167)).sort((a,b)=>b.nam-a.nam||a.slot-b.slot);
 }
 // fork addition: note which capture/cab slots the pedal really has, for the effect list.
 function fsMarkPedalCaps(){
   if(!fsFiles)return false;
-  const caps=fsCaptures();let changed=false;
+  const caps=fsCaptures(true);let changed=false;
   for(const e of DB.custom){
     if(!e.namSlot&&!e.cabSlot)continue;
     const c=caps.find(c=>c.nam?c.slot===e.namSlot:c.slot===e.cabSlot),
@@ -3821,7 +3868,7 @@ function fsMarkPedalCaps(){
     const m={};for(const e of DB.custom)if(e.pedalFile)m[e.namSlot?"n"+e.namSlot:"c"+e.cabSlot]=e.pedalFile;
     try{localStorage.setItem(PEDAL_CAPS_KEY,JSON.stringify(m));}catch{}
   }
-  if(changed)log("[FxPicker] on the pedal: "+caps.filter(c=>c.nam).length+" NAM, "+caps.filter(c=>!c.nam).length+" cabs");
+  if(changed)log("[FxPicker] on the pedal: "+caps.filter(c=>c.nam).length+" NAM, "+caps.filter(c=>!c.nam).length+" cabs and labels");
   return changed;
 }
 function fsRenderNam(){
@@ -3837,7 +3884,7 @@ function fsRenderNam(){
       const acts=document.createElement("div");acts.className="acts";const b=document.createElement("button");b.type="button";b.textContent="Remove";b.onclick=midiAction(()=>fsRemove(f.name));if(fsOurs(f.name,f.info))acts.appendChild(b);rows.appendChild(acts);
     }
   }
-  fsNamSlots();fsCabSlots();
+  fsNamSlots();fsCabSlots();fsRenderLabels();
 }
 // Where the capture goes: a new slot (an unused ID, picked here) or in place of
 // a capture already on the pedal. Patches remember a capture by its slot's ID.
@@ -3941,6 +3988,44 @@ async function fsCabInstall(){
   await fsTidyList();
   fsRenderNam();
   fsCabSay("Installed as "+CabLoader.pedalName(name)+" (slot "+slot+"). Power-cycle the pedal.");
+}
+// fork addition: patch labels (patch_label.js), installed the same way.
+const fsLabelSay=t=>{$("fxLabelStatus").textContent=t;};
+function fsLabelPreview(){
+  const cv=$("fxLabelPreview"),px=PatchLabel.draw($("fxLabelNo").value||1,$("fxLabelName").value.trim().toUpperCase()||"NAME"),g=cv.getContext("2d");
+  g.fillStyle=tok("--screen-bg","#111");g.fillRect(0,0,cv.width,cv.height);g.fillStyle=tok("--screen-fg","#dfe2ff");
+  const sx=cv.width/128,sy=cv.height/64;
+  for(let y=0;y<64;y++)for(let x=0;x<128;x++)if(px[y*128+x])g.fillRect(x*sx,y*sy,Math.ceil(sx),Math.ceil(sy));
+}
+function fsRenderLabels(){
+  const rows=$("fxLabelRows"),names=readLabels();rows.textContent="";
+  for(const f of fsFiles?fsFiles.files.filter(f=>PatchLabel.isLabel(f.name,f.info)):[]){
+    const n=900-f.info.fxid,row=document.createElement("div"),b=document.createElement("button");
+    row.className="bar";row.append("Patch "+n+(names[n]?" · "+names[n]:"")+" ("+f.name+") ");
+    b.type="button";b.textContent="Remove";b.onclick=midiAction(()=>fsRemove(f.name));row.appendChild(b);rows.appendChild(row);
+  }
+}
+async function fsLabelMake(){
+  const n=Number($("fxLabelNo").value),name=PatchLabel.labelName($("fxLabelName").value);
+  const mr=await fetch("cab_template/cab.json",{cache:"no-store"});if(!mr.ok)throw new Error("The label engine files are unavailable.");
+  const manifest=await mr.json(),tr=await fetch("cab_template/"+manifest.generated.file,{cache:"no-store"});
+  if(!tr.ok)throw new Error("The label engine files are unavailable.");
+  return {n,...await PatchLabel.make(await tr.arrayBuffer(),manifest,n,name,PatchLabel.draw(n,name))};
+}
+async function fsLabelInstall(){
+  if(!midiOut){banner("Connect MIDI first.");return;}
+  let l;fsLabelSay("");
+  try{fsCanWrite();l=await fsLabelMake();}
+  catch(e){fsLabelSay("Not installed: "+e.message);throw e;}
+  if(!confirm("Install the label “"+l.n+" "+l.name+"” ("+l.file+", "+l.bytes.length+" bytes)? A label this patch number already has is replaced. The current effect list is offered for saving first: save it. Don't touch the pedal or the cable."))return;
+  fsLabelSay("Installing "+l.file+"…");
+  try{if(!await fsInstall(l.file,Array.from(l.bytes),{confirmed:true}))return;}
+  catch(e){fsLabelSay("Not installed: "+e.message);throw e;}
+  try{localStorage.setItem(LABELS_KEY,JSON.stringify({...readLabels(),[l.n]:l.name}));}catch{}
+  if(syncNamCaptureNames())render();
+  fsRenderLabels();
+  log("[PatchLabel] installed "+l.file+" id 8/"+l.fxid+" \""+l.name+"\"");
+  fsLabelSay("Installed and read back identical. Power-cycle the pedal, then put “Label "+l.n+" · "+l.name+"” in the first slot of patch "+l.n+" and save the patch.");
 }
 // TONE3000 (https://www.tone3000.com/api): pick a capture or cab IR in TONE3000's
 // own browser (the Select flow: OAuth with PKCE, in a popup that lands on
@@ -4503,6 +4588,16 @@ $("fxCabCode").oninput=()=>{fsPackNames("cab");fsPackRender("cab");};
 $("fxCabFileBtn").onclick=()=>$("fxCabFile").click();
 $("fxCabSlot").onchange=()=>{$("fxCabSlot").dataset.picked=$("fxCabSlot").value;};
 $("fxCabInstall").onclick=midiAction(fsCabInstall);
+for(let n=1;n<=PatchLabel.PATCHES;n++){const o=document.createElement("option");o.value=o.textContent=n;$("fxLabelNo").appendChild(o);}
+$("fxLabelNo").onchange=()=>{$("fxLabelName").value=readLabels()[$("fxLabelNo").value]||"";fsLabelPreview();};
+$("fxLabelName").oninput=fsLabelPreview;
+$("fxLabelName").value=readLabels()[1]||"";
+$("fxLabelBox").ontoggle=fsLabelPreview;
+$("fxLabelInstall").onclick=midiAction(fsLabelInstall);
+$("fxLabelSave").onclick=()=>fsLabelMake().then(l=>{
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([l.bytes]));a.download=l.file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  fsLabelSay(l.file+" saved, for Effect Manager.");
+}).catch(e=>fsLabelSay(e.message));
 fsRenderNam();
 $("fxInstallFile").onclick=midiAction(async()=>{
   const f=$("fxFile").files[0];if(!f){banner("Choose a .ZDL file first.");return;}

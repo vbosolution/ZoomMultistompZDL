@@ -9,7 +9,7 @@ test('capture sync restores original DSP costs when saved overrides disappear or
   let saved=[{slot:1,shortName:'eco',cost:160}];
   const e={namSlot:1,name:'NAMLite-original',captureName:'original',cost:baseline};
   const c=context({DB:{custom:[e]},localStorage:{getItem:k=>k==='namlite-captures-v1'?JSON.stringify(saved):'[]'}});
-  vm.runInContext(['const NAM_BASE_COVERS=','let COVER_BLOCKS=','const NAM_BASE_COSTS='].map(k=>src.split('\n').find(l=>l.startsWith(k))).join('\n')+'\n'+fn('coverB64')+'\n'+fn('syncNamCaptureNames'),c);
+  vm.runInContext(['const NAM_BASE_COVERS=','let COVER_BLOCKS=','const NAM_BASE_COSTS='].map(k=>src.split('\n').find(l=>l.startsWith(k))).join('\n')+'\n'+fn('coverB64')+fn('pixelsB64')+'\n'+fn('syncNamCaptureNames'),c);
   assert.equal(c.syncNamCaptureNames(),true);assert.equal(e.cost,160);
   saved=[];assert.equal(c.syncNamCaptureNames(),true);
   assert.equal(e.cost,baseline);assert.equal(e.name,'NAMLite-original');
@@ -249,7 +249,7 @@ test('capture pictures follow the loader name and icon, and fall back to the DB 
  const e={namSlot:1,id:7,name:'NAMLite — capture 1',cost:194,cover:'DBPIC'};
  const c=context({DB:{custom:[e]},CoverArt:A,btoa:s=>Buffer.from(s,'binary').toString('base64'),
   localStorage:{getItem:k=>k==='namlite-captures-v1'?JSON.stringify(saved):'[]'}});
- vm.runInContext(['const NAM_BASE_COVERS=','let COVER_BLOCKS=','const NAM_BASE_COSTS='].map(k=>src.split('\n').find(l=>l.startsWith(k))).join('\n')+'\n'+fn('coverB64')+'\n'+fn('syncNamCaptureNames')+'\nthis.setBlocks=b=>{COVER_BLOCKS=b;};',c);
+ vm.runInContext(['const NAM_BASE_COVERS=','let COVER_BLOCKS=','const NAM_BASE_COSTS='].map(k=>src.split('\n').find(l=>l.startsWith(k))).join('\n')+'\n'+fn('coverB64')+fn('pixelsB64')+'\n'+fn('syncNamCaptureNames')+'\nthis.setBlocks=b=>{COVER_BLOCKS=b;};',c);
  c.syncNamCaptureNames();assert.equal(e.cover,'DBPIC','no manifest yet: DB picture');
  c.setBlocks({nam:cover});c.syncNamCaptureNames();
  const px=A.draw(cover,'smokey','skull'),b=Buffer.alloc(1024);px.forEach((v,i)=>{if(v)b[i>>3]|=0x80>>(i&7);});
@@ -270,7 +270,7 @@ test('captures and cabs found on the pedal are named without a loader record, an
  const c=context({DB:{custom:[c1,c8,c9,c5,n12,n3]},fsFiles:null,
   localStorage:{getItem:k=>k==='cabir-cabs-v1'?JSON.stringify(cabs):store[k]??null,setItem:(k,v)=>{store[k]=v;}}});
  vm.runInContext(['const NAM_BASE_COVERS=','let COVER_BLOCKS=','const NAM_BASE_COSTS=','const PEDAL_CAPS_KEY=','const namSlotOf=','const cabSlotOf='].map(k=>src.split('\n').find(l=>l.startsWith(k))).join('\n')
-  +'\n'+['coverB64','pedalCapName','syncNamCaptureNames','loadPedalCaps','fsCaptures','fsMarkPedalCaps'].map(fn).join('\n'),c);
+  +'\n'+['coverB64','pixelsB64','pedalCapName','syncNamCaptureNames','loadPedalCaps','fsCaptures','fsMarkPedalCaps'].map(fn).join('\n'),c);
  const scan=files=>{c.fsFiles={files};const r=c.fsMarkPedalCaps();c.syncNamCaptureNames();return r;};
  assert.equal(c.fsMarkPedalCaps(),false);
  assert.equal(scan([f('C165150.ZDL',930),f('C08DEATH.ZDL',937),f('C09DEATH.ZDL',938),f('NAM12abc.ZDL',953),f('NAM3.ZDL',902)]),true);

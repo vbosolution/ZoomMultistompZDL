@@ -12,8 +12,8 @@ function zdl(fxid,size=5000,fill=1,{gid=8,head=0x4c}={}){
 }
 function list(names){
  const out=[];for(const g of [0,1,8,9]){out.push(0x3e,0x3e,0x3e,0,g,0,0,0,0,0,0,0,0);
-  for(const n of g===8?names:[]){const r=Array(13).fill(0);[...n].forEach((c,i)=>{r[i]=c.charCodeAt(0);});out.push(...r);}
-  out.push(0x3c,0x3c,0x3c,0);}
+  for(const n of g===8?names:g===0?['']:[]){const r=Array(13).fill(0);[...n].forEach((c,i)=>{r[i]=c.charCodeAt(0);});out.push(...r);}
+  out.push(0x3c,0x3c,0x3c,...Array(10).fill(0));}   // every step is 13 bytes, as in Zoom's own list
  while(out.length<4108)out.push(0);return out;
 }
 // opts.fail(op,name,count): true = the pedal does not answer that write block.
@@ -23,7 +23,7 @@ function pedal(files,{dev=0x58,trial=true,confirm=()=>true}={}){
  const el=new Proxy({},{get:(t,k)=>k==='appendChild'||k==='click'?()=>{}:t[k],set:(t,k,v)=>{t[k]=v;return true;}}),els={};
  const c=vm.createContext({console,setTimeout,clearTimeout,Promise,Map,Set,Math,Array,Number,String,Error,Object,Uint8Array,Blob,TextEncoder,JSON,
   URL:{createObjectURL:()=>'blob:'},DEVID:dev,READ_ONLY:dev!==0x61&&!trial,WRITE_TRIAL:dev!==0x61&&trial,midiOut:{},sleep:async()=>{},log:()=>{},banner:()=>{},
-  $:id=>els[id]??={dataset:{},files:[]},confirm:m=>{P.asked.push(m);return confirm(m);},fsRender:()=>{},fsRenderNam:()=>{},fsVersion:parseFloat,
+  $:id=>els[id]??={dataset:{},files:[]},confirm:m=>{P.asked.push(m);return confirm(m);},fsRender:()=>{},fsRenderNam:()=>{},fsVersion:parseFloat,PatchLabel:require('../patch_label.js'),
   fetch:async()=>({ok:true,json:async()=>({effects:[]})}),localStorage:{getItem:()=>null,setItem:()=>{}}});
  vm.runInContext('let fsWaiter=null,fsFiles=null,fsIndex=null,fsStock=null,fsListSaved=false;\n'+between('const fsHeads=new Map();','function fsRender(){')
   +between('function fsOffer(','async function fsInstallIndexed(')+between('function fsRestorePlan(','$("fxScan").onclick'),c);
@@ -48,7 +48,7 @@ function pedal(files,{dev=0x58,trial=true,confirm=()=>true}={}){
  };
  // The editor sees replies with the leading status byte kept, as onMidi hands them over.
  c.fsAsk=async body=>P.ask(Array.from(body));
- P.c=c;P.list=()=>c.fsRecords(P.files.get(LIST)).map(r=>r.name);return P;
+ P.c=c;P.list=()=>c.fsRecords(P.files.get(LIST)).map(r=>r.name).filter(Boolean);return P;
 }
 const base=()=>({[LIST]:list(['A.ZDL','B.ZDL']),'A.ZDL':zdl(10),'B.ZDL':zdl(11)});
 const same=(a,b)=>assert.deepEqual(Array.from(a),Array.from(b));
@@ -85,6 +85,17 @@ test('no room in blocks or file slots: nothing is written',async()=>{
  await assert.rejects(P.c.fsInstall('C01abc.ZDL',zdl(930,15970)),/Not enough room/);assert.deepEqual(P.writes,[]);
  const g=base();for(let i=0;i<197;i++)g['T'+i+'.TXT']=[1];P=pedal(g);
  await assert.rejects(P.c.fsInstall('C01abc.ZDL',zdl(930)),/no free file slot/);assert.deepEqual(P.writes,[]);
+});
+test('a patch label installs, and installing it again replaces it without a second list entry',async()=>{
+ const P=pedal(base());await P.c.fsInstall('LBL01.ZDL',zdl(899,15970,1));await P.c.fsInstall('LBL01.ZDL',zdl(899,15970,2));
+ assert.equal(P.files.get('LBL01.ZDL').at(-1),2);assert.deepEqual(Array.from(P.list()),['A.ZDL','B.ZDL','LBL01.ZDL']);
+ await assert.rejects(P.c.fsInstall('LBL02.ZDL',zdl(899)),/not one of this project/);
+});
+test('a list in an unknown layout is never changed',async()=>{
+ for(const harm of [l=>{l.splice(13,9);l.push(...Array(9).fill(0));},l=>{l[4000]=5;},l=>{l.fill(0);}]){
+  const f=base();harm(f[LIST]);const P=pedal(f);
+  await assert.rejects(P.c.fsInstall('LBL01.ZDL',zdl(899)),/layout this editor doesn't know/);assert.deepEqual(P.writes,[]);
+ }
 });
 test('remove takes the list entry out before the file',async()=>{
  const f=base();f['C01ABC.ZDL']=zdl(930);f[LIST]=list(['A.ZDL','C01ABC.ZDL','B.ZDL']);const P=pedal(f);
