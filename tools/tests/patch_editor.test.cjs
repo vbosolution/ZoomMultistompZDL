@@ -263,14 +263,14 @@ test('the whole editor script compiles (no duplicate top-level names)',()=>{
  for(const code of scripts)assert.doesNotThrow(()=>new vm.Script(code));
 });
 test('captures and cabs found on the pedal are named without a loader record, and dropped when removed',()=>{
- let cabs=[];
+ let cabs=[];const store={};
  const e=(k,slot)=>({[k]:slot,id:slot+(k==='cabSlot'?1000:0),name:'',cost:1});
  const c1=e('cabSlot',1),c8=e('cabSlot',8),c9=e('cabSlot',9),c5=e('cabSlot',5),n12=e('namSlot',12),n3=e('namSlot',3);
  const f=(name,fxid)=>({name,info:{gid:8,fxid,version:'0.30'}});
  const c=context({DB:{custom:[c1,c8,c9,c5,n12,n3]},fsFiles:null,
-  localStorage:{getItem:k=>k==='cabir-cabs-v1'?JSON.stringify(cabs):'[]'}});
- vm.runInContext(['const NAM_BASE_COVERS=','let COVER_BLOCKS=','const NAM_BASE_COSTS=','const namSlotOf=','const cabSlotOf='].map(k=>src.split('\n').find(l=>l.startsWith(k))).join('\n')
-  +'\n'+['coverB64','pedalCapName','syncNamCaptureNames','fsCaptures','fsMarkPedalCaps'].map(fn).join('\n'),c);
+  localStorage:{getItem:k=>k==='cabir-cabs-v1'?JSON.stringify(cabs):store[k]??null,setItem:(k,v)=>{store[k]=v;}}});
+ vm.runInContext(['const NAM_BASE_COVERS=','let COVER_BLOCKS=','const NAM_BASE_COSTS=','const PEDAL_CAPS_KEY=','const namSlotOf=','const cabSlotOf='].map(k=>src.split('\n').find(l=>l.startsWith(k))).join('\n')
+  +'\n'+['coverB64','pedalCapName','syncNamCaptureNames','loadPedalCaps','fsCaptures','fsMarkPedalCaps'].map(fn).join('\n'),c);
  const scan=files=>{c.fsFiles={files};const r=c.fsMarkPedalCaps();c.syncNamCaptureNames();return r;};
  assert.equal(c.fsMarkPedalCaps(),false);
  assert.equal(scan([f('C165150.ZDL',930),f('C08DEATH.ZDL',937),f('C09DEATH.ZDL',938),f('NAM12abc.ZDL',953),f('NAM3.ZDL',902)]),true);
@@ -280,4 +280,8 @@ test('captures and cabs found on the pedal are named without a loader record, an
  cabs=[{slot:8,name:'deathmtl'}];c.syncNamCaptureNames();assert.equal(c8.name,'CabIR-deathmtl');
  cabs=[];assert.equal(scan([f('C09DEATH.ZDL',938)]),true);
  assert(!c8.cabNamed);assert(c9.cabNamed);assert.equal(c.fsMarkPedalCaps(),false);
+ // a page reload keeps the last read; an unreadable header keeps the cab, a missing file drops it
+ c9.pedalFile='';c.fsFiles=null;c.loadPedalCaps();c.syncNamCaptureNames();assert.equal(c9.name,'CabIR-DEATH (slot 9)');assert(!c8.cabNamed);
+ assert.equal(scan([{name:'C09DEATH.ZDL',info:null}]),false);assert(c9.cabNamed);
+ assert.equal(scan([]),true);assert(!c9.cabNamed);c.loadPedalCaps();assert.equal(c9.pedalFile,'');
 });

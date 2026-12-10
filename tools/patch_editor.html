@@ -1059,6 +1059,18 @@ function syncNamCaptureNames(){
  }
  return changed;
 }
+// fork addition: the captures and cabs of the last pedal read, so a page reload
+// doesn't empty the list. The next read replaces them (fsMarkPedalCaps).
+const PEDAL_CAPS_KEY='ms70_pedalcaps';
+function loadPedalCaps(){
+ let m={};try{m=JSON.parse(localStorage.getItem(PEDAL_CAPS_KEY)||'{}')||{};}catch{}
+ for(const e of DB.custom){
+  if(!e.namSlot&&!e.cabSlot)continue;
+  const f=m[e.namSlot?'n'+e.namSlot:'c'+e.cabSlot];
+  e.pedalFile=typeof f==='string'&&/^(NAM|C)\d[^.]*\.ZDL$/i.test(f)?f:'';
+ }
+}
+loadPedalCaps();
 syncNamCaptureNames();
 window.addEventListener('storage',ev=>{if(ev.key==='namlite-captures-v1'||ev.key==='cabir-cabs-v1'){if(syncNamCaptureNames())render();}});
 window.addEventListener('focus',()=>{if(syncNamCaptureNames())render();});
@@ -2459,7 +2471,7 @@ function fxpRender({keep=false,read=true}={}){
   note.textContent=pedOn&&!pedal?"Connect, then Effects → Read the pedal, to filter by the pedal.":pedal?pedal.left?"":pedal.set.size+" effects on the pedal":"";
   if(pedal&&pedal.left&&read)fxpReadIds();
   const hit=r=>{   // until Zoom's files are read, only captures and cabs can be ruled out
-    if(pedal&&r.e&&(!pedal.left||r.kind==="nam"||r.kind==="cab")&&!pedal.set.has(r.e.gid+":"+r.e.fxid))return false;
+    if(pedal&&r.e&&(r.kind==="nam"||r.kind==="cab"?!r.e.pedalFile:!pedal.left&&!pedal.set.has(r.e.gid+":"+r.e.fxid)))return false;
     if(!q.length)return true;if(!r.e)return false;
     // Word-start match: "nam" finds NAMLite-…, not Dy-nam-ics.
     const words=[r.label,r.full,FX_TYPE_LABEL[r.type],r.kind==="stock"?r.e.category:"",r.e.credit,r.group].join(" ").toLowerCase().split(/[^a-z0-9]+/);
@@ -2780,7 +2792,7 @@ async function setSlotEffect(s,ne,{keepParams=false}={}){
   await materialize();
   log("wrote patch to buffer — effect set to "+(ne?ne.name:"empty"));
   const nid=f[1]>>>0;
-  if(nid && !seenOnPedal.has(nid) && !ne?.pedalFile && library.filter(Boolean).length>0){
+  if(nid && !seenOnPedal.has(nid) && !(fsFiles&&ne?.pedalFile) && library.filter(Boolean).length>0){
     log(`"${ne?ne.name:"?"}" has not appeared in any patch on this pedal. The list `
        +`here is the full catalogue from every MS/G1/B1 model, not what is `
        +`installed on YOUR unit — if Effect Manager has not written it, the slot `
@@ -3589,7 +3601,7 @@ const fsMaybeOurs=name=>/\.ZDL$/i.test(name)&&((fsIndex&&fsIndex.some(e=>e.file.
 async function fsHead(f){
   const key=f.name.toUpperCase(),known=fsHeads.get(key);
   if(known&&known.size===f.size)return known.info;
-  const info=fsInfo(await fsRead(f.name,1));fsHeads.set(key,{size:f.size,info});return info;
+  const info=fsInfo(await fsRead(f.name,1));if(info)fsHeads.set(key,{size:f.size,info});return info;   // a failed read is tried again next time
 }
 // Every effect's ID, for the clash check before a new install.
 async function fsAllIds(){
@@ -3747,8 +3759,14 @@ function fsMarkPedalCaps(){
   const caps=fsCaptures();let changed=false;
   for(const e of DB.custom){
     if(!e.namSlot&&!e.cabSlot)continue;
-    const c=caps.find(c=>c.nam?c.slot===e.namSlot:c.slot===e.cabSlot),file=c?c.f.name:"";
+    const c=caps.find(c=>c.nam?c.slot===e.namSlot:c.slot===e.cabSlot),
+      // a file still listed whose header could not be read this time is kept
+      kept=!c&&e.pedalFile&&fsFiles.files.some(f=>f.name===e.pedalFile&&!f.info),file=c?c.f.name:kept?e.pedalFile:"";
     if((e.pedalFile||"")!==file){e.pedalFile=file;changed=true;}
+  }
+  if(changed){
+    const m={};for(const e of DB.custom)if(e.pedalFile)m[e.namSlot?"n"+e.namSlot:"c"+e.cabSlot]=e.pedalFile;
+    try{localStorage.setItem(PEDAL_CAPS_KEY,JSON.stringify(m));}catch{}
   }
   if(changed)log("[FxPicker] on the pedal: "+caps.filter(c=>c.nam).length+" NAM, "+caps.filter(c=>!c.nam).length+" cabs");
   return changed;
