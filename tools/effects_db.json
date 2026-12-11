@@ -1,6 +1,177 @@
 {
  "custom": [
   {
+   "name": "ADSR",
+   "fxid": 426,
+   "gid": 8,
+   "category": "Delay",
+   "id": 5505808,
+   "params": [
+    {
+     "name": "Slot",
+     "max": 6,
+     "default": 0,
+     "choices": [
+      {
+       "label": "Off",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "1",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "2",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      },
+      {
+       "label": "3",
+       "from": 3,
+       "to": 3,
+       "value": 3
+      },
+      {
+       "label": "4",
+       "from": 4,
+       "to": 4,
+       "value": 4
+      },
+      {
+       "label": "5",
+       "from": 5,
+       "to": 5,
+       "value": 5
+      },
+      {
+       "label": "6",
+       "from": 6,
+       "to": 6,
+       "value": 6
+      }
+     ]
+    },
+    {
+     "name": "Knob",
+     "max": 8,
+     "default": 0,
+     "choices": [
+      {
+       "label": "1",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "2",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "3",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      },
+      {
+       "label": "4",
+       "from": 3,
+       "to": 3,
+       "value": 3
+      },
+      {
+       "label": "5",
+       "from": 4,
+       "to": 4,
+       "value": 4
+      },
+      {
+       "label": "6",
+       "from": 5,
+       "to": 5,
+       "value": 5
+      },
+      {
+       "label": "7",
+       "from": 6,
+       "to": 6,
+       "value": 6
+      },
+      {
+       "label": "8",
+       "from": 7,
+       "to": 7,
+       "value": 7
+      },
+      {
+       "label": "9",
+       "from": 8,
+       "to": 8,
+       "value": 8
+      }
+     ]
+    },
+    {
+     "name": "Depth",
+     "max": 100,
+     "default": 60
+    },
+    {
+     "name": "Attack",
+     "max": 100,
+     "default": 10
+    },
+    {
+     "name": "Decay",
+     "max": 100,
+     "default": 40
+    },
+    {
+     "name": "Sustain",
+     "max": 100,
+     "default": 50
+    },
+    {
+     "name": "Release",
+     "max": 100,
+     "default": 40
+    },
+    {
+     "name": "Sens",
+     "max": 100,
+     "default": 50
+    },
+    {
+     "name": "Dir",
+     "max": 1,
+     "default": 0,
+     "choices": [
+      {
+       "label": "Up",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "Down",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "cost": 6.0,
+   "cover": "JjYAAAAAAAAAAAAAAAAAAFVFAAAAAAAAAAAAAAAAAAB1JgAAAAAAAAAAAAAAAAAAVRUAAAAAAAAAAAAAAAAAAFZlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZzV1MFJXMCBVJgAAAAAAAFJFJ0B1VEBQV1UAAAAAAABiRidQdVYgcGdWAAAAAAAAQkUlUFUkEFBVVQAAAAAAAEc1dTBSJ2BQVSYAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAMAAAAAAAAAAeAAAAAAAAADwAAAAAAAAAEwAAAAAAAAAmAAAAAAAAABGAAAAAAAAAIwAAAAAAAAAQ4AAAAAAAACHAAAAAAAAAMDAAAAAAAABgYAAAAAAAACAcAAAAAAAAQDgAAAAAAAAgBgAAAAAAAEAMAAAAAAAAIAMAAAAAAABABgAAAAAAAGABwAAAAAAAwAOAAAAAAABAAH///4AAAIAA////AAAAQAAAAADAAACAAAAAAYAAAEAAAAAAYAAAgAAAAADAAADAAAAAADAAAYAAAAAAYAAAgAAAAAAcAAEAAAAAADgAAIAAAAAABwABAAAAAAAOAACAAAAAAAHgAQAAAAAAA8AAgAAAAAAAP4EAAAAAAAB/AIAAAAAAAAD/AAAAAAAAAfgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAADQnAAAAKpMAAABnZ1AAAABEUgAAACuqgAAAVFJQAAAAJFIAAAAzqwAAAFZicAAAABRSAAAAKqqAAABUQlAAAABnIgAAACqTAAAAZ0JQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+   "lfoTarget": true
+  },
+  {
    "name": "Arrakis",
    "fxid": 473,
    "gid": 8,
@@ -20,6 +191,63 @@
    ],
    "cost": 20.0,
    "cover": "AAAAAAAAAAAAAAAAAAAAAH////////////////////5v///////////////////2f///////////////4D///n//jwPA/jxxAHgf/4AP//5//48DwP48cQB4H/4/4/f+f/+PA8D+PHEAeB/8//nr/n/8cRxHEcRx48f//f/96/5//HEcRxHEcePH//n//N3+f/xxHEcRxHHjx//5//zB/n/8AQPA8AQP4/j/+f/8//5//AEDwPAED+P4//3//f/+f/wBA8DwBA/j+P/8//n//n/8cRxHEcRx4/8f/j/j//5//HEcRxHEceP/H/+AD//+f/xxHEcRxHHj/x//4D///n/8cRxHEcRxAED///////5//HEcRxHEcQBA///////+f/xxHEcRxHEAQP///////n////////////////////5////////////wAAB////+f//////////gD///gH///n/////////4H/////+A//5v///////+B////////wP+cD//////Af/////////8Dn/AP///AP///////////nZ//8AAAP/////wAAB///++f//////////gD///gH//fn/////////4H/////+A//5v///////+B////////wN+cD/v/v/vAf/////////8Dn7ALu7uAP////////////Z+AAAAAA/////////////+be973ve973ve973ve973tn////////////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGd1VwAAAAABXUAAAAAAAABUJXQAAAAAAclAAAAAAAAAViV2AAAAAAHIgAAAAAAAAFQlVAAAAAABSUAAAAAAAABnI1cAAAAAAV1AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAAAA+AAAAAAAAAAH/wAAAAAAB/8AAAAAAAAADyeAAAAAAA8ngAAAAAAAAAwhgAAAAAAMIYAAAAAAAAAYIMAAAAAAGCDAAAAAAAAAGCDAAAAAABggwAAAAAAAABgAwAAAAAAYAMAAAAAAAAAMAYAAAAAADAGAAAAAAAAADweAAAAAAA8HgAAAAAAAAAf/AAAAAAAH/wAAAAAAAAAA+AAAAAAAAPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A=="
+  },
+  {
+   "name": "Aurora",
+   "fxid": 424,
+   "gid": 8,
+   "category": "Delay",
+   "id": 5243664,
+   "params": [
+    {
+     "name": "Decay",
+     "max": 100,
+     "default": 55
+    },
+    {
+     "name": "Tone",
+     "max": 100,
+     "default": 55
+    },
+    {
+     "name": "Low",
+     "max": 100,
+     "default": 15
+    },
+    {
+     "name": "Shimmer",
+     "max": 100,
+     "default": 0
+    },
+    {
+     "name": "Sub",
+     "max": 100,
+     "default": 0
+    },
+    {
+     "name": "Fifth",
+     "max": 100,
+     "default": 0
+    },
+    {
+     "name": "Detune",
+     "max": 100,
+     "default": 50
+    },
+    {
+     "name": "Width",
+     "max": 100,
+     "default": 60
+    },
+    {
+     "name": "Mix",
+     "max": 100,
+     "default": 40
+    }
+   ],
+   "cost": 45.0,
+   "cover": "JWJiAAAAAAAAAAAAAAAAAFVVVQAAAAAAAAAAAAAAAAB1ZWcAAAAAAAAAAAAAAAAAVVVVAAAAAAAAAAAAAAAAAFNSVQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZzJQcHMAAAAAAAAAAAAAAFRFIFBEAAAAAAAAAAAAAABWRyBwYgAAAAAAAAAAAAAAVEUgEBEAAAAAAAAAAAAAAGc1IGJmAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAABtgAAAAANoAAAAADtAAAAG37AAAAA234AAAAO23AABbftt4AAbbftsAAD7bftgFt+237YBtt+236APtt+22W37bftt+237bftt+23/7fjftt+237bftt+237bfuD+x+237bftt/3n7bftt+8AD+bbftt+23+CABt+23/wAAAlt+237bfoAAAH7bfsAAAAA37bftt++AAAAft++AAAAAftt+23/wAAAAAH/8AAAAAG237bf0AAAAAAAGAAAAAABbftt+wAAAAAAAAAAAAAAAN+23+QAAAAAAAAAAAAAAAH7bf4AAAAAAAAAAAAAAAAA9t/gAAAAAAAAAAAAAAAAAC3/gAAAAAAAAAAAAAAAAAACOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAAZzJQAAAOSuAAAAEJQAAAAFRFIAAABK6AAAABFUAAAABWRyAAAASuwAAAARXAAAAAVEUgAAAEqoAAAAEVwAAAAGc1IAAABErgAAAByUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+   "lfoTarget": true
   },
   {
    "name": "Breather",
@@ -79,6 +307,751 @@
    "credit": "Matujuice pack v1.5 by Luca Matturro (MIT)"
   },
   {
+   "name": "Carillon",
+   "fxid": 421,
+   "gid": 8,
+   "category": "Delay",
+   "id": 4850448,
+   "params": [
+    {
+     "name": "Cutoff",
+     "max": 100,
+     "default": 70
+    },
+    {
+     "name": "Reso",
+     "max": 100,
+     "default": 30
+    },
+    {
+     "name": "Decay",
+     "max": 100,
+     "default": 55
+    },
+    {
+     "name": "Key",
+     "max": 11,
+     "default": 0,
+     "choices": [
+      {
+       "label": "C",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "C#",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "D",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      },
+      {
+       "label": "D#",
+       "from": 3,
+       "to": 3,
+       "value": 3
+      },
+      {
+       "label": "E",
+       "from": 4,
+       "to": 4,
+       "value": 4
+      },
+      {
+       "label": "F",
+       "from": 5,
+       "to": 5,
+       "value": 5
+      },
+      {
+       "label": "F#",
+       "from": 6,
+       "to": 6,
+       "value": 6
+      },
+      {
+       "label": "G",
+       "from": 7,
+       "to": 7,
+       "value": 7
+      },
+      {
+       "label": "G#",
+       "from": 8,
+       "to": 8,
+       "value": 8
+      },
+      {
+       "label": "A",
+       "from": 9,
+       "to": 9,
+       "value": 9
+      },
+      {
+       "label": "A#",
+       "from": 10,
+       "to": 10,
+       "value": 10
+      },
+      {
+       "label": "B",
+       "from": 11,
+       "to": 11,
+       "value": 11
+      }
+     ]
+    },
+    {
+     "name": "Scale",
+     "max": 9,
+     "default": 2,
+     "choices": [
+      {
+       "label": "Free",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "Chrom",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "Major",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      },
+      {
+       "label": "Minor",
+       "from": 3,
+       "to": 3,
+       "value": 3
+      },
+      {
+       "label": "Dor",
+       "from": 4,
+       "to": 4,
+       "value": 4
+      },
+      {
+       "label": "Pent",
+       "from": 5,
+       "to": 5,
+       "value": 5
+      },
+      {
+       "label": "MinPt",
+       "from": 6,
+       "to": 6,
+       "value": 6
+      },
+      {
+       "label": "Whole",
+       "from": 7,
+       "to": 7,
+       "value": 7
+      },
+      {
+       "label": "Fifth",
+       "from": 8,
+       "to": 8,
+       "value": 8
+      },
+      {
+       "label": "Oct",
+       "from": 9,
+       "to": 9,
+       "value": 9
+      }
+     ]
+    },
+    {
+     "name": "Slope",
+     "max": 100,
+     "default": 40
+    },
+    {
+     "name": "Waves",
+     "max": 100,
+     "default": 20
+    },
+    {
+     "name": "Noise",
+     "max": 100,
+     "default": 0
+    },
+    {
+     "name": "Mix",
+     "max": 100,
+     "default": 60
+    }
+   ],
+   "cost": 40.0,
+   "cover": "MmdEJQAAAAAAAAAAAAAAAEVSRFcAAAAAAAAAAAAAAABHYkRXAAAAAAAAAAAAAAAARVJEVQAAAAAAAAAAAAAAADVXdyUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAV1AwADMkcFISYAAAAAAAAFQgQABEVEB1FVAAAAAAAABmIEAAJHRgdxVgAAAAAAAAVCBAABRUQFVVUAAAAAAAAFcgMABjV3BVIlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAA4OAAAAAAAAAAAAAAAAAAAADuAAAAAAAAAAAAAAAAAA7g4AAAAAAAAAAAAAAAAAAA4OAAAAAAAAAAAAAAAAAO4ODgAAAADu7u7u7u7u7u4ADg4AAAAADgAAAAAA4OAADg7uDgAAAA4OAADg4ODg4O7u7g4AAAAODg7g4ODg4ODu7u4OAAAADg4O7uDg4ODu7u7uDgAAAA4O7u7g4ODg7u7u7g7gAAAODu7u7uDg7u7u7u7uAAAADu7u7u7u7u7u7u7u7gAAAO7u7u7u7u7u7u7u7u4OAADu7u7u7u7u7u7u7u7u7uAA7u7u7u7u7u7u7u7u7u4O7u7u7u7u7u7u7u7u7u7u7uAAAAAAAAAAAAAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAAA1cAAAAM5kAAABnMlAAAAARSAAAACoigAAAVEUgAAAAEUgAAAAzEoAAAFZHIAAAABFIAAAAKgqAAABURSAAAAAMyAAAACuxAAAAZzUgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+   "lfoTarget": true
+  },
+  {
+   "name": "Chimera",
+   "fxid": 418,
+   "gid": 8,
+   "category": "Delay",
+   "id": 4457232,
+   "params": [
+    {
+     "name": "Vowel",
+     "max": 100,
+     "default": 50
+    },
+    {
+     "name": "Open",
+     "max": 100,
+     "default": 55
+    },
+    {
+     "name": "Body",
+     "max": 100,
+     "default": 30
+    },
+    {
+     "name": "Nasal",
+     "max": 100,
+     "default": 0
+    },
+    {
+     "name": "Talk",
+     "max": 100,
+     "default": 35
+    },
+    {
+     "name": "Move",
+     "max": 3,
+     "default": 0,
+     "choices": [
+      {
+       "label": "Pick",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "Slow",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "Fast",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      },
+      {
+       "label": "Chat",
+       "from": 3,
+       "to": 3,
+       "value": 3
+      }
+     ]
+    },
+    {
+     "name": "Buzz",
+     "max": 100,
+     "default": 30
+    },
+    {
+     "name": "Breath",
+     "max": 100,
+     "default": 0
+    },
+    {
+     "name": "Mix",
+     "max": 100,
+     "default": 100
+    }
+   ],
+   "cost": 40.0,
+   "cover": "NXV2IAAAAAAAAAAAAAAAAEUnRVAAAAAAAAAAAAAAAABHJ2ZwAAAAAAAAAAAAAAAARSVFUAAAAAAAAAAAAAAAADV1dVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUlcGc1AAUldAIAAAAAAAAHVUBSRQAFVUQFAAAAAAAAB1VgYkYABVdkBwAAAAAAAAVSQEJFAAJXRAUAAAAAAAAFInBHNQACJXcFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB////8AAAAAAAAAAAAAAA/wAAABAAAAAAAAAAAAAAAIAAAAAfwAAAAAAAAAAAAH+AcOAAAAAAAAAAAAAAAABAAHDgAAAAAAAAAAAAAAA/wDhw4AOHAAA//4AAAA//4AA4cOHDhwAAAAD////4AAAAOHDhw4cAAEAAAAAAAAAOADhw4cOHAABAHAAAAAOHDhw4cOHDhwAAThw4cOHDhw4cOHDhw4cAAEAcAAAAA4cOHDhw4cOHAABAAAAAAAAADgA4cOHDhwAAAAD////4AAAAOHDhw4cAAD//gAAAD//gADhw4cOHAAAAAAAAAAAAP8A4cOADhwAAAAAAAAAAAABAAHDgAAAAAAAAAAAAAAAAf4Bw4AAAAAAAAAAAAAAAAACAAAAAH8AAAAAAAAAAAAAA/wAAABAAAAAAAAAAAAAAAAH////wAAAAAAAAAAAAAAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAAUldAAAAEzqAAAAYmUAAAAFVUQAAACqjgAAAFVSAAAABVdkAAAArM4AAABlUgAAAAJXRAAAAKiKAAAAVVIAAAACJXcAAABI6gAAAGJiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+   "lfoTarget": true
+  },
+  {
+   "name": "Chopdly",
+   "fxid": 947,
+   "gid": 8,
+   "category": "Delay",
+   "id": 6686480,
+   "params": [
+    {
+     "name": "Time",
+     "max": 100,
+     "default": 45
+    },
+    {
+     "name": "Chops",
+     "max": 16,
+     "default": 4,
+     "choices": [
+      {
+       "label": "Trans",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "1",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "2",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      },
+      {
+       "label": "3",
+       "from": 3,
+       "to": 3,
+       "value": 3
+      },
+      {
+       "label": "4",
+       "from": 4,
+       "to": 4,
+       "value": 4
+      },
+      {
+       "label": "5",
+       "from": 5,
+       "to": 5,
+       "value": 5
+      },
+      {
+       "label": "6",
+       "from": 6,
+       "to": 6,
+       "value": 6
+      },
+      {
+       "label": "7",
+       "from": 7,
+       "to": 7,
+       "value": 7
+      },
+      {
+       "label": "8",
+       "from": 8,
+       "to": 8,
+       "value": 8
+      },
+      {
+       "label": "9",
+       "from": 9,
+       "to": 9,
+       "value": 9
+      },
+      {
+       "label": "10",
+       "from": 10,
+       "to": 10,
+       "value": 10
+      },
+      {
+       "label": "11",
+       "from": 11,
+       "to": 11,
+       "value": 11
+      },
+      {
+       "label": "12",
+       "from": 12,
+       "to": 12,
+       "value": 12
+      },
+      {
+       "label": "13",
+       "from": 13,
+       "to": 13,
+       "value": 13
+      },
+      {
+       "label": "14",
+       "from": 14,
+       "to": 14,
+       "value": 14
+      },
+      {
+       "label": "15",
+       "from": 15,
+       "to": 15,
+       "value": 15
+      },
+      {
+       "label": "16",
+       "from": 16,
+       "to": 16,
+       "value": 16
+      }
+     ]
+    },
+    {
+     "name": "Order",
+     "max": 21,
+     "default": 6,
+     "choices": [
+      {
+       "label": "Fwd",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "Back",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "Swap",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      },
+      {
+       "label": "Skip",
+       "from": 3,
+       "to": 3,
+       "value": 3
+      },
+      {
+       "label": "Stutr",
+       "from": 4,
+       "to": 4,
+       "value": 4
+      },
+      {
+       "label": "Build",
+       "from": 5,
+       "to": 5,
+       "value": 5
+      },
+      {
+       "label": "Mix1",
+       "from": 6,
+       "to": 6,
+       "value": 6
+      },
+      {
+       "label": "Mix2",
+       "from": 7,
+       "to": 7,
+       "value": 7
+      },
+      {
+       "label": "Mix3",
+       "from": 8,
+       "to": 8,
+       "value": 8
+      },
+      {
+       "label": "Mix4",
+       "from": 9,
+       "to": 9,
+       "value": 9
+      },
+      {
+       "label": "Mix5",
+       "from": 10,
+       "to": 10,
+       "value": 10
+      },
+      {
+       "label": "Mix6",
+       "from": 11,
+       "to": 11,
+       "value": 11
+      },
+      {
+       "label": "Mix7",
+       "from": 12,
+       "to": 12,
+       "value": 12
+      },
+      {
+       "label": "Mix8",
+       "from": 13,
+       "to": 13,
+       "value": 13
+      },
+      {
+       "label": "Rpt1",
+       "from": 14,
+       "to": 14,
+       "value": 14
+      },
+      {
+       "label": "Rpt2",
+       "from": 15,
+       "to": 15,
+       "value": 15
+      },
+      {
+       "label": "Rpt3",
+       "from": 16,
+       "to": 16,
+       "value": 16
+      },
+      {
+       "label": "Rpt4",
+       "from": 17,
+       "to": 17,
+       "value": 17
+      },
+      {
+       "label": "Rpt5",
+       "from": 18,
+       "to": 18,
+       "value": 18
+      },
+      {
+       "label": "Rpt6",
+       "from": 19,
+       "to": 19,
+       "value": 19
+      },
+      {
+       "label": "Rand",
+       "from": 20,
+       "to": 20,
+       "value": 20
+      },
+      {
+       "label": "Chaos",
+       "from": 21,
+       "to": 21,
+       "value": 21
+      }
+     ]
+    },
+    {
+     "name": "Pitch",
+     "max": 12,
+     "default": 3,
+     "choices": [
+      {
+       "label": "-12",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "-7",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "-5",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      },
+      {
+       "label": "Unity",
+       "from": 3,
+       "to": 3,
+       "value": 3
+      },
+      {
+       "label": "+5",
+       "from": 4,
+       "to": 4,
+       "value": 4
+      },
+      {
+       "label": "+7",
+       "from": 5,
+       "to": 5,
+       "value": 5
+      },
+      {
+       "label": "+12",
+       "from": 6,
+       "to": 6,
+       "value": 6
+      },
+      {
+       "label": "Oct+",
+       "from": 7,
+       "to": 7,
+       "value": 7
+      },
+      {
+       "label": "Oct-",
+       "from": 8,
+       "to": 8,
+       "value": 8
+      },
+      {
+       "label": "Octs",
+       "from": 9,
+       "to": 9,
+       "value": 9
+      },
+      {
+       "label": "Fifth",
+       "from": 10,
+       "to": 10,
+       "value": 10
+      },
+      {
+       "label": "Some",
+       "from": 11,
+       "to": 11,
+       "value": 11
+      },
+      {
+       "label": "Wild",
+       "from": 12,
+       "to": 12,
+       "value": 12
+      }
+     ]
+    },
+    {
+     "name": "Reverse",
+     "max": 7,
+     "default": 0,
+     "choices": [
+      {
+       "label": "Off",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "Few",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "Alt",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      },
+      {
+       "label": "Half",
+       "from": 3,
+       "to": 3,
+       "value": 3
+      },
+      {
+       "label": "Most",
+       "from": 4,
+       "to": 4,
+       "value": 4
+      },
+      {
+       "label": "All",
+       "from": 5,
+       "to": 5,
+       "value": 5
+      },
+      {
+       "label": "Ping",
+       "from": 6,
+       "to": 6,
+       "value": 6
+      },
+      {
+       "label": "Scatr",
+       "from": 7,
+       "to": 7,
+       "value": 7
+      }
+     ]
+    },
+    {
+     "name": "Stretch",
+     "max": 6,
+     "default": 4,
+     "choices": [
+      {
+       "label": "1/4",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "1/3",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "1/2",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      },
+      {
+       "label": "3/4",
+       "from": 3,
+       "to": 3,
+       "value": 3
+      },
+      {
+       "label": "Off",
+       "from": 4,
+       "to": 4,
+       "value": 4
+      },
+      {
+       "label": "1.5x",
+       "from": 5,
+       "to": 5,
+       "value": 5
+      },
+      {
+       "label": "2x",
+       "from": 6,
+       "to": 6,
+       "value": 6
+      }
+     ]
+    },
+    {
+     "name": "Glide",
+     "max": 100,
+     "default": 20
+    },
+    {
+     "name": "Feedbk",
+     "max": 100,
+     "default": 35
+    },
+    {
+     "name": "Mix",
+     "max": 100,
+     "default": 50
+    }
+   ],
+   "cost": 40.0,
+   "cover": "NSZkUAAABwNSYwJmdgNSYEVVVCAAAAQEVVQFVUUEVVBHVlQgAAAGBHViBWVmAndgRVRUIAAAAQRVQQVVRQF1QDUkZyAAAAYDUkYCVnUGVUAAAAAAAAAAAAAAAAAAAAAAZ3NQI3AAZ1BSRwA3YCFgAFIkUFQiAFRQVUQAQlBhEABiJHBUJwBmUHdGACJgIiAAQiRQVCIAVCBVRAASUCRAAEcjUCMgAFcgVXQAYlB0cAAAAAAAAAAAAAAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAP////gAAAgAAAAAAAABgAB////wAAAIAAAAAAYAAYAAP///+AAADAAAAAAPAAHAAB////hwAAwQAAAAD4ABw8AeP//4+AAOPAAAAB/HgefgDB///fhwDn4YAAAfz8fn8gwOD538/H7/fhwAP/////4AAAAP///////////////+AAAAD////////////////gAAAA//////////38/H5/IMDg+d/Px+/34cAB/HgefgDB///fhwDn4YAAAPgAHDwB4///j4AA48AAAADwABwAAf///4cAAMEAAAAAYAAYAAP///+AAADAAAAAAAAAGAAH////AAAAgAAAAAAAABAAD////4AAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//////wAAAAAAAAAAAAAAP/////8AAAAAAAAAAAAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAAHdXAAAAakxgAAAmZ2AAAAAidAAAAIqqgAAAVVRQAAAAInYAAACOrEAAAFZWYAAAACJUAAAAiqggAABVVFAAAAAnVwAAAGpIwAAAJWdQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+   "lfoTarget": true
+  },
+  {
    "name": "Choral",
    "fxid": 486,
    "gid": 8,
@@ -136,6 +1109,63 @@
    "credit": "Matujuice pack v1.5 by Luca Matturro (MIT)"
   },
   {
+   "name": "Cloud",
+   "fxid": 423,
+   "gid": 8,
+   "category": "Delay",
+   "id": 5112592,
+   "params": [
+    {
+     "name": "Size",
+     "max": 100,
+     "default": 65
+    },
+    {
+     "name": "Decay",
+     "max": 100,
+     "default": 60
+    },
+    {
+     "name": "Pre",
+     "max": 100,
+     "default": 10
+    },
+    {
+     "name": "Diff",
+     "max": 100,
+     "default": 75
+    },
+    {
+     "name": "Mod",
+     "max": 100,
+     "default": 40
+    },
+    {
+     "name": "Tone",
+     "max": 100,
+     "default": 50
+    },
+    {
+     "name": "Lo",
+     "max": 100,
+     "default": 20
+    },
+    {
+     "name": "Swell",
+     "max": 100,
+     "default": 0
+    },
+    {
+     "name": "Mix",
+     "max": 100,
+     "default": 45
+    }
+   ],
+   "cost": 45.0,
+   "cover": "NCVgAAAAAAAAAAAAAAAAAERVUAAAAAAAAAAAAAAAAABEVVAAAAAAAAAAAAAAAAAARFVQAAAAAAAAAAAAAAAAADcjYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZzJQJzAAAAAAAAAAAAAAAFRFIGRAAAAAAAAAAAAAAABWRyAmIAAAAAAAAAAAAAAAVEUgIRAAAAAAAAAAAAAAAGc1IHZgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/AAA/+AAAAAAAAAAf8AANVWABVVUAAf8AAAAAaqwAGqqwAqqqgAqqoAAAANVWADVVX/9VVUAVVVAAAAGqq//qququ6qr/+qqwAAABVVdVfVVdVVVVVXVVWAAAAaqrqqqqqq6quuq7qrAAAADVV1V1VV1VVXVVVdVf/gAAaq6quq66qq6qqqqquqsAAB/1VV3VdVVVVVVV/zVVgAAAKqqr/6qqv/qqqsAqqoAAADVVVYVVVVRVVVVANVWAAAAqqqqGqqqsKqqqgBqrAAAAFVVVBVVVVDVVVYAP/gAAAAqqqgKqqqgaqqsAAAAAAAADVVgBVVVQBVVUAAAAAAAAAP/gAGqqwAD/4AAAAAAAAAAAAAAf/wAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAADd3AAAAzmSgAAAGZwAAAABCFAAAAKiKQAAABVQAAAAAIiYAAACsjkAAAAZmAAAAABJEAAAAqIpAAAAEVAAAAABndwAAAM5qQAAABFcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+   "lfoTarget": true
+  },
+  {
    "name": "Corrupt",
    "fxid": 454,
    "gid": 8,
@@ -164,7 +1194,105 @@
     }
    ],
    "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////8AAAAAAAAAAAAAAB//////AAAAAAAAAAAAAAAf/////wfAAAAAAAAAAAAAAAAAAAAEQAAP8Hg/wf4PD3+D/8AAFUAAD/B4P8H+Dw9/g//AACRAP//weD/B/g8Pf4P/wABHwD/wB4e8PeHvD3h4PAAAgAA/8AeHvD3h7w94eDwAAQAAAB4A8PeHvD3h7w8HgAIAAADwB4e/wf4PD3+APAAAAAAA8AeHv8H+Dw9/gDwAAAAAAPAHh7/B/g8Pf4A8AAAAAADwB4e8PeHvD3gAPAAAAAAA8AeHvD3h7w94ADwAAAAAAPAHh7w94e8PeAA8AAAAAAAB/g8Hh7w8H+8AB4AAAAAAD/B4PD3h4P94ADwAAAAAAA/weDw94eD/eAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///+AAAAAAAAAAAAAAAAA////gAAAAAAAAAAAAAAAAP///4AAA/////wAAAAAAAAAAAAA/8P////8AAAAAAAAAYAAAJxD/////AAAAAAAAABAAACUQAAAAAAAAAAAAAAAgAAAlEAAAAAAAAAAAAAAAAAAAJ//////////////////wAD/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADVgAAAA5K4AAABSVwAAAABFUAAAAEroAAAAVVQAAAAAJWAAAABK7AAAAHdWAAAAABVQAAAASqgAAAB1JAAAAABjYAAAAESuAAAAVScAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A=="
+   "cover": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////8AAAAAAAAAAAAAAB//////AAAAAAAAAAAAAAAf/////wfAAAAAAAAAAAAAAAAAAAAEQAAP8Hg/wf4PD3+D/8AAFUAAD/B4P8H+Dw9/g//AACRAP//weD/B/g8Pf4P/wABHwD/wB4e8PeHvD3h4PAAAgAA/8AeHvD3h7w94eDwAAQAAAB4A8PeHvD3h7w8HgAIAAADwB4e/wf4PD3+APAAAAAAA8AeHv8H+Dw9/gDwAAAAAAPAHh7/B/g8Pf4A8AAAAAADwB4e8PeHvD3gAPAAAAAAA8AeHvD3h7w94ADwAAAAAAPAHh7w94e8PeAA8AAAAAAAB/g8Hh7w8H+8AB4AAAAAAD/B4PD3h4P94ADwAAAAAAA/weDw94eD/eAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///+AAAAAAAAAAAAAAAAA////gAAAAAAAAAAAAAAAAP///4AAA/////wAAAAAAAAAAAAA/8P////8AAAAAAAAAYAAAJxD/////AAAAAAAAABAAACUQAAAAAAAAAAAAAAAgAAAlEAAAAAAAAAAAAAAAAAAAJ//////////////////wAD/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADVgAAAA5K4AAABSVwAAAABFUAAAAEroAAAAVVQAAAAAJWAAAABK7AAAAHdWAAAAABVQAAAASqgAAAB1JAAAAABjYAAAAESuAAAAVScAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A==",
+   "lfoTarget": true
+  },
+  {
+   "name": "Deform",
+   "fxid": 417,
+   "gid": 8,
+   "category": "Delay",
+   "id": 4326160,
+   "params": [
+    {
+     "name": "Drive",
+     "max": 100,
+     "default": 35
+    },
+    {
+     "name": "Crush",
+     "max": 100,
+     "default": 40
+    },
+    {
+     "name": "Comp",
+     "max": 100,
+     "default": 30
+    },
+    {
+     "name": "Tilt",
+     "max": 100,
+     "default": 50
+    },
+    {
+     "name": "Split",
+     "max": 2,
+     "default": 1,
+     "choices": [
+      {
+       "label": "Low",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "Mid",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "High",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      }
+     ]
+    },
+    {
+     "name": "Mode",
+     "max": 2,
+     "default": 0,
+     "choices": [
+      {
+       "label": "Bit",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "Redux",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "Both",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      }
+     ]
+    },
+    {
+     "name": "Noise",
+     "max": 100,
+     "default": 0
+    },
+    {
+     "name": "Decay",
+     "max": 100,
+     "default": 40
+    },
+    {
+     "name": "Mix",
+     "max": 100,
+     "default": 100
+    }
+   ],
+   "cost": 45.0,
+   "cover": "Z3JlAAAAAAAAAAAAAAAAAFRFVwAAAAAAAAAAAAAAAABWZWcAAAAAAAAAAAAAAAAAVEVVAAAAAAAAAAAAAAAAAGdCVQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANkdwV2AAUmcGdwAAAAAAAEVCIHJQAHVUBSIAAAAAAAAmQiByUAB1VgYiAAAAAAAAFEIgUlAAVVQFIgAAAAAAAGR3IFdgAFJnBnIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAwf//wAAAD//+AAAAAAAAeMEAAEAAAAgAAgAAAAAAA8DBAABAAAAIAAIAAAAAAD4AwQAAQAAACAACAAAAAABgAAEAAHgAAAgAA8AAAAAAwAABAAAIAAAIAABAAAAAAYAAAQAACAAACAAAQAAAAAMAAAEAAAgAAAgAAEAAAAAGAAAPAAAIAAB4AABAAAAADAAAAAAACAAAQAAAQAAAABgAAAAAAAgAAEAAAEAAAAAwAAAAAAAIAABAAABAAAAAIAAAAAAADwAAQAAAeAAAAeAAAAAAAAEAAEAAAAgAAAMAAAAAAAABAABAAAAIAAAGAAAAAAAAAQAAQAAACAAADAAAAAAAAAH//8AAAA///DgAAAAAAAAAAAAAAAAAAAPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAAZnVwAAAbKagAAAMlYAAAAFUlQAAAIqooAAAEV1AAAABWJWAAACMpOAAABFdgAAAAVSJAAAAiqKgAAARVQAAAAGVycAAAGpsoAAADJUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+   "lfoTarget": true
   },
   {
    "name": "DirtBox",
@@ -252,7 +1380,201 @@
     }
    ],
    "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB+H/D8Pw4cBw17AAAAAAAAfh/w/D8OHAcd/wAAAAAAAH4f8Pw/DgwDHPcAAAAAAABxw4cBwHHcBx3AAAAAAAAAccOHAcBx3AcdwAAAAAAAAHHDhwHAcdwHGcAAAAAAAABxw4DgOHHcBxW4AAAAAAAAccOA4Dhx3Acd+AAAAAAAAHHDgOA4cdQFDXgAAAAAAABxw4AcB3HcAMDAAAAAAAAAccOAHAdx3ADhwAAAAAAAAHHDgBwHcdwAocAAAAAAAAB+H/fh+A4f8OHeAAAAAAAAfh/34fgOH/Dh/wAAAAAAAH4f9+H4DhvQ4b0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAHDAAEgDgBgAAAAAAAAAAACoIACEBEAmA+AOAAAAAAAA+GAAQgigQQQacf//CAAQAKgAKQAQEaD4R4CAAQACAABwQRID4A4ACAAQACAAQAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADUlNwAABq5MAAANHc1AAABFV0QAAAjoqgAAEQiRQAAAR3dGAAAE7OwAABUIkcAAAEVVRAAAAqiqAAAVCJFAAAA1VTcAAAyuqgAADdyNQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A=="
+   "cover": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB+H/D8Pw4cBw17AAAAAAAAfh/w/D8OHAcd/wAAAAAAAH4f8Pw/DgwDHPcAAAAAAABxw4cBwHHcBx3AAAAAAAAAccOHAcBx3AcdwAAAAAAAAHHDhwHAcdwHGcAAAAAAAABxw4DgOHHcBxW4AAAAAAAAccOA4Dhx3Acd+AAAAAAAAHHDgOA4cdQFDXgAAAAAAABxw4AcB3HcAMDAAAAAAAAAccOAHAdx3ADhwAAAAAAAAHHDgBwHcdwAocAAAAAAAAB+H/fh+A4f8OHeAAAAAAAAfh/34fgOH/Dh/wAAAAAAAH4f9+H4DhvQ4b0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAHDAAEgDgBgAAAAAAAAAAACoIACEBEAmA+AOAAAAAAAA+GAAQgigQQQacf//CAAQAKgAKQAQEaD4R4CAAQACAABwQRID4A4ACAAQACAAQAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADUlNwAABq5MAAANHc1AAABFV0QAAAjoqgAAEQiRQAAAR3dGAAAE7OwAABUIkcAAAEVVRAAAAqiqAAAVCJFAAAA1VTcAAAyuqgAADdyNQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A==",
+   "lfoTarget": true
+  },
+  {
+   "name": "Droplets",
+   "fxid": 422,
+   "gid": 8,
+   "category": "Delay",
+   "id": 4981520,
+   "params": [
+    {
+     "name": "Pitch",
+     "max": 10,
+     "default": 5,
+     "choices": [
+      {
+       "label": "-24",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "-12",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "-7",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      },
+      {
+       "label": "-5",
+       "from": 3,
+       "to": 3,
+       "value": 3
+      },
+      {
+       "label": "-3",
+       "from": 4,
+       "to": 4,
+       "value": 4
+      },
+      {
+       "label": "Unity",
+       "from": 5,
+       "to": 5,
+       "value": 5
+      },
+      {
+       "label": "+3",
+       "from": 6,
+       "to": 6,
+       "value": 6
+      },
+      {
+       "label": "+5",
+       "from": 7,
+       "to": 7,
+       "value": 7
+      },
+      {
+       "label": "+7",
+       "from": 8,
+       "to": 8,
+       "value": 8
+      },
+      {
+       "label": "+12",
+       "from": 9,
+       "to": 9,
+       "value": 9
+      },
+      {
+       "label": "+24",
+       "from": 10,
+       "to": 10,
+       "value": 10
+      }
+     ]
+    },
+    {
+     "name": "Rate",
+     "max": 100,
+     "default": 45
+    },
+    {
+     "name": "Size",
+     "max": 100,
+     "default": 40
+    },
+    {
+     "name": "Contour",
+     "max": 100,
+     "default": 50
+    },
+    {
+     "name": "Scan",
+     "max": 100,
+     "default": 25
+    },
+    {
+     "name": "Pattern",
+     "max": 10,
+     "default": 0,
+     "choices": [
+      {
+       "label": "Off",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "Oct",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "Oct-",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      },
+      {
+       "label": "Fifth",
+       "from": 3,
+       "to": 3,
+       "value": 3
+      },
+      {
+       "label": "Pwr",
+       "from": 4,
+       "to": 4,
+       "value": 4
+      },
+      {
+       "label": "Maj",
+       "from": 5,
+       "to": 5,
+       "value": 5
+      },
+      {
+       "label": "Min",
+       "from": 6,
+       "to": 6,
+       "value": 6
+      },
+      {
+       "label": "Down",
+       "from": 7,
+       "to": 7,
+       "value": 7
+      },
+      {
+       "label": "Sus",
+       "from": 8,
+       "to": 8,
+       "value": 8
+      },
+      {
+       "label": "Pent",
+       "from": 9,
+       "to": 9,
+       "value": 9
+      },
+      {
+       "label": "Wide",
+       "from": 10,
+       "to": 10,
+       "value": 10
+      }
+     ]
+    },
+    {
+     "name": "Random",
+     "max": 100,
+     "default": 20
+    },
+    {
+     "name": "Feedbk",
+     "max": 100,
+     "default": 30
+    },
+    {
+     "name": "Mix",
+     "max": 100,
+     "default": 50
+    }
+   ],
+   "cost": 50.0,
+   "cover": "ZiZHcwAAAAAAAAAAAAAAAFVVRCQAAAAAAAAAAAAAAABWVkYiAAAAAAAAAAAAAAAAVVREIQAAAAAAAAAAAAAAAGUkdyYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ3NQBwAABicFIQAAAAAAAFIkUCEAAAVSB1EAAAAAAABiJHByAAAGcgdxAAAAAAAAQiRQJAAABFIFVQAAAAAAAEcjUAQAAARSBVIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAABAAAAAADAAAAAACgAAAgAA4AAAAABwgAAAAQ5gAAIAAOMEAAAAecIAAAEOcIACAAHjjjAAAHnnDCABDvDGGgAB99544wx55555xgz6zz5hhffffeeef+++8+68+u++88////////////f+/f7//f/////////////3/v3+//3/////////////9/79/v/9//33333nnn/vvvPuvPrvvvPN99544wx55555xgz6zz5hheOOMAAAeecMIAEO8MYaAADjBAAAAHnCAAABDnCAAgAA4AAAAABwgAAAAQ5gAAIAAEAAAAAAMAAAAAAKAAACAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAACAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAAZ3NQAAAMTuAAAAN3cAAAAFIkUAAACqSAAAAEIUAAAABiJHAAAAzkwAAAAiJgAAAAQiRQAAAKpIAAAAEkQAAAAEcjUAAACqTgAAAGd3AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+   "lfoTarget": true
   },
   {
    "name": "DualShft",
@@ -397,7 +1719,8 @@
     }
    ],
    "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////gBAAAAAAAAAAAAAAAAAAAIAW//////////////////yAFQAAAAAAAAAAAAAAAAAKgBMgAAAAAAAAAAAAQAAABoASCAAAAAAAAAAAABAAAASAEgIAAAAAAAAAAAAEAAAEgBIAgAAAAAAAAAAAAQAABIASAAAAAAAAAAAAAAAAAASAEgAAAAAAAAAAAAAAAAAEgBIB+HHD9/34DhxwAAAABIASAfhxw/f9+A4ccAAAAASAEgHHcdwA4cdx3HAAAAAEgBIBx3HcAOHHcdxwAAAABIASAcdxw4Dh+HHDgAAAAASAEgHHccOA4fhxw4AAAAAEgBIBx3HAcOHHcdxwAAAARIASAcdxwHDhx3HccAAAABSAEgH4D9+A4fgOHHAAAAAEgBIB+A/fgOH4DhxwAAAABIASAAAAAAAAAAAAAAAAAASAEgAAAAAAAAAAAAAAAAAEgBIAAAAAAgAAAAAAAAAABIASD4AAAACAAAAAAAZwAASAEgiAAAAAIAAAAAAKEAAEgBIKgAAAAAgAAAAACiAABIASCIAAAAACAAAAABJAAASAFg+AAAAAAIAAAAASQAAMgBUAAAAAAAAAAAAAAAAACoAT//////////////////aAEAAAAAAAAAAAAAAAAAAAgB///////////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZTcAAACk5MAAAd0d2AAAAFVCAAAA6kqgAAEJCRQAAABVIgAAAOpKwAABiQmYAAAAVRIAAACqSqAAAQkJFAAAAGNiAAAApESgAAEdydQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A=="
+   "cover": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////gBAAAAAAAAAAAAAAAAAAAIAW//////////////////yAFQAAAAAAAAAAAAAAAAAKgBMgAAAAAAAAAAAAQAAABoASCAAAAAAAAAAAABAAAASAEgIAAAAAAAAAAAAEAAAEgBIAgAAAAAAAAAAAAQAABIASAAAAAAAAAAAAAAAAAASAEgAAAAAAAAAAAAAAAAAEgBIB+HHD9/34DhxwAAAABIASAfhxw/f9+A4ccAAAAASAEgHHcdwA4cdx3HAAAAAEgBIBx3HcAOHHcdxwAAAABIASAcdxw4Dh+HHDgAAAAASAEgHHccOA4fhxw4AAAAAEgBIBx3HAcOHHcdxwAAAARIASAcdxwHDhx3HccAAAABSAEgH4D9+A4fgOHHAAAAAEgBIB+A/fgOH4DhxwAAAABIASAAAAAAAAAAAAAAAAAASAEgAAAAAAAAAAAAAAAAAEgBIAAAAAAgAAAAAAAAAABIASD4AAAACAAAAAAAZwAASAEgiAAAAAIAAAAAAKEAAEgBIKgAAAAAgAAAAACiAABIASCIAAAAACAAAAABJAAASAFg+AAAAAAIAAAAASQAAMgBUAAAAAAAAAAAAAAAAACoAT//////////////////aAEAAAAAAAAAAAAAAAAAAAgB///////////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZTcAAACk5MAAAd0d2AAAAFVCAAAA6kqgAAEJCRQAAABVIgAAAOpKwAABiQmYAAAAVRIAAACqSqAAAQkJFAAAAGNiAAAApESgAAEdydQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A==",
+   "lfoTarget": true
   },
   {
    "name": "EuGate",
@@ -510,7 +1833,7 @@
      "default": 50
     }
    ],
-   "cost": 20.0,
+   "cost": 30.0,
    "cover": "AAAAAAAAAAAAAAAAAAAAAH////////////////////5v/////////////////+P2f/////////////////wf/n///////////////7/D//5///////////////4IP/x+f3//////////////B/+D/n9/////////////8P/4f754D////////////g//B/8ef3///////////8H/8P//vn9///////////g//g////5///////////+H/8H////+f////////////////////n////gePH/j+BAEAeB///5////4Hjx/4/gQBAHgf//+f///j+OI/jiP/H8eP////n5P/4/jiP44j/x/Hj////59d/+OIAj+AI/8fx4////+fU//jiAI/gCP/H8eP////nt3/xxHEfxxH/j+PH////57T/8cRxH8cR/4/jx////+f///4EcQBHHgePAHgeOP/n//+eBHEARx4HjwB4HcN/5//wf/////////////3Df+f/D//////////////4AD/n4P/4f///////////4niP5x//B////////////+9p7+f/8P/////////////ieI/n/g9/////////////+AA/5/H8H//////3//////3Hf+f//3//////4//////9x3/n//////////f//////jj/5////////////////////+b///////////////////9n////////////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ2QjcAAMzmrgAAZ3VXAAAFRUVEAACqSKQAAFQldAAABmZHRgAAzErkAABWJXYAAAVERUQAAKpKpAAAVCVUAAAFdHU3AADK5qQAAGcjVwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A=="
   },
   {
@@ -542,7 +1865,8 @@
     }
    ],
    "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf///////////////////4EAAAAAAAAAAAAAAAAAAACBAAAAAAAAAAAAAAAAAAAAgQAAAAAAAAP/////////8IEA/f9xwAACAAAAAAAAABCBAP3/ccAAAgAAAAAAAAwQgQcBwH/AAAIAAAAAAAACEIEHAcB/wAACP////////xCBBx34f8AAAiAAAAAAAAEQgQcd+H/AAAIgAAAAAAAFEIEHHcBxwAACIAfAAAD4ARCBBx3AccAAAiA/+AAH8AEQgQD9/3HAAAIgcBwADgOBEIEA/f9xwAACIEEEAAgggRCBAAAAAAAAAiDBBgAYIMEQgQAAAAAAAAIgz+YAGfzBEIEAAAAAAAACIMEGABggwRCBBwA4D8PwAiBBBAAIIIEQgQcAOA/D8AIgcBwADgOBEIEHAcdwHAACID/4AAf/ARCBBwHHcBwAAiAHwAAA+AEQgQcBxw4DgAIgAAAAAAABEIEHAccOA4ACP////////xCBBwHHAcBwAgAAAAAAAAAQgQcBxwHAcAIAAAEgAAAAEIEH/Dh+H4ACAAABIAAAABCBB/w4fh+AAgAAASAAAAAQgWAAAAAAAAP/////////8IFQAAAAAAAAAAAAAAAAAACBMAAAAAAAAJJJJJJJJJJAgQAAAAAAAAAAAAAAAAAAAIH///////////////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFJQAAAA5K4AAABXMwAAAABVUAAAAEroAAAAUkQAAAAAdXAAAABK7AAAAHIiAAAAAHVwAAAASqgAAABSEQAAAABSUAAAAESuAAAAV2YAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A=="
+   "cover": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf///////////////////4EAAAAAAAAAAAAAAAAAAACBAAAAAAAAAAAAAAAAAAAAgQAAAAAAAAP/////////8IEA/f9xwAACAAAAAAAAABCBAP3/ccAAAgAAAAAAAAwQgQcBwH/AAAIAAAAAAAACEIEHAcB/wAACP////////xCBBx34f8AAAiAAAAAAAAEQgQcd+H/AAAIgAAAAAAAFEIEHHcBxwAACIAfAAAD4ARCBBx3AccAAAiA/+AAH8AEQgQD9/3HAAAIgcBwADgOBEIEA/f9xwAACIEEEAAgggRCBAAAAAAAAAiDBBgAYIMEQgQAAAAAAAAIgz+YAGfzBEIEAAAAAAAACIMEGABggwRCBBwA4D8PwAiBBBAAIIIEQgQcAOA/D8AIgcBwADgOBEIEHAcdwHAACID/4AAf/ARCBBwHHcBwAAiAHwAAA+AEQgQcBxw4DgAIgAAAAAAABEIEHAccOA4ACP////////xCBBwHHAcBwAgAAAAAAAAAQgQcBxwHAcAIAAAEgAAAAEIEH/Dh+H4ACAAABIAAAABCBB/w4fh+AAgAAASAAAAAQgWAAAAAAAAP/////////8IFQAAAAAAAAAAAAAAAAAACBMAAAAAAAAJJJJJJJJJJAgQAAAAAAAAAAAAAAAAAAAIH///////////////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFJQAAAA5K4AAABXMwAAAABVUAAAAEroAAAAUkQAAAAAdXAAAABK7AAAAHIiAAAAAHVwAAAASqgAAABSEQAAAABSUAAAAESuAAAAV2YAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A==",
+   "lfoTarget": true
   },
   {
    "name": "GridDly",
@@ -650,7 +1974,122 @@
     }
    ],
    "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAH////////////////////5v////Af////8B/////wH2f///+P4////4/j////j4Pn///+f/z///5//P///n/j55//8f//H//x//8f//H//Ofn/8///+f/z///5//P//Hn+P4////4/j////j+P//v5/8B/////wH/////Af//H+f//////////////////v/n/////8AIPggB+AAP////5//////ACD4IAfgAD////+f/////wAg+CAH4AA/////n////8H//g/B8EH//////5/////B//4PwfBB//////+f8c//wf/+D8HwQf//////n+r3/8Hwfg/AD8AP/////5/g7//B8H4PwA/AD/////+f6v//wfB+D8APwA//////n/Hv/4Pg/B+D4IP//////5////+D4Pwfg+CD//////+f////g+D8H4Pgg///////n/////wA/B+D4IAA/////5/////8APwfg+CAAP////+f/////AD8H4PggAD/////n////////////////////5/////Af////8B/////wH+f///+P4////4/j////j+Pn///+f/z///5//P///n//55//8f//H//x//8f//H//+fn/8///+f/z///5//P///n+P4////Y/D/f/fj+P///5/8B////3QHd3d3/Af///+b//////8AAAAAB//////9n////////////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAN3cAAAA7uwAAAGcyUAAAAEIUAAAAIiKAAABURSAAAAAiJgAAADMygAAAVkcgAAAAEkQAAAAiIoAAAFRFIAAAAGd3AAAAI7sAAABnNSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A=="
+   "cover": "AAAAAAAAAAAAAAAAAAAAAH////////////////////5v////Af////8B/////wH2f///+P4////4/j////j4Pn///+f/z///5//P///n/j55//8f//H//x//8f//H//Ofn/8///+f/z///5//P//Hn+P4////4/j////j+P//v5/8B/////wH/////Af//H+f//////////////////v/n/////8AIPggB+AAP////5//////ACD4IAfgAD////+f/////wAg+CAH4AA/////n////8H//g/B8EH//////5/////B//4PwfBB//////+f8c//wf/+D8HwQf//////n+r3/8Hwfg/AD8AP/////5/g7//B8H4PwA/AD/////+f6v//wfB+D8APwA//////n/Hv/4Pg/B+D4IP//////5////+D4Pwfg+CD//////+f////g+D8H4Pgg///////n/////wA/B+D4IAA/////5/////8APwfg+CAAP////+f/////AD8H4PggAD/////n////////////////////5/////Af////8B/////wH+f///+P4////4/j////j+Pn///+f/z///5//P///n//55//8f//H//x//8f//H//+fn/8///+f/z///5//P///n+P4////Y/D/f/fj+P///5/8B////3QHd3d3/Af///+b//////8AAAAAB//////9n////////////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAN3cAAAA7uwAAAGcyUAAAAEIUAAAAIiKAAABURSAAAAAiJgAAADMygAAAVkcgAAAAEkQAAAAiIoAAAFRFIAAAAGd3AAAAI7sAAABnNSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A==",
+   "lfoTarget": true
+  },
+  {
+   "name": "Horizon",
+   "fxid": 419,
+   "gid": 8,
+   "category": "Delay",
+   "id": 4588304,
+   "params": [
+    {
+     "name": "Size",
+     "max": 100,
+     "default": 70
+    },
+    {
+     "name": "Decay",
+     "max": 100,
+     "default": 60
+    },
+    {
+     "name": "Pre",
+     "max": 100,
+     "default": 15
+    },
+    {
+     "name": "Mod",
+     "max": 100,
+     "default": 35
+    },
+    {
+     "name": "Lo",
+     "max": 100,
+     "default": 20
+    },
+    {
+     "name": "Hi",
+     "max": 100,
+     "default": 55
+    },
+    {
+     "name": "Swell",
+     "max": 100,
+     "default": 0
+    },
+    {
+     "name": "Width",
+     "max": 100,
+     "default": 80
+    },
+    {
+     "name": "Mix",
+     "max": 100,
+     "default": 45
+    }
+   ],
+   "cost": 50.0,
+   "cover": "UmdyUAAAAAAAAAAAAAAAAFVSFXAAAAAAAAAAAAAAAAB1YiVwAAAAAAAAAAAAAAAAVVJFUAAAAAAAAAAAAAAAAFJXclAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZzJQIgMwAAAAAAAAAAAAAFRFIGUEQAAAAAAAAAAAAABWRyAlBiAAAAAAAAAAAAAAVEUgJQUQAAAAAAAAAAAAAGc1IHIiYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAACgcIACjgAAAAAAAAAAACAAGHCADA4CAAAAAAAAAAAEgANwgGAOkAAAAAAAAAAAA5UBgADAVAAAAAAAAAAAREOAoAAAAoABEQAAAAAAAAAL1AAAAAAVSADgAAAAAAAAAAAAB/AAAAAA4AAAAAACIi8oAH//AApSIuAAAAAAAAAOAAAH8AAAAAAAAAAAAAAAD1QAAAAA9UgAAAAAAAAAREAA8AAAAuABEQAAAAAAAAAAFXGAHMD0AAAAAAAAAAAABIBzAJxgAJAAAAAAAAAAACAAGACcDAACAAAAAAAAAAAAAKAAgAKAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAADd3AAAAzmSgAAAGZwAAAABCFAAAAKiKQAAABVQAAAAAIiYAAACsjkAAAAZmAAAAABJEAAAAqIpAAAAEVAAAAABndwAAAM5qQAAABFcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+   "lfoTarget": true
+  },
+  {
+   "name": "HorizonL",
+   "fxid": 420,
+   "gid": 8,
+   "category": "Delay",
+   "id": 4719376,
+   "params": [
+    {
+     "name": "Size",
+     "max": 100,
+     "default": 70
+    },
+    {
+     "name": "Decay",
+     "max": 100,
+     "default": 60
+    },
+    {
+     "name": "Pre",
+     "max": 100,
+     "default": 15
+    },
+    {
+     "name": "Mod",
+     "max": 100,
+     "default": 35
+    },
+    {
+     "name": "Lo",
+     "max": 100,
+     "default": 20
+    },
+    {
+     "name": "Hi",
+     "max": 100,
+     "default": 55
+    },
+    {
+     "name": "Swell",
+     "max": 100,
+     "default": 0
+    },
+    {
+     "name": "Width",
+     "max": 100,
+     "default": 80
+    },
+    {
+     "name": "Mix",
+     "max": 100,
+     "default": 45
+    }
+   ],
+   "cost": 35.0,
+   "cover": "UmdyUEAAAAAAAAAAAAAAAFVSFXBAAAAAAAAAAAAAAAB1YiVwQAAAAAAAAAAAAAAAVVJFUEAAAAAAAAAAAAAAAFJXclBwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZzJQIgMwAAAAAAAAAAAAAFRFIGUEQAAAAAAAAAAAAABWRyAlBiAAAAAAAAAAAAAAVEUgJQUQAAAAAAAAAAAAAGc1IHIiYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAACgcIACjgAAAAAAAAAAACAAGHCADA4CAAAAAAAAAAAEgANwgGAOkAAAAAAAAAAAA5UBgADAVAAAAAAAAAAAREOAoAAAAoABEQAAAAAAAAAL1AAAAAAVSADgAAAAAAAAAAAAB/AAAAAA4AAAAAACIi8oAH//AApSIuAAAAAAAAAOAAAH8AAAAAAAAAAAAAAAD1QAAAAA9UgAAAAAAAAAREAA8AAAAuABEQAAAAAAAAAAFXGAHMD0AAAAAAAAAAAABIBzAJxgAJAAAAAAAAAAACAAGACcDAACAAAAAAAAAAAAAKAAgAKAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAADd3AAAAzmSgAAAGZwAAAABCFAAAAKiKQAAABVQAAAAAIiYAAACsjkAAAAZmAAAAABJEAAAAqIpAAAAEVAAAAABndwAAAM5qQAAABFcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+   "lfoTarget": true
   },
   {
    "name": "Howl",
@@ -676,7 +2115,8 @@
     }
    ],
    "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAH////////////////////5v///////////////////2f///+////////////////n////////wAAAAAAAAAAP5//fgD///////////////+f/+AAD///////////////n/+H/8P//////////////5/+P//47/////////////+f/P4A/n//4Pg/B+D4IP//n/nwAB8//+D4Pwfg+CD//5/zw/+Hn//g+D8H4Pgg//+f54//48//4Pg/B+D4IP//ns8/g/nn/+D4IPgg+CD//5/efAB89//g+CD4IPgg//+f3vj+Pvf/4Pgg+CD4IP//n5z7/75z/+D4IPgg+CD//5+c8/+ec//gACD4IAAg//+fnPP/nnN/4AAg+CAAIP//n5zz/55z/+AAIPggACD//5+c+/++c//gACD4IAAg//+f3vj+Pvf/4Pgg+CAAIP//n958AHz3/+D4IPggACD//57PP4P55//g+CD4IAAg//+f54//48//4Pgg+CAAIP//n/PD/4ef/+D4Pwfg+CAAP5/58AAfP//g+D8H4PggAD+f/P4A/n//4Pg/B+D4IAAfn/4///jv/+D4Pwfg+CAAL5//h//D////////////+t+f/+AAD/////////////d/n/++AP///wAAAAAAAAAAH5////////////////////+b///+///////////////9n////////////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAdVcAAASq6ugAAAV1AAAAACV0AAAK7kpIAAAHJQAAAAAldgAADu5OSAAAByIAAAAAJVQAAAqqSkgAAAUlAAAAACNXAAAKquruAAAFdQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A=="
+   "cover": "AAAAAAAAAAAAAAAAAAAAAH////////////////////5v///////////////////2f///+////////////////n////////wAAAAAAAAAAP5//fgD///////////////+f/+AAD///////////////n/+H/8P//////////////5/+P//47/////////////+f/P4A/n//4Pg/B+D4IP//n/nwAB8//+D4Pwfg+CD//5/zw/+Hn//g+D8H4Pgg//+f54//48//4Pg/B+D4IP//ns8/g/nn/+D4IPgg+CD//5/efAB89//g+CD4IPgg//+f3vj+Pvf/4Pgg+CD4IP//n5z7/75z/+D4IPgg+CD//5+c8/+ec//gACD4IAAg//+fnPP/nnN/4AAg+CAAIP//n5zz/55z/+AAIPggACD//5+c+/++c//gACD4IAAg//+f3vj+Pvf/4Pgg+CAAIP//n958AHz3/+D4IPggACD//57PP4P55//g+CD4IAAg//+f54//48//4Pgg+CAAIP//n/PD/4ef/+D4Pwfg+CAAP5/58AAfP//g+D8H4PggAD+f/P4A/n//4Pg/B+D4IAAfn/4///jv/+D4Pwfg+CAAL5//h//D////////////+t+f/+AAD/////////////d/n/++AP///wAAAAAAAAAAH5////////////////////+b///+///////////////9n////////////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAdVcAAASq6ugAAAV1AAAAACV0AAAK7kpIAAAHJQAAAAAldgAADu5OSAAAByIAAAAAJVQAAAqqSkgAAAUlAAAAACNXAAAKquruAAAFdQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A==",
+   "lfoTarget": true
   },
   {
    "name": "Hydra",
@@ -767,7 +2207,8 @@
     }
    ],
    "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAH////////////////////5v/8AH////wAf////AB//2f//f9////9/3////3/f//n//3/f////f9////9/3//5//973////3vf////e9//+f//AB////8AH////wAf//n///v/////+//////7///5///z/////+P/////4///+f//4//////7//////v///n///P/////8//////j///5///z/////+v/////+///+f//4H/////j/////8f///n///+/////+/////+////5////x/////v////8f///+f////////////////////n////////////////////5/////h4Q8IB8A/4f////+f////4eEPCAfAP+H//z//n////+Hh8Ph4Q8IeH//f/5/////h4fD4eEPCHh//v/+f////4AHw+HhAPgAf////n////+AB8Ph4QD4AH/+//5/////h4fD4eEPCHh////+f////4eHw+HhDwh4f////n////+Hh8PgHw8IeH////5/////h4fD4B8PCHh////+f////////////////////n////////////////////5/////////+D/////////+f/////////Af/////////n/////////6v/////////5/////////+7/////////+b/////////g/////////9n////////////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGdQAAADurEAAAByNwAAAABSUAAAASOqgAAARUIAAAAAUlAAAAEzsoAAAGciAAAAAFIgAAABIqKAAABFEgAAAABnIAAAATqhAAAARWIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A=="
+   "cover": "AAAAAAAAAAAAAAAAAAAAAH////////////////////5v/8AH////wAf////AB//2f//f9////9/3////3/f//n//3/f////f9////9/3//5//973////3vf////e9//+f//AB////8AH////wAf//n///v/////+//////7///5///z/////+P/////4///+f//4//////7//////v///n///P/////8//////j///5///z/////+v/////+///+f//4H/////j/////8f///n///+/////+/////+////5////x/////v////8f///+f////////////////////n////////////////////5/////h4Q8IB8A/4f////+f////4eEPCAfAP+H//z//n////+Hh8Ph4Q8IeH//f/5/////h4fD4eEPCHh//v/+f////4AHw+HhAPgAf////n////+AB8Ph4QD4AH/+//5/////h4fD4eEPCHh////+f////4eHw+HhDwh4f////n////+Hh8PgHw8IeH////5/////h4fD4B8PCHh////+f////////////////////n////////////////////5/////////+D/////////+f/////////Af/////////n/////////6v/////////5/////////+7/////////+b/////////g/////////9n////////////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGdQAAADurEAAAByNwAAAABSUAAAASOqgAAARUIAAAAAUlAAAAEzsoAAAGciAAAAAFIgAAABIqKAAABFEgAAAABnIAAAATqhAAAARWIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A==",
+   "lfoTarget": true
   },
   {
    "name": "Klang",
@@ -793,7 +2234,390 @@
     }
    ],
    "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf8P+AAAAAAAAAAAAAAAAB////+AAAAAAAAAAAAAAAB4A/wB4f///////////+ABwA4HADn///////////9gAwAYAYAN///////////+4AYAMADAB////////////eAMAGAAYAP////////////gGADAADAB8PCH/8Ph4fAP4DABgAAYAfDwh//D4eHwD+AgAQAACAHw8If/w+Hh8A/gIAEAAAgB8PCH/DwgAQ//4GADDgAMAfDwh/w8IAEP/+BgAxUADAHw8If8PCABD//gYAMfAAwB8A+H/AAgAQ8P4GADFQAMAfAPh/wAIAEPD+BgAw4ADAHwD4f8ACABDw/gIAEAAAgB8PCH/Dwh4Q8P4CABAAAIAfDwh/w8IeEPD+AwAYAAGAHw8If8PCHhDw/gGADAADAB8PCABDwh4fAP4AwAYABgA/DwgAQ8IeHwD+AGADAAwAfw8IAEPCHh8A/gAwAYAYAN////////////4AHADgcAOf///////////+AAeAP8AeH////////////gAB////+B////////////4AAB/w/4AABABABABABAAAAAAAAAAAAARERERERERAAAAAAAAAAAAH////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAdnIAAABq7sAAAAV1AAAAAEVFAAAAioigAAAHJQAAAABmZQAAAE7MwAAAByIAAAAARUcAAAAuiIAAAAUlAAAAAEVzAAAAyu6AAAAFdQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A=="
+   "cover": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf8P+AAAAAAAAAAAAAAAAB////+AAAAAAAAAAAAAAAB4A/wB4f///////////+ABwA4HADn///////////9gAwAYAYAN///////////+4AYAMADAB////////////eAMAGAAYAP////////////gGADAADAB8PCH/8Ph4fAP4DABgAAYAfDwh//D4eHwD+AgAQAACAHw8If/w+Hh8A/gIAEAAAgB8PCH/DwgAQ//4GADDgAMAfDwh/w8IAEP/+BgAxUADAHw8If8PCABD//gYAMfAAwB8A+H/AAgAQ8P4GADFQAMAfAPh/wAIAEPD+BgAw4ADAHwD4f8ACABDw/gIAEAAAgB8PCH/Dwh4Q8P4CABAAAIAfDwh/w8IeEPD+AwAYAAGAHw8If8PCHhDw/gGADAADAB8PCABDwh4fAP4AwAYABgA/DwgAQ8IeHwD+AGADAAwAfw8IAEPCHh8A/gAwAYAYAN////////////4AHADgcAOf///////////+AAeAP8AeH////////////gAB////+B////////////4AAB/w/4AABABABABABAAAAAAAAAAAAARERERERERAAAAAAAAAAAAH////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAdnIAAABq7sAAAAV1AAAAAEVFAAAAioigAAAHJQAAAABmZQAAAE7MwAAAByIAAAAARUcAAAAuiIAAAAUlAAAAAEVzAAAAyu6AAAAFdQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A==",
+   "lfoTarget": true
+  },
+  {
+   "name": "LFO",
+   "fxid": 425,
+   "gid": 8,
+   "category": "Delay",
+   "id": 5374736,
+   "params": [
+    {
+     "name": "Slot",
+     "max": 6,
+     "default": 0,
+     "choices": [
+      {
+       "label": "Off",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "1",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "2",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      },
+      {
+       "label": "3",
+       "from": 3,
+       "to": 3,
+       "value": 3
+      },
+      {
+       "label": "4",
+       "from": 4,
+       "to": 4,
+       "value": 4
+      },
+      {
+       "label": "5",
+       "from": 5,
+       "to": 5,
+       "value": 5
+      },
+      {
+       "label": "6",
+       "from": 6,
+       "to": 6,
+       "value": 6
+      }
+     ]
+    },
+    {
+     "name": "Knob",
+     "max": 8,
+     "default": 0,
+     "choices": [
+      {
+       "label": "1",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "2",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "3",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      },
+      {
+       "label": "4",
+       "from": 3,
+       "to": 3,
+       "value": 3
+      },
+      {
+       "label": "5",
+       "from": 4,
+       "to": 4,
+       "value": 4
+      },
+      {
+       "label": "6",
+       "from": 5,
+       "to": 5,
+       "value": 5
+      },
+      {
+       "label": "7",
+       "from": 6,
+       "to": 6,
+       "value": 6
+      },
+      {
+       "label": "8",
+       "from": 7,
+       "to": 7,
+       "value": 7
+      },
+      {
+       "label": "9",
+       "from": 8,
+       "to": 8,
+       "value": 8
+      }
+     ]
+    },
+    {
+     "name": "Depth",
+     "max": 100,
+     "default": 50
+    },
+    {
+     "name": "Rate",
+     "max": 100,
+     "default": 40
+    },
+    {
+     "name": "Shape",
+     "max": 6,
+     "default": 0,
+     "choices": [
+      {
+       "label": "Sine",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "Tri",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "SawUp",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      },
+      {
+       "label": "SawDn",
+       "from": 3,
+       "to": 3,
+       "value": 3
+      },
+      {
+       "label": "Sqr",
+       "from": 4,
+       "to": 4,
+       "value": 4
+      },
+      {
+       "label": "Rand",
+       "from": 5,
+       "to": 5,
+       "value": 5
+      },
+      {
+       "label": "Drift",
+       "from": 6,
+       "to": 6,
+       "value": 6
+      }
+     ]
+    },
+    {
+     "name": "Sync",
+     "max": 11,
+     "default": 0,
+     "choices": [
+      {
+       "label": "Off",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "4bar",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "2bar",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      },
+      {
+       "label": "1bar",
+       "from": 3,
+       "to": 3,
+       "value": 3
+      },
+      {
+       "label": "1/2",
+       "from": 4,
+       "to": 4,
+       "value": 4
+      },
+      {
+       "label": "1/4.",
+       "from": 5,
+       "to": 5,
+       "value": 5
+      },
+      {
+       "label": "1/4",
+       "from": 6,
+       "to": 6,
+       "value": 6
+      },
+      {
+       "label": "1/8.",
+       "from": 7,
+       "to": 7,
+       "value": 7
+      },
+      {
+       "label": "1/4T",
+       "from": 8,
+       "to": 8,
+       "value": 8
+      },
+      {
+       "label": "1/8",
+       "from": 9,
+       "to": 9,
+       "value": 9
+      },
+      {
+       "label": "1/8T",
+       "from": 10,
+       "to": 10,
+       "value": 10
+      },
+      {
+       "label": "1/16",
+       "from": 11,
+       "to": 11,
+       "value": 11
+      }
+     ]
+    },
+    {
+     "name": "Mode",
+     "max": 2,
+     "default": 0,
+     "choices": [
+      {
+       "label": "Mid",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "Up",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "Down",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      }
+     ]
+    },
+    {
+     "name": "Quant",
+     "max": 14,
+     "default": 0,
+     "choices": [
+      {
+       "label": "Off",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "Chrom",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "Major",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      },
+      {
+       "label": "Minor",
+       "from": 3,
+       "to": 3,
+       "value": 3
+      },
+      {
+       "label": "Dor",
+       "from": 4,
+       "to": 4,
+       "value": 4
+      },
+      {
+       "label": "Phryg",
+       "from": 5,
+       "to": 5,
+       "value": 5
+      },
+      {
+       "label": "Lyd",
+       "from": 6,
+       "to": 6,
+       "value": 6
+      },
+      {
+       "label": "Mixo",
+       "from": 7,
+       "to": 7,
+       "value": 7
+      },
+      {
+       "label": "HMin",
+       "from": 8,
+       "to": 8,
+       "value": 8
+      },
+      {
+       "label": "PMaj",
+       "from": 9,
+       "to": 9,
+       "value": 9
+      },
+      {
+       "label": "PMin",
+       "from": 10,
+       "to": 10,
+       "value": 10
+      },
+      {
+       "label": "Blues",
+       "from": 11,
+       "to": 11,
+       "value": 11
+      },
+      {
+       "label": "Whole",
+       "from": 12,
+       "to": 12,
+       "value": 12
+      },
+      {
+       "label": "5th",
+       "from": 13,
+       "to": 13,
+       "value": 13
+      },
+      {
+       "label": "Oct",
+       "from": 14,
+       "to": 14,
+       "value": 14
+      }
+     ]
+    }
+   ],
+   "cost": 6.0,
+   "cover": "RyAAAAAAAAAAAAAAAAAAAERQAAAAAAAAAAAAAAAAAABGUAAAAAAAAAAAAAAAAAAARFAAAAAAAAAAAAAAAAAAAHQgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUlcwIFUmAAAAAAAAAAAAAHVUQFBXVQAAAAAAAAAAAAB1ViBwZ1YAAAAAAAAAAAAAVSQQUFVVAAAAAAAAAAAAAFInYFBVJgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf4AAAAAAAAD/AAAAAAAAA8DgAAAAAAAHgcAAAAAAAAYAOAAAAAAADABwAAAAAAAcAAwAAAAAADgAGAAAAAAAMAAHAAAAAABgAA4AAAAAAGAAAYAAAAAAwAADAAAAAAHAAADAAAAAA4AAAYAAAAADAAAAYAAAAAYAAADAAAAAAgAAADAAAAAMAAAAYAAAAAAAAAAcAAAAGAAAADgAAAAgAAAABgAAADAAAAAMAAAAYAAAAAMAAABgAAAABgAAAMAAAAABgAABwAAAAAMAAAOAAAAAAMAAAwAAAAABgAAGAAAAAABwAAYAAAAAAOAADAAAAAAAGAAcAAAAAAAwADgAAAAAAA4AMAAAAAAAHABgAAAAAAADgeAAAAAAAAcDwAAAAAAAAP8AAAAAAAAB/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAADQnAAAAKpMAAABnZ1AAAABEUgAAACuqgAAAVFJQAAAAJFIAAAAzqwAAAFZicAAAABRSAAAAKqqAAABUQlAAAABnIgAAACqTAAAAZ0JQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+   "lfoTarget": true
   },
   {
    "name": "Loop",
@@ -844,7 +2668,8 @@
     }
    ],
    "cost": 8.0,
-   "cover": "YDBjwAAAAAAAAAAAAAAAAGAwY8AAAAAAAAAAAAAAAABgzZswAAAAAAAAAAAAAAAAYM2bMAAAAAAAAAAAAAAAAGDNm8AAAAAAAAAAAAAAAABgzZvAAAAAAAAAAAAAAAAAYM2bAAAAAAAAAAAAAAAAAGDNmwAAAAAAAAAAAAAAAAB+MGMAAAAAAAAAAAAAAAAAfjBjAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMzmYOQM5gAAAAAAAAAAAACqiIBKCogAAAAAAAAAAAAAzMRASgzIAAAAAAAAAAAAAIqCIEoKiAAAAAAAAAAAAACK7MBECuYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEImAAAADMoAAAAcmcAAAABFVQAAAAqkAAAAEVUAAAAARVYAAAAKxAAAABnVgAAAAEVUAAAACqQAAAARVQAAAAByJAAAAAykAAAAEVnAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+   "cover": "YDBjwAAAAAAAAAAAAAAAAGAwY8AAAAAAAAAAAAAAAABgzZswAAAAAAAAAAAAAAAAYM2bMAAAAAAAAAAAAAAAAGDNm8AAAAAAAAAAAAAAAABgzZvAAAAAAAAAAAAAAAAAYM2bAAAAAAAAAAAAAAAAAGDNmwAAAAAAAAAAAAAAAAB+MGMAAAAAAAAAAAAAAAAAfjBjAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMzmYOQM5gAAAAAAAAAAAACqiIBKCogAAAAAAAAAAAAAzMRASgzIAAAAAAAAAAAAAIqCIEoKiAAAAAAAAAAAAACK7MBECuYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEImAAAADMoAAAAcmcAAAABFVQAAAAqkAAAAEVUAAAAARVYAAAAKxAAAABnVgAAAAEVUAAAACqQAAAARVQAAAAByJAAAAAykAAAAEVnAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+   "lfoTarget": true
   },
   {
    "name": "Mangle",
@@ -885,7 +2710,8 @@
     }
    ],
    "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAIAgCAIAgCAIAgCAIAgAAwHAcBwHAcBwHAcBwHAcBAOD4Pg+D4Pg+D4Pg+D4PgwDx/H8fx/H8fx/H8fx/H8cA+/7/v+/7/v+/7/v+/7/vAP///////////////////wD///////////////////8A////////////////////AP//+OPHjjwI/gD//////wD///jjx448CP4A//////8A///448eOPAj+AP//////AP7/+AI4gCP4/j/////+fwD9f/gCOIAj+P4//////78A/X/4AjiAI/j+P/////9/APu/+AIAgCOI/gf//////wD4P/gCAIAjiP4H/////38A///4AgCAI4j+B///////AP//+OI4jiOI/j///////wD///jiOI4jiP4///////8A///44jiOI4j+P///////AP//+OI4jjwIAgD//////wD///jiOI48CAIA//////8A///44jiOPAgCAP//////AP///////////////////wD///////////////////8A+/7/v+/7/v+/7/v+/7/vAPH8fx/H8fx/H8fx/H8fxwDg+D4Pg+D4Pg+AAPg+D4MAwHAcBwHAcBwHAABwHAcBAIAgCAIAgCAIAgCAIAgCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAd1cAAAO7sygAADZTUAAAACJ0AAACIiqoAABFVFAAAAAidgAAAzMrMAAARlJwAAAAIlQAAAIiKqgAAEVRUAAAACdXAAACO7MoAAA1NlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A=="
+   "cover": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAIAgCAIAgCAIAgCAIAgAAwHAcBwHAcBwHAcBwHAcBAOD4Pg+D4Pg+D4Pg+D4PgwDx/H8fx/H8fx/H8fx/H8cA+/7/v+/7/v+/7/v+/7/vAP///////////////////wD///////////////////8A////////////////////AP//+OPHjjwI/gD//////wD///jjx448CP4A//////8A///448eOPAj+AP//////AP7/+AI4gCP4/j/////+fwD9f/gCOIAj+P4//////78A/X/4AjiAI/j+P/////9/APu/+AIAgCOI/gf//////wD4P/gCAIAjiP4H/////38A///4AgCAI4j+B///////AP//+OI4jiOI/j///////wD///jiOI4jiP4///////8A///44jiOI4j+P///////AP//+OI4jjwIAgD//////wD///jiOI48CAIA//////8A///44jiOPAgCAP//////AP///////////////////wD///////////////////8A+/7/v+/7/v+/7/v+/7/vAPH8fx/H8fx/H8fx/H8fxwDg+D4Pg+D4Pg+AAPg+D4MAwHAcBwHAcBwHAABwHAcBAIAgCAIAgCAIAgCAIAgCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAd1cAAAO7sygAADZTUAAAACJ0AAACIiqoAABFVFAAAAAidgAAAzMrMAAARlJwAAAAIlQAAAIiKqgAAEVRUAAAACdXAAACO7MoAAA1NlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A==",
+   "lfoTarget": true
   },
   {
    "name": "Microlm",
@@ -916,7 +2742,235 @@
     }
    ],
    "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//////AAAAAAAAAAAAAABEREREQAAAAAAAAAAAAAAAIiIiIiA/////////////wCIiIiIgP////////////8B//////z5kDhD5/////5/AIiIiIiA+ZA4Q+f////9fwBEREREQPgc58yZ/////X8ARERERED4HOfMmf////t/Af/////8+Bznw5n////7fwAiIiIiIPgc58OZ//////8AIiIiIiD5nOfMmf//////ACIiIiIg+ZznzJn//////wH//////PmQOEzn//////8AERERERD5kDhM5///////ABEREREQ/////////////wAIAAiIiP////////////8B//////z///5/PnM/////AAiIiIiI///+fz5zP////wAIiIiIiP///nzJkD////8ABERERET///58yZA///5/Af/////8///+fMmQP///vwAERERERP///nzJkD///38AAiIiIiL///58yZM/////AAIiIiIi///+fMmTP///fwH//////v///gc+cz////8AAiIiIiL///4HPnM/////AAERERER/////////////wABEREREQAAAAAAAAAAAAAB//////0AIAIAIAIAIAAAAACIiIiIgCIiIiIiIiIAAAAAiIiIiIA////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABnc1AAADObqAAAByVwAAAAUiRQAAAqIjgAAAJXQAAAAGIkcAAAMys4AAACV2AAAABCJFAAACoqKAAAAlVAAAAARyNQAAArm6gAAAIlcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A=="
+   "cover": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//////AAAAAAAAAAAAAABEREREQAAAAAAAAAAAAAAAIiIiIiA/////////////wCIiIiIgP////////////8B//////z5kDhD5/////5/AIiIiIiA+ZA4Q+f////9fwBEREREQPgc58yZ/////X8ARERERED4HOfMmf////t/Af/////8+Bznw5n////7fwAiIiIiIPgc58OZ//////8AIiIiIiD5nOfMmf//////ACIiIiIg+ZznzJn//////wH//////PmQOEzn//////8AERERERD5kDhM5///////ABEREREQ/////////////wAIAAiIiP////////////8B//////z///5/PnM/////AAiIiIiI///+fz5zP////wAIiIiIiP///nzJkD////8ABERERET///58yZA///5/Af/////8///+fMmQP///vwAERERERP///nzJkD///38AAiIiIiL///58yZM/////AAIiIiIi///+fMmTP///fwH//////v///gc+cz////8AAiIiIiL///4HPnM/////AAERERER/////////////wABEREREQAAAAAAAAAAAAAB//////0AIAIAIAIAIAAAAACIiIiIgCIiIiIiIiIAAAAAiIiIiIA////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABnc1AAADObqAAAByVwAAAAUiRQAAAqIjgAAAJXQAAAAGIkcAAAMys4AAACV2AAAABCJFAAACoqKAAAAlVAAAAARyNQAAArm6gAAAIlcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A==",
+   "lfoTarget": true
+  },
+  {
+   "name": "Osc",
+   "fxid": 427,
+   "gid": 8,
+   "category": "Delay",
+   "id": 5636880,
+   "params": [
+    {
+     "name": "Note",
+     "max": 11,
+     "default": 9,
+     "choices": [
+      {
+       "label": "C",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "C#",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "D",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      },
+      {
+       "label": "D#",
+       "from": 3,
+       "to": 3,
+       "value": 3
+      },
+      {
+       "label": "E",
+       "from": 4,
+       "to": 4,
+       "value": 4
+      },
+      {
+       "label": "F",
+       "from": 5,
+       "to": 5,
+       "value": 5
+      },
+      {
+       "label": "F#",
+       "from": 6,
+       "to": 6,
+       "value": 6
+      },
+      {
+       "label": "G",
+       "from": 7,
+       "to": 7,
+       "value": 7
+      },
+      {
+       "label": "G#",
+       "from": 8,
+       "to": 8,
+       "value": 8
+      },
+      {
+       "label": "A",
+       "from": 9,
+       "to": 9,
+       "value": 9
+      },
+      {
+       "label": "A#",
+       "from": 10,
+       "to": 10,
+       "value": 10
+      },
+      {
+       "label": "B",
+       "from": 11,
+       "to": 11,
+       "value": 11
+      }
+     ]
+    },
+    {
+     "name": "Octave",
+     "max": 5,
+     "default": 2,
+     "choices": [
+      {
+       "label": "1",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "2",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "3",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      },
+      {
+       "label": "4",
+       "from": 3,
+       "to": 3,
+       "value": 3
+      },
+      {
+       "label": "5",
+       "from": 4,
+       "to": 4,
+       "value": 4
+      },
+      {
+       "label": "6",
+       "from": 5,
+       "to": 5,
+       "value": 5
+      }
+     ]
+    },
+    {
+     "name": "Wave",
+     "max": 4,
+     "default": 2,
+     "choices": [
+      {
+       "label": "Sine",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "Tri",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "Saw",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      },
+      {
+       "label": "Sqr",
+       "from": 3,
+       "to": 3,
+       "value": 3
+      },
+      {
+       "label": "Pulse",
+       "from": 4,
+       "to": 4,
+       "value": 4
+      }
+     ]
+    },
+    {
+     "name": "Level",
+     "max": 100,
+     "default": 50
+    },
+    {
+     "name": "Mode",
+     "max": 3,
+     "default": 1,
+     "choices": [
+      {
+       "label": "Add",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "Gate",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "Ring",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      },
+      {
+       "label": "Solo",
+       "from": 3,
+       "to": 3,
+       "value": 3
+      }
+     ]
+    },
+    {
+     "name": "Tone",
+     "max": 100,
+     "default": 70
+    },
+    {
+     "name": "Fine",
+     "max": 100,
+     "default": 50
+    },
+    {
+     "name": "Glide",
+     "max": 100,
+     "default": 0
+    },
+    {
+     "name": "Sub",
+     "max": 100,
+     "default": 0
+    }
+   ],
+   "cost": 6.0,
+   "cover": "IzAAAAAAAAAAAAAAAAAAAFRAAAAAAAAAAAAAAAAAAABSQAAAAAAAAAAAAAAAAAAAUUAAAAAAAAAAAAAAAAAAACYwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIHJXB1B1cDUnUAAAAAAAAFAldAJwJUBFUnAAAAAAAABwJXYCcCdgR3JwAAAAAAAAUCVUAlAlQEVSUAAAAAAAAFAiVwdQJXA1V1AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAADAAAf/gD/4A/+AOAAAeAADwAAcAIAgCAIAgCAAAMgABkAAMACAIAgCAIAgAAOIABxAAOAAgCAIAgCAIAAGCAAwQAGAAIAgCAIAgCAADAgAYEADAACAIAgCAIAgADgIAcBADgAAgCAIAgCAIABgCAMAQBgAAIAgCAIAgCABwAgOAEBwAACAIAgCAIAgAwAIGABAwAAAgCAIAgCAIAYACDAAQYAAAIAgCAIAgCAcAAjgAEcAAACAIAgCAIAgMAAJgABMAAAAgCAIAgCAIOAADwAAeAAAAIAgCAIAgCCAAAwAAGAAAAD/4A/+AP/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAAFJ3AAAABG4AAAAUlcAAAAB1JAAAAAqEAAAAFVUAAAAAdSYAAAAKhAAAAB3VgAAAAFUkAAAACoQAAAAdSQAAAABSJwAAAARkAAAAFUnAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+   "lfoTarget": true
   },
   {
    "name": "Oxide",
@@ -1055,7 +3109,8 @@
     }
    ],
    "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAH////////////////////5v///////////////////2f//////////////////wFn//////////////////j/Z8A+AB/////////////3/2fAPgAf////+AH//+AHz/9nw8If//////v9///v9///Z8PCH//////7/f//7/f//2fAPgH/////+/3//+/3//9nwD4B//////v9///v9///Z8PCH//////7/f//7/f//2fDwh//////+/3//m/3//9nw8IAH/////gB//+gB///Z8PCAB//////v///fv///2f//////////7////7///9n//////////+///9+////Z///////////v////v///2f//////////7////7///9n//////////+////+////Z8PCABAPgAf/v////v///2fDwgAQD4AH/7////7///9nw8Ph8PCH//+////+////Z8PD4fDwh///v/AAAAAAD2fAA+HwD4B//7/3+/7/3e9nwAPh8A+Af/+/9/v+/93vZ8AD4fDwh///v/f7+P/d4GfAA+Hw8If//7/3+///3ednw8IAEPCAB/+/9/v//93lZ8PCABDwgAf/v/cAAADd52f//////////7/wA///wABn//////////+/////////Z///////////gAAAAAAAP2b///////////////////9n////////////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABiV3AAAAzuYAAAGZ1cAAAAVVJAAAAKRIAAABVJUAAAAGVSYAAADERAAAAViVgAAABVUkAAAApEIAAAFUiQAAAAUjJwAAAM5MAAABlcnAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A=="
+   "cover": "AAAAAAAAAAAAAAAAAAAAAH////////////////////5v///////////////////2f//////////////////wFn//////////////////j/Z8A+AB/////////////3/2fAPgAf////+AH//+AHz/9nw8If//////v9///v9///Z8PCH//////7/f//7/f//2fAPgH/////+/3//+/3//9nwD4B//////v9///v9///Z8PCH//////7/f//7/f//2fDwh//////+/3//m/3//9nw8IAH/////gB//+gB///Z8PCAB//////v///fv///2f//////////7////7///9n//////////+///9+////Z///////////v////v///2f//////////7////7///9n//////////+////+////Z8PCABAPgAf/v////v///2fDwgAQD4AH/7////7///9nw8Ph8PCH//+////+////Z8PD4fDwh///v/AAAAAAD2fAA+HwD4B//7/3+/7/3e9nwAPh8A+Af/+/9/v+/93vZ8AD4fDwh///v/f7+P/d4GfAA+Hw8If//7/3+///3ednw8IAEPCAB/+/9/v//93lZ8PCABDwgAf/v/cAAADd52f//////////7/wA///wABn//////////+/////////Z///////////gAAAAAAAP2b///////////////////9n////////////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABiV3AAAAzuYAAAGZ1cAAAAVVJAAAAKRIAAABVJUAAAAGVSYAAADERAAAAViVgAAABVUkAAAApEIAAAFUiQAAAAUjJwAAAM5MAAABlcnAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A==",
+   "lfoTarget": true
   },
   {
    "name": "Ring",
@@ -1081,7 +3136,8 @@
     }
    ],
    "cost": 8.0,
-   "cover": "////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAAAAAAf////////////wAAAAAAAH////////////8AeP2Y8AB/////////////AHj9mPAAf////////////wBmMfsAAH////////////8AZjH7AAB/////////////AHgx+zAAf////////////wB4MfswAH////////////8AZjGbMAB/////////////AGYxmzAAf////////////wBm/ZjwAH////////////8AZv2Y8AB/////////////AAAAAAAAf////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////w=="
+   "cover": "////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAAAAAAf////////////wAAAAAAAH////////////8AeP2Y8AB/////////////AHj9mPAAf////////////wBmMfsAAH////////////8AZjH7AAB/////////////AHgx+zAAf////////////wB4MfswAH////////////8AZjGbMAB/////////////AGYxmzAAf////////////wBm/ZjwAH////////////8AZv2Y8AB/////////////AAAAAAAAf////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////w==",
+   "lfoTarget": true
   },
   {
    "name": "Rooms",
@@ -1155,7 +3211,8 @@
     }
    ],
    "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAH////////////////////5AAAAAAAAAAAAAAAAAAAACR///////////////////4kWAAAAAAAAHGAAAAAAAAaJEYAAAAAAACoQAAAAAAAYiRBwAAAAAAA+IAAAAAAA4IkQDAAAAAAAKgAAAAAAAwCJEAP///////////////wAiRABAAAAAAAAAAAAAAAIAIkQAQAAAAAAAAAAAAAACACJEAEP/wB/wB/wOAOB/+gAiRABD/8Af8Af8DgDgf/oAIkQAQ4A44A44A4/H44ACACJEAEOAOOAOOAOPx+OAAgAiRABDgDjgDjgDjjjjgAIAIkQAQ4A44A44A44444ACACJEAEP/wOAOOAOOOOB/wgAiRABD/8DgDjgDjjjgf8IAIkQAQ44A4A44A44A4AA6ACJEAEOOAOAOOAOOAOAAOgAiRABDgcDgDjgDjgDgADoAIkQAQ4HA4A44A44A4AA6ACJEAEOAOB/wB/wOAOP/wgAiRABDgDgf8Af8DgDj/8IAIkQAQAAAAAAAAAAAAAACACJEAEAAAAAAAAAAAAAAAgAiRABAAAAAAAAAAAAAAAIAIkQAQAAAAAAAAAAAAAACACJEAP///////////////wAiRAMABgAAGAAAMAAAwADAIkcMAAgAACAAAEAAAQAAMaJG8ABwAAHAAAOAAA4AAA9iRYAAgAACAAAEAAAQAAAA4kf//////////////////+JAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAACQABSZwAAADurgAAAHZyAAkAAdVQAAAAROgAAABFRQAJAAHVWAAAAETsAAAAZmUACQABVVAAAABEqAAAAEVHAAkAAUmcAAAATq4AAABFcwAJAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAACQAAD4AAAAAHwAAAAAPgAAkAAH/wAAAAP/gAAAAf/AAJAADyeAAAAHk8AAAAPJ4ACQAAwhgAAABhDAAAADCGAAkAAYIMAAAAwQYAAABggwAJAAGCDAAAAMEGAAAAYIMACQABgAwAAADABgAAAGADAAkAAMAYAAAAYAwAAAAwBgAJAADweAAAAHg8AAAAPB4ACQAAf/AAAAA/+AAAAB/8AAkAAA+AAAAAB8AAAAAD4AAJAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAJ////////////////////+AAAAAAAAAAAAAAAAAAAAAA=="
+   "cover": "AAAAAAAAAAAAAAAAAAAAAH////////////////////5AAAAAAAAAAAAAAAAAAAACR///////////////////4kWAAAAAAAAHGAAAAAAAAaJEYAAAAAAACoQAAAAAAAYiRBwAAAAAAA+IAAAAAAA4IkQDAAAAAAAKgAAAAAAAwCJEAP///////////////wAiRABAAAAAAAAAAAAAAAIAIkQAQAAAAAAAAAAAAAACACJEAEP/wB/wB/wOAOB/+gAiRABD/8Af8Af8DgDgf/oAIkQAQ4A44A44A4/H44ACACJEAEOAOOAOOAOPx+OAAgAiRABDgDjgDjgDjjjjgAIAIkQAQ4A44A44A44444ACACJEAEP/wOAOOAOOOOB/wgAiRABD/8DgDjgDjjjgf8IAIkQAQ44A4A44A44A4AA6ACJEAEOOAOAOOAOOAOAAOgAiRABDgcDgDjgDjgDgADoAIkQAQ4HA4A44A44A4AA6ACJEAEOAOB/wB/wOAOP/wgAiRABDgDgf8Af8DgDj/8IAIkQAQAAAAAAAAAAAAAACACJEAEAAAAAAAAAAAAAAAgAiRABAAAAAAAAAAAAAAAIAIkQAQAAAAAAAAAAAAAACACJEAP///////////////wAiRAMABgAAGAAAMAAAwADAIkcMAAgAACAAAEAAAQAAMaJG8ABwAAHAAAOAAA4AAA9iRYAAgAACAAAEAAAQAAAA4kf//////////////////+JAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAACQABSZwAAADurgAAAHZyAAkAAdVQAAAAROgAAABFRQAJAAHVWAAAAETsAAAAZmUACQABVVAAAABEqAAAAEVHAAkAAUmcAAAATq4AAABFcwAJAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAACQAAD4AAAAAHwAAAAAPgAAkAAH/wAAAAP/gAAAAf/AAJAADyeAAAAHk8AAAAPJ4ACQAAwhgAAABhDAAAADCGAAkAAYIMAAAAwQYAAABggwAJAAGCDAAAAMEGAAAAYIMACQABgAwAAADABgAAAGADAAkAAMAYAAAAYAwAAAAwBgAJAADweAAAAHg8AAAAPB4ACQAAf/AAAAA/+AAAAB/8AAkAAA+AAAAAB8AAAAAD4AAJAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAJ////////////////////+AAAAAAAAAAAAAAAAAAAAAA==",
+   "lfoTarget": true
   },
   {
    "name": "S.GN_L",
@@ -1238,7 +3295,8 @@
     }
    ],
    "cost": 8.0,
-   "cover": "/////////////////////4AAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAHjxjx+AAAAAAABgAAAAAAB48Y8fgAAAAAAAYAAAAAABgwZs2AAAAAAAAGAAAAAAAYMGbNgAAAAAAABgAAAAAABjBm8eAAAAAAAAYAAAAAAAYwZvHgAAAAAAAGAAAAAAABsGbBgAAAAAAABgAAAAAAAbBmwYAAAAAAAAYAAAAAAB4PGMH4AAAAAAAGAAAAAAAeDxjB+AAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGIiIiIiIiIiIiIiIiIiIiBgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAB/////////////////////w=="
+   "cover": "/////////////////////4AAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAHjxjx+AAAAAAABgAAAAAAB48Y8fgAAAAAAAYAAAAAABgwZs2AAAAAAAAGAAAAAAAYMGbNgAAAAAAABgAAAAAABjBm8eAAAAAAAAYAAAAAAAYwZvHgAAAAAAAGAAAAAAABsGbBgAAAAAAABgAAAAAAAbBmwYAAAAAAAAYAAAAAAB4PGMH4AAAAAAAGAAAAAAAeDxjB+AAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGIiIiIiIiIiIiIiIiIiIiBgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAB/////////////////////w==",
+   "lfoTarget": true
   },
   {
    "name": "Scorch",
@@ -1363,7 +3421,8 @@
     }
    ],
    "cost": 8.0,
-   "cover": "/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////4AAf/////////////////gAAA/////////////////gAAAB////////////////gAAAKr///////////////gAAAAVf//////////////gAAACqr//////////////wAAAAEVX/////////////4AAAAqq7/////////////8AAAABVVX////////////+AAAAKru7/////////////gAAAARVVf////////////wAAACqrq7////////////4AAAAFVVVf///////////+AAAAqu7u7////////////gAAABFVVV////////////wAAAKqu7u////////////8AAAAVVVVV////////////AAAiq7u7u////////////wAABVVVVVX///////////8AAA/+6u7r////////////D+A//1VVVf///////////4/y///7u/v///////////+f+H//1VVV////////////n/z///7u7////////////9/8f//VVVf////////////P/H//6/u7//////////////w//4FVV////////////9/7n/4K7u////////////8f9+f5VVVX////////////B8fgL/u7v////////////wAP8AVVVVf////////////4D/AP/v7v////////////8A/wFVVVX/////////////gH8Cv//7/////////////4B+AFVVVf////////////+APAqu7u//////////////gBFVVVVX/////////////+uBf7u/v//////////////0AUXVFX///////////////ABO7o////////////////wFVVQV///////////////8Ir/+O////////////////AAAGBX///////////////AKAK6v///////////////gAABVVf//////////////4AACu/v//////////////+AEVVVf///////////////+7u7u/////////////////1X//X////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////w=="
+   "cover": "/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////4AAf/////////////////gAAA/////////////////gAAAB////////////////gAAAKr///////////////gAAAAVf//////////////gAAACqr//////////////wAAAAEVX/////////////4AAAAqq7/////////////8AAAABVVX////////////+AAAAKru7/////////////gAAAARVVf////////////wAAACqrq7////////////4AAAAFVVVf///////////+AAAAqu7u7////////////gAAABFVVV////////////wAAAKqu7u////////////8AAAAVVVVV////////////AAAiq7u7u////////////wAABVVVVVX///////////8AAA/+6u7r////////////D+A//1VVVf///////////4/y///7u/v///////////+f+H//1VVV////////////n/z///7u7////////////9/8f//VVVf////////////P/H//6/u7//////////////w//4FVV////////////9/7n/4K7u////////////8f9+f5VVVX////////////B8fgL/u7v////////////wAP8AVVVVf////////////4D/AP/v7v////////////8A/wFVVVX/////////////gH8Cv//7/////////////4B+AFVVVf////////////+APAqu7u//////////////gBFVVVVX/////////////+uBf7u/v//////////////0AUXVFX///////////////ABO7o////////////////wFVVQV///////////////8Ir/+O////////////////AAAGBX///////////////AKAK6v///////////////gAABVVf//////////////4AACu/v//////////////+AEVVVf///////////////+7u7u/////////////////1X//X////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////w==",
+   "lfoTarget": true
   },
   {
    "name": "Spectrum",
@@ -1389,7 +3448,8 @@
     }
    ],
    "cost": 8.0,
-   "cover": "/////////////////////4AAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAe8fj37xmzAAAAAAGAAAAAHvH49+8ZswAAAAABgAAAAGDNgwGM2b8AAAAAAYAAAABgzYMBjNm/AAAAAAGAAAAAGPHjAY8ZvwAAAAABgAAAABjx4wGPGb8AAAAAAYAAAAAGwYMBjNmzAAAAAAGAAAAABsGDAYzZswAAAAABgAAAAHjB+PGMx7MAAAAAAYAAAAB4wfjxjMezAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAACAAAAAAAAAAAAAAAAYAAAoqqqCAAAAAAAAAAAAGAAAKKqqggAAAAAAAAAAABgAACiqqqIAAAAAAAAAAAAYAAAoqqqigAAAAAAAAAAAGAAIKKqqqoAAAAAAAAAAABgACCqqqqqCAAAAAAAAAAAYAAgqqqqqggAAAAAAAAAAGAAIKqqqqooAAAAAAAAAABgACCqqqqqKAAAAAAAAAAAYAAqqqqqqigAAAAAAAAAAGAAqqqqqqqoIAAAAAAAAABgKKqqqqqqqCAAAAAAAAAAYCiqqqqqqqggAAAAAAAAAGAoqqqqqqqqIAAAAAAAAABgKKqqqqqqqigAAAAAAAAAYCiqqqqqqqqoAAAAAAAAAGgqqqqqqqqqqAAAAAAAAABoKqqqqqqqqqggAAAAAAAAaCqqqqqqqqqooAAAAAAAAGgqqqqqqqqqqKAAAAAAAABqqqqqqqqqqqigAAAAAAAAaqqqqqqqqqqooAAAAAAAAGqqqqqqqqqqqqCAAAAAAABqqqqqqqqqqqqggAAAAAAAaqqqqqqqqqqqoIAAAAAAAGqqqqqqqqqqqqiAAAAAAABqqqqqqqqqqqqooAAAAAAAaqqqqqqqqqqqqqAAAAAAAGqqqqqqqqqqqqqgAAAAAABqqqqqqqqqqqqqoIAAAAAAaqqqqqqqqqqqqqKAAAAAAGqqqqqqqqqqqqqigAAAAABqqqqqqqqqqqqqooAAAAAAaqqqqqqqqqqqqqKAAAAAAGqqqqqqqqqqqqqqggAAAABqqqqqqqqqqqqqqoIAAAAAaqqqqqqqqqqqqqqqqqqqqv/////////////////////AgAIABAAAgAIABAAAgAIAAAACAAAAAAACAAAAAAACAAAAAgAAAAAAAgAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAA=="
+   "cover": "/////////////////////4AAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAe8fj37xmzAAAAAAGAAAAAHvH49+8ZswAAAAABgAAAAGDNgwGM2b8AAAAAAYAAAABgzYMBjNm/AAAAAAGAAAAAGPHjAY8ZvwAAAAABgAAAABjx4wGPGb8AAAAAAYAAAAAGwYMBjNmzAAAAAAGAAAAABsGDAYzZswAAAAABgAAAAHjB+PGMx7MAAAAAAYAAAAB4wfjxjMezAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAACAAAAAAAAAAAAAAAAYAAAoqqqCAAAAAAAAAAAAGAAAKKqqggAAAAAAAAAAABgAACiqqqIAAAAAAAAAAAAYAAAoqqqigAAAAAAAAAAAGAAIKKqqqoAAAAAAAAAAABgACCqqqqqCAAAAAAAAAAAYAAgqqqqqggAAAAAAAAAAGAAIKqqqqooAAAAAAAAAABgACCqqqqqKAAAAAAAAAAAYAAqqqqqqigAAAAAAAAAAGAAqqqqqqqoIAAAAAAAAABgKKqqqqqqqCAAAAAAAAAAYCiqqqqqqqggAAAAAAAAAGAoqqqqqqqqIAAAAAAAAABgKKqqqqqqqigAAAAAAAAAYCiqqqqqqqqoAAAAAAAAAGgqqqqqqqqqqAAAAAAAAABoKqqqqqqqqqggAAAAAAAAaCqqqqqqqqqooAAAAAAAAGgqqqqqqqqqqKAAAAAAAABqqqqqqqqqqqigAAAAAAAAaqqqqqqqqqqooAAAAAAAAGqqqqqqqqqqqqCAAAAAAABqqqqqqqqqqqqggAAAAAAAaqqqqqqqqqqqoIAAAAAAAGqqqqqqqqqqqqiAAAAAAABqqqqqqqqqqqqooAAAAAAAaqqqqqqqqqqqqqAAAAAAAGqqqqqqqqqqqqqgAAAAAABqqqqqqqqqqqqqoIAAAAAAaqqqqqqqqqqqqqKAAAAAAGqqqqqqqqqqqqqigAAAAABqqqqqqqqqqqqqooAAAAAAaqqqqqqqqqqqqqKAAAAAAGqqqqqqqqqqqqqqggAAAABqqqqqqqqqqqqqqoIAAAAAaqqqqqqqqqqqqqqqqqqqqv/////////////////////AgAIABAAAgAIABAAAgAIAAAACAAAAAAACAAAAAAACAAAAAgAAAAAAAgAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAA==",
+   "lfoTarget": true
   },
   {
    "name": "Spiral",
@@ -1490,14 +3550,15 @@
     }
    ],
    "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+AAAAAAAAAAAAAAAAAAAHwcAAAAAAAAAAAAAAAAAAGAA+AAAAAAAAAAAAAAAAACAAAQAAAAAAAAAAAAAAAADAPACAAAAAAAAAAAAAAAABA8PAQAfvw/78Bw4AAAAAAgQAICAH78P+/AcOAAAAAAIYABwQB+/D/vwHDgAAAAAEED4ECDgOOHDjuO4AAAAACCDjggg4Djhw47juAAAAAAghgMEIOA44cOO47gAAAAAIIQBBCAcPwHD8P+4AAAAACCEIIQQHD8Bw/D/uAAAAAAggyCEEBw/AcPw/7gAAAAAEIHBBBADuAHDjuO4AAAAABBgAwQgA7gBw47juAAAAAAQIAYIIAO4AcOO47gAAAAACBw4CCD8OA/7juO/4AAAAAYDwBBA/DgP+47jv+AAAAABAAAggPw4D/uO47/gAAAAAMABwYAAAAAAAAAAAAAAAAA8DgIAAAAAAAAAAAAAAAAAA/AcAA4AAAAAAAAAAAAAAAAAIAAVAAAAAAAAAAAAAAAAAcAAHwAAAAAAAAAAAAAADB4AABUAgAgAgAgAgAAAAAPgAAAOAIiIiIiIiIgAAAAAAAAAAAD////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGdQAAADurEAAAd3ZlAAAABSUAAAASOqgAAERFVQAAAAUlAAAAEzsoAABmZWYAAAAFIgAAABIqKAAAREVVAAAABnIAAAATqhAAAEd2ZQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A=="
+   "cover": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+AAAAAAAAAAAAAAAAAAAHwcAAAAAAAAAAAAAAAAAAGAA+AAAAAAAAAAAAAAAAACAAAQAAAAAAAAAAAAAAAADAPACAAAAAAAAAAAAAAAABA8PAQAfvw/78Bw4AAAAAAgQAICAH78P+/AcOAAAAAAIYABwQB+/D/vwHDgAAAAAEED4ECDgOOHDjuO4AAAAACCDjggg4Djhw47juAAAAAAghgMEIOA44cOO47gAAAAAIIQBBCAcPwHD8P+4AAAAACCEIIQQHD8Bw/D/uAAAAAAggyCEEBw/AcPw/7gAAAAAEIHBBBADuAHDjuO4AAAAABBgAwQgA7gBw47juAAAAAAQIAYIIAO4AcOO47gAAAAACBw4CCD8OA/7juO/4AAAAAYDwBBA/DgP+47jv+AAAAABAAAggPw4D/uO47/gAAAAAMABwYAAAAAAAAAAAAAAAAA8DgIAAAAAAAAAAAAAAAAAA/AcAA4AAAAAAAAAAAAAAAAAIAAVAAAAAAAAAAAAAAAAAcAAHwAAAAAAAAAAAAAADB4AABUAgAgAgAgAgAAAAAPgAAAOAIiIiIiIiIgAAAAAAAAAAAD////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGdQAAADurEAAAd3ZlAAAABSUAAAASOqgAAERFVQAAAAUlAAAAEzsoAABmZWYAAAAFIgAAABIqKAAAREVVAAAABnIAAAATqhAAAEd2ZQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A==",
+   "lfoTarget": true
   },
   {
    "name": "Spool",
-   "fxid": 409,
+   "fxid": 914,
    "gid": 8,
    "category": "Delay",
-   "id": 3277584,
+   "id": 2361104,
    "params": [
     {
      "name": "Tempo",
@@ -1645,7 +3706,8 @@
     }
    ],
    "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAB////////////////////gf///////////////////4GAAAAAAAAAAAAAAAAAAAGBgEdTdQAAAyKwAAAGcyUBgYBEdCUAAAKiqAAABURSAYGARnUnAAADIrAAAAVkcgGBgERVJQAAAqKoAAAFRFIBgYB3UyUAAAM5qAAABnNSAYGAAAAAAAAAAAAAAAAAAAGBgAAAAAAAAAAAAAAAAAABgYAAAAAAAAAAAAAAAAAAAYGAAAAAAAAAAAAAAAAAAAGBgAA+AAAAAB8AAAAAD4ABgYAB/8AAAAD/4AAAAH/wAYGAA8ngAAAB5PAAAADyeAGBgAMIYAAAAYQwAAAAwhgBgYAGCDAAAAMEGAAAAYIMAYGABggwAAADBBgAAAGCDAGBgAYAMAAAAwAYAAABgAwBgYADAGAAAAGAMAAAAMAYAYGAA8HgAAAB4PAAAADweAGBgAH/wAAAAP/gAAAAf/ABgYAAPgAAAAAfAAAAAA+AAYGAAAAAAAAAAAAAAAAAAAGBgAAAAAAAAAAAAAAAAAABgf///////////////////4H///////////////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+B9//////////////////7ge//////////////////94Hf/////////////////++B//8AwA8D8AwPAP//////gf//AMAPA/AMDwD//////4H//P/8/PzP/zz///////+B//z//Pz8z/88////////gf/8//z8/M//PP///////4H//P/8/PzP/zz///////+B//8D/PwA8D8/A///////gf//A/z8APA/PwP//////4H///z8/Pz/zz/8//////+B///8/Pz8/88//P//////gf///Pz8/P/PP/z//////4H///z8/Pz/zz/8//////+B//wD/Pz8wDwMA///////gf/8A/z8/MA8DAP//////4H///////////////////+B////////////////////gf///////////////////4H///+/////////////+/+B////X//////////w8Pz/gf///t////////HP8PD/f4H///3v///////q9/Dw/5+B8AAD9+AAAAAAAAfw8P/vgf////ff/////+r/8PD/n4H////7P//////x7/Dw/3+B////+v/////////w8Pz/gf////3/////////8PD7/4H///////////////////+B////////////////////gf///////////////////4AAAAAAAAAAAAAAAAAAAAAA=="
+   "cover": "AAAAAAAAAAAAAAAAAAAAAB////////////////////gf///////////////////4GAAAAAAAAAAAAAAAAAAAGBgEdTdQAAAyKwAAAGcyUBgYBEdCUAAAKiqAAABURSAYGARnUnAAADIrAAAAVkcgGBgERVJQAAAqKoAAAFRFIBgYB3UyUAAAM5qAAABnNSAYGAAAAAAAAAAAAAAAAAAAGBgAAAAAAAAAAAAAAAAAABgYAAAAAAAAAAAAAAAAAAAYGAAAAAAAAAAAAAAAAAAAGBgAA+AAAAAB8AAAAAD4ABgYAB/8AAAAD/4AAAAH/wAYGAA8ngAAAB5PAAAADyeAGBgAMIYAAAAYQwAAAAwhgBgYAGCDAAAAMEGAAAAYIMAYGABggwAAADBBgAAAGCDAGBgAYAMAAAAwAYAAABgAwBgYADAGAAAAGAMAAAAMAYAYGAA8HgAAAB4PAAAADweAGBgAH/wAAAAP/gAAAAf/ABgYAAPgAAAAAfAAAAAA+AAYGAAAAAAAAAAAAAAAAAAAGBgAAAAAAAAAAAAAAAAAABgf///////////////////4H///////////////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+B9//////////////////7ge//////////////////94Hf/////////////////++B//8AwA8D8AwPAP//////gf//AMAPA/AMDwD//////4H//P/8/PzP/zz///////+B//z//Pz8z/88////////gf/8//z8/M//PP///////4H//P/8/PzP/zz///////+B//8D/PwA8D8/A///////gf//A/z8APA/PwP//////4H///z8/Pz/zz/8//////+B///8/Pz8/88//P//////gf///Pz8/P/PP/z//////4H///z8/Pz/zz/8//////+B//wD/Pz8wDwMA///////gf/8A/z8/MA8DAP//////4H///////////////////+B////////////////////gf///////////////////4H///+/////////////+/+B////X//////////w8Pz/gf///t////////HP8PD/f4H///3v///////q9/Dw/5+B8AAD9+AAAAAAAAfw8P/vgf////ff/////+r/8PD/n4H////7P//////x7/Dw/3+B////+v/////////w8Pz/gf////3/////////8PD7/4H///////////////////+B////////////////////gf///////////////////4AAAAAAAAAAAAAAAAAAAAAA==",
+   "lfoTarget": true
   },
   {
    "name": "Sweep",
@@ -1795,7 +3857,8 @@
     }
    ],
    "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAYALgAAAAAAAAAAAAAAAAA6ACGAAAAAAAAAAAAAAAAAwgAgcD/////////////+BwIAIAwgAAAAAAAAAAAAAhgCACADoAAAAAAAAAAAAALgAgAgAGAAAAAAAAAAAAADAAIAIAAgAAAAAAAAAAAAAgACACAAIH/4PB/+//eHgAIAAgAgACB/+Dwf/v/3h4ACAAIAIAAgf/g8H/7/94eAAgACACJAIAeDw94A8AB4AAIGAgAiQCAHg8PeAPAAeAACAQIAIsAgB4PD3gDwAHgAAgICACNAIAeD/9/g/wB4AAIAAgAiQCAHg//f4P8AeAACAgIAIAAgB4P/3+D/AHgAAgACACAAIAeDw94A8AB4AAIAAgAgACAHg8PeAPAAeAACAAIAIAAgB4PD3gDwAHgAAgACACAAIAeDw94A8AB4AAIAAgAgACAHg8PeAPAAeAACAAIAIABgB4PD3gDwAHgAAwACACADoAAAAAAAAAAAAALgAgAgDCAAAAAAAAAAAAACGAIAIHAgAAAAAAAAAAAAAgcCACGAP/////////////4AwgAuAAAAAAAAAAAAAAAAADoAMAAAAAIAIAIAIAAAAAAGAAAAAAACIiIiIiIgAAAAAAAAAAAAA///////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2d2AAAGpKbgAAGdnUAAAARURQAACKrogAABUUlAAAACZmUAAAju6MAAAVmJwAAAAURFAAAIqqiAAAFRCUAAAAZHdgAABqqm4AABnQlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A=="
+   "cover": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAYALgAAAAAAAAAAAAAAAAA6ACGAAAAAAAAAAAAAAAAAwgAgcD/////////////+BwIAIAwgAAAAAAAAAAAAAhgCACADoAAAAAAAAAAAAALgAgAgAGAAAAAAAAAAAAADAAIAIAAgAAAAAAAAAAAAAgACACAAIH/4PB/+//eHgAIAAgAgACB/+Dwf/v/3h4ACAAIAIAAgf/g8H/7/94eAAgACACJAIAeDw94A8AB4AAIGAgAiQCAHg8PeAPAAeAACAQIAIsAgB4PD3gDwAHgAAgICACNAIAeD/9/g/wB4AAIAAgAiQCAHg//f4P8AeAACAgIAIAAgB4P/3+D/AHgAAgACACAAIAeDw94A8AB4AAIAAgAgACAHg8PeAPAAeAACAAIAIAAgB4PD3gDwAHgAAgACACAAIAeDw94A8AB4AAIAAgAgACAHg8PeAPAAeAACAAIAIABgB4PD3gDwAHgAAwACACADoAAAAAAAAAAAAALgAgAgDCAAAAAAAAAAAAACGAIAIHAgAAAAAAAAAAAAAgcCACGAP/////////////4AwgAuAAAAAAAAAAAAAAAAADoAMAAAAAIAIAIAIAAAAAAGAAAAAAACIiIiIiIgAAAAAAAAAAAAA///////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2d2AAAGpKbgAAGdnUAAAARURQAACKrogAABUUlAAAACZmUAAAju6MAAAVmJwAAAAURFAAAIqqiAAAFRCUAAAAZHdgAABqqm4AABnQlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A==",
+   "lfoTarget": true
   },
   {
    "name": "Tonic",
@@ -1876,7 +3939,8 @@
     }
    ],
    "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAH////////////////////5gAAAAAAAAAAAAAAAAAAAGY///////P///////////9mX/////+P////////////Zp/gA//+AAAAAAAAAAAA/2b/++///4////////////9m//vv///z////////////Zv/77////////////////2b/++///gAfD4eEAD4B//9m//vP//4AHw+HhAA+Af//Zv/77//+AB8Ph4QAPgH//2b/++///+Hw8IAHw+H///9m//vv///h8PCAB8Ph////Zv/39///4fDwgAfD4f///2b/9/f//+Hw8IAHw+H///9m/+/7///h8PCAB8Ph////Zv/uO///4fDwgAfD4f///2b/3J3//+Hw8IeHw+H///9m/949///h8PCHh8Ph//+fZv+//v//4fDwh4fD4f//72b/vx7//+H/D4eEAD4B/99m/37vf//h/w+HhAA+Af//Zv9993//4f8Ph4QAPgH/32b+u/u///////////////9m/sf8P////////////7//Zv3//9/////////////H/2b9///f////////////+/9m+AAAD/4AAAAAAAAAAAD/Zv/////////////////7/2b/////////////////x/lm/////////////////7/6Zv///////////////////GYAAAAAAAAAAAAAAAAAAABn////////////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUmcAAAEpKrgAAGZ1cAAAAHVUAAACuquQAABVJUAAAAB1VgAAA7qrkAAAViVgAAAAVVQAAAKqqpAAAFUiQAAAAFJnAAACqRqQAABlcnAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A=="
+   "cover": "AAAAAAAAAAAAAAAAAAAAAH////////////////////5gAAAAAAAAAAAAAAAAAAAGY///////P///////////9mX/////+P////////////Zp/gA//+AAAAAAAAAAAA/2b/++///4////////////9m//vv///z////////////Zv/77////////////////2b/++///gAfD4eEAD4B//9m//vP//4AHw+HhAA+Af//Zv/77//+AB8Ph4QAPgH//2b/++///+Hw8IAHw+H///9m//vv///h8PCAB8Ph////Zv/39///4fDwgAfD4f///2b/9/f//+Hw8IAHw+H///9m/+/7///h8PCAB8Ph////Zv/uO///4fDwgAfD4f///2b/3J3//+Hw8IeHw+H///9m/949///h8PCHh8Ph//+fZv+//v//4fDwh4fD4f//72b/vx7//+H/D4eEAD4B/99m/37vf//h/w+HhAA+Af//Zv9993//4f8Ph4QAPgH/32b+u/u///////////////9m/sf8P////////////7//Zv3//9/////////////H/2b9///f////////////+/9m+AAAD/4AAAAAAAAAAAD/Zv/////////////////7/2b/////////////////x/lm/////////////////7/6Zv///////////////////GYAAAAAAAAAAAAAAAAAAABn////////////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUmcAAAEpKrgAAGZ1cAAAAHVUAAACuquQAABVJUAAAAB1VgAAA7qrkAAAViVgAAAAVVQAAAKqqpAAAFUiQAAAAFJnAAACqRqQAABlcnAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A==",
+   "lfoTarget": true
   },
   {
    "name": "WaveFold",
@@ -3191,12 +5255,14 @@
     {
      "name": "THRSH",
      "max": 60,
-     "default": 38
+     "default": 38,
+     "disp": -60
     },
     {
      "name": "Ratio",
      "max": 90,
-     "default": 30
+     "default": 30,
+     "disp": 1
     },
     {
      "name": "Gain",
@@ -3232,12 +5298,14 @@
     {
      "name": "Mode",
      "max": 8,
-     "default": 3
+     "default": 3,
+     "disp": 1
     },
     {
      "name": "Scale",
      "max": 1,
-     "default": 0
+     "default": 0,
+     "disp": 1
     },
     {
      "name": "Synth",
@@ -3268,7 +5336,8 @@
     {
      "name": "Sense",
      "max": 9,
-     "default": 7
+     "default": 7,
+     "disp": 1
     },
     {
      "name": "Peak",
@@ -3431,12 +5500,14 @@
     {
      "name": "Bass",
      "max": 20,
-     "default": 10
+     "default": 10,
+     "disp": -10
     },
     {
      "name": "L-Mid",
      "max": 20,
-     "default": 8
+     "default": 8,
+     "disp": -10
     },
     {
      "name": "LM_F",
@@ -3498,17 +5569,20 @@
     {
      "name": "Bass",
      "max": 20,
-     "default": 15
+     "default": 15,
+     "disp": -10
     },
     {
      "name": "Mid",
      "max": 20,
-     "default": 15
+     "default": 15,
+     "disp": -10
     },
     {
      "name": "Trebl",
      "max": 20,
-     "default": 17
+     "default": 17,
+     "disp": -10
     },
     {
      "name": "Mid_F",
@@ -3554,17 +5628,20 @@
     {
      "name": "Bass",
      "max": 20,
-     "default": 13
+     "default": 13,
+     "disp": -10
     },
     {
      "name": "Mid",
      "max": 20,
-     "default": 14
+     "default": 14,
+     "disp": -10
     },
     {
      "name": "Trebl",
      "max": 20,
-     "default": 17
+     "default": 17,
+     "disp": -10
     },
     {
      "name": "Mid_F",
@@ -3610,7 +5687,8 @@
     {
      "name": "Size",
      "max": 99,
-     "default": 19
+     "default": 19,
+     "disp": 1
     },
     {
      "name": "Tone",
@@ -3835,7 +5913,8 @@
     {
      "name": "Decay",
      "max": 29,
-     "default": 14
+     "default": 14,
+     "disp": 1
     },
     {
      "name": "Tone",
@@ -3850,7 +5929,8 @@
     {
      "name": "PreD",
      "max": 99,
-     "default": 89
+     "default": 89,
+     "disp": 1
     },
     {
      "name": "Level",
@@ -3881,7 +5961,8 @@
     {
      "name": "Width",
      "max": 100,
-     "default": 100
+     "default": 100,
+     "disp": -50
     },
     {
      "name": "Level",
@@ -3994,17 +6075,20 @@
     {
      "name": "Bass",
      "max": 20,
-     "default": 15
+     "default": 15,
+     "disp": -10
     },
     {
      "name": "Mid",
      "max": 20,
-     "default": 16
+     "default": 16,
+     "disp": -10
     },
     {
      "name": "Trebl",
      "max": 20,
-     "default": 10
+     "default": 10,
+     "disp": -10
     },
     {
      "name": "Mid_F",
@@ -4086,12 +6170,14 @@
     {
      "name": "Bass",
      "max": 20,
-     "default": 10
+     "default": 10,
+     "disp": -10
     },
     {
      "name": "Trebl",
      "max": 20,
-     "default": 8
+     "default": 8,
+     "disp": -10
     },
     {
      "name": "Level",
@@ -4117,7 +6203,8 @@
     {
      "name": "Rate",
      "max": 49,
-     "default": 22
+     "default": 22,
+     "disp": 1
     },
     {
      "name": "Mix",
@@ -4153,7 +6240,8 @@
     {
      "name": "Range",
      "max": 9,
-     "default": 4
+     "default": 4,
+     "disp": 1
     },
     {
      "name": "Reso",
@@ -4189,7 +6277,8 @@
     {
      "name": "Cent",
      "max": 50,
-     "default": 35
+     "default": 35,
+     "disp": -50
     },
     {
      "name": "PreD",
@@ -4297,7 +6386,8 @@
     {
      "name": "Rate",
      "max": 49,
-     "default": 22
+     "default": 22,
+     "disp": 1
     },
     {
      "name": "Mix",
@@ -4328,37 +6418,44 @@
     {
      "name": "50Hz",
      "max": 24,
-     "default": 12
+     "default": 12,
+     "disp": -12
     },
     {
      "name": "120Hz",
      "max": 24,
-     "default": 12
+     "default": 12,
+     "disp": -12
     },
     {
      "name": "400Hz",
      "max": 24,
-     "default": 12
+     "default": 12,
+     "disp": -12
     },
     {
      "name": "500Hz",
      "max": 24,
-     "default": 12
+     "default": 12,
+     "disp": -12
     },
     {
      "name": "800Hz",
      "max": 24,
-     "default": 12
+     "default": 12,
+     "disp": -12
     },
     {
      "name": "4.5kHz",
      "max": 24,
-     "default": 12
+     "default": 12,
+     "disp": -12
     },
     {
      "name": "10kHz",
      "max": 24,
-     "default": 12
+     "default": 12,
+     "disp": -12
     },
     {
      "name": "Level",
@@ -4708,7 +6805,8 @@
     {
      "name": "Reso",
      "max": 20,
-     "default": 15
+     "default": 15,
+     "disp": -10
     },
     {
      "name": "PreD",
@@ -4919,12 +7017,14 @@
     {
      "name": "Bass",
      "max": 20,
-     "default": 13
+     "default": 13,
+     "disp": -10
     },
     {
      "name": "Trebl",
      "max": 20,
-     "default": 16
+     "default": 16,
+     "disp": -10
     },
     {
      "name": "Blend",
@@ -5135,7 +7235,8 @@
     {
      "name": "Mid",
      "max": 20,
-     "default": 14
+     "default": 14,
+     "disp": -10
     },
     {
      "name": "Freq",
@@ -5202,17 +7303,20 @@
     {
      "name": "Bass",
      "max": 20,
-     "default": 11
+     "default": 11,
+     "disp": -10
     },
     {
      "name": "Trebl",
      "max": 20,
-     "default": 11
+     "default": 11,
+     "disp": -10
     },
     {
      "name": "Prese",
      "max": 20,
-     "default": 13
+     "default": 13,
+     "disp": -10
     },
     {
      "name": "Gain",
@@ -5232,7 +7336,8 @@
     {
      "name": "Mid",
      "max": 20,
-     "default": 17
+     "default": 17,
+     "disp": -10
     }
    ],
    "cost": 45.64,
@@ -5488,7 +7593,8 @@
     {
      "name": "Bit",
      "max": 12,
-     "default": 5
+     "default": 5,
+     "disp": 4
     },
     {
      "name": "SMPL",
@@ -5678,7 +7784,8 @@
     {
      "name": "DELAY",
      "max": 562,
-     "default": 387
+     "default": 387,
+     "disp": 19
     },
     {
      "name": "REGEN",
@@ -5847,7 +7954,8 @@
     {
      "name": "Rate",
      "max": 49,
-     "default": 24
+     "default": 24,
+     "disp": 1
     },
     {
      "name": "Mix",
@@ -5945,12 +8053,14 @@
     {
      "name": "Freq",
      "max": 49,
-     "default": 24
+     "default": 24,
+     "disp": 1
     },
     {
      "name": "Reso",
      "max": 20,
-     "default": 15
+     "default": 15,
+     "disp": -10
     },
     {
      "name": "Mix",
@@ -6084,7 +8194,8 @@
     {
      "name": "Range",
      "max": 9,
-     "default": 6
+     "default": 6,
+     "disp": 1
     },
     {
      "name": "Reso",
@@ -6202,17 +8313,20 @@
     {
      "name": "Bass",
      "max": 20,
-     "default": 13
+     "default": 13,
+     "disp": -10
     },
     {
      "name": "Mid",
      "max": 20,
-     "default": 12
+     "default": 12,
+     "disp": -10
     },
     {
      "name": "Trebl",
      "max": 20,
-     "default": 12
+     "default": 12,
+     "disp": -10
     },
     {
      "name": "Gain",
@@ -6258,7 +8372,8 @@
     {
      "name": "Color",
      "max": 9,
-     "default": 7
+     "default": 7,
+     "disp": 1
     },
     {
      "name": "Level",
@@ -6268,7 +8383,8 @@
     {
      "name": "Tone",
      "max": 49,
-     "default": 36
+     "default": 36,
+     "disp": 1
     }
    ],
    "cost": 23.15,
@@ -6386,7 +8502,8 @@
     {
      "name": "Cent",
      "max": 50,
-     "default": 35
+     "default": 35,
+     "disp": -25
     },
     {
      "name": "PreD",
@@ -6484,7 +8601,8 @@
     {
      "name": "THRSH",
      "max": 24,
-     "default": 9
+     "default": 9,
+     "disp": 1
     },
     {
      "name": "Level",
@@ -6756,12 +8874,14 @@
     {
      "name": "RateA",
      "max": 77,
-     "default": 46
+     "default": 46,
+     "disp": 1
     },
     {
      "name": "RateB",
      "max": 51,
-     "default": 5
+     "default": 5,
+     "disp": 1
     },
     {
      "name": "Level",
@@ -6950,7 +9070,8 @@
     {
      "name": "Sense",
      "max": 200,
-     "default": 172
+     "default": 172,
+     "disp": -100
     },
     {
      "name": "Mix",
@@ -7032,12 +9153,14 @@
     {
      "name": "Decay",
      "max": 29,
-     "default": 14
+     "default": 14,
+     "disp": 1
     },
     {
      "name": "Shape",
      "max": 20,
-     "default": 20
+     "default": 20,
+     "disp": -10
     },
     {
      "name": "Mix",
@@ -7119,7 +9242,8 @@
     {
      "name": "Rate",
      "max": 49,
-     "default": 29
+     "default": 29,
+     "disp": 1
     },
     {
      "name": "Mix",
@@ -7202,7 +9326,8 @@
     {
      "name": "Rate",
      "max": 77,
-     "default": 5
+     "default": 5,
+     "disp": 1
     },
     {
      "name": "Wave",
@@ -7411,7 +9536,8 @@
     {
      "name": "Reso",
      "max": 20,
-     "default": 18
+     "default": 18,
+     "disp": -10
     },
     {
      "name": "PreD",
@@ -7442,17 +9568,20 @@
     {
      "name": "Bass",
      "max": 20,
-     "default": 12
+     "default": 12,
+     "disp": -10
     },
     {
      "name": "Mid",
      "max": 20,
-     "default": 18
+     "default": 18,
+     "disp": -10
     },
     {
      "name": "Trebl",
      "max": 20,
-     "default": 5
+     "default": 5,
+     "disp": -10
     },
     {
      "name": "Mid_F",
@@ -7580,17 +9709,20 @@
     {
      "name": "Bass",
      "max": 20,
-     "default": 18
+     "default": 18,
+     "disp": -10
     },
     {
      "name": "Mid",
      "max": 20,
-     "default": 14
+     "default": 14,
+     "disp": -10
     },
     {
      "name": "Trebl",
      "max": 20,
-     "default": 12
+     "default": 12,
+     "disp": -10
     },
     {
      "name": "Mid_F",
@@ -7698,32 +9830,38 @@
     {
      "name": "160Hz",
      "max": 24,
-     "default": 12
+     "default": 12,
+     "disp": -12
     },
     {
      "name": "400Hz",
      "max": 24,
-     "default": 12
+     "default": 12,
+     "disp": -12
     },
     {
      "name": "800Hz",
      "max": 24,
-     "default": 12
+     "default": 12,
+     "disp": -12
     },
     {
      "name": "3.2kHz",
      "max": 24,
-     "default": 12
+     "default": 12,
+     "disp": -12
     },
     {
      "name": "6.4kHz",
      "max": 24,
-     "default": 12
+     "default": 12,
+     "disp": -12
     },
     {
      "name": "12kHz",
      "max": 24,
-     "default": 12
+     "default": 12,
+     "disp": -12
     },
     {
      "name": "Level",
@@ -7791,7 +9929,8 @@
     {
      "name": "Decay",
      "max": 29,
-     "default": 9
+     "default": 9,
+     "disp": 1
     },
     {
      "name": "Tone",
@@ -7806,7 +9945,8 @@
     {
      "name": "PreD",
      "max": 99,
-     "default": 48
+     "default": 48,
+     "disp": 1
     },
     {
      "name": "Level",
@@ -7832,7 +9972,8 @@
     {
      "name": "PreD",
      "max": 199,
-     "default": 80
+     "default": 80,
+     "disp": 1
     },
     {
      "name": "Decay",
@@ -7888,7 +10029,8 @@
     {
      "name": "PreD",
      "max": 199,
-     "default": 53
+     "default": 53,
+     "disp": 1
     },
     {
      "name": "HPF",
@@ -7919,17 +10061,20 @@
     {
      "name": "Bass",
      "max": 20,
-     "default": 15
+     "default": 15,
+     "disp": -10
     },
     {
      "name": "Mid",
      "max": 20,
-     "default": 13
+     "default": 13,
+     "disp": -10
     },
     {
      "name": "Trebl",
      "max": 20,
-     "default": 14
+     "default": 14,
+     "disp": -10
     },
     {
      "name": "Mid_F",
@@ -8058,17 +10203,20 @@
     {
      "name": "Bass",
      "max": 20,
-     "default": 12
+     "default": 12,
+     "disp": -10
     },
     {
      "name": "Mid",
      "max": 20,
-     "default": 14
+     "default": 14,
+     "disp": -10
     },
     {
      "name": "Trebl",
      "max": 20,
-     "default": 11
+     "default": 11,
+     "disp": -10
     },
     {
      "name": "Mid_F",
@@ -8267,7 +10415,8 @@
     {
      "name": "REL",
      "max": 9,
-     "default": 2
+     "default": 2,
+     "disp": 1
     }
    ],
    "cost": 24.31,
@@ -8406,7 +10555,8 @@
     {
      "name": "Ratio",
      "max": 9,
-     "default": 3
+     "default": 3,
+     "disp": 1
     },
     {
      "name": "Level",
@@ -8416,7 +10566,8 @@
     {
      "name": "ATTCK",
      "max": 9,
-     "default": 0
+     "default": 0,
+     "disp": 1
     }
    ],
    "cost": 20.51,
@@ -8513,12 +10664,14 @@
     {
      "name": "Low",
      "max": 200,
-     "default": 97
+     "default": 97,
+     "disp": -100
     },
     {
      "name": "High",
      "max": 200,
-     "default": 101
+     "default": 101,
+     "disp": -100
     },
     {
      "name": "Level",
@@ -8539,17 +10692,20 @@
     {
      "name": "Bass",
      "max": 20,
-     "default": 16
+     "default": 16,
+     "disp": -10
     },
     {
      "name": "Mid",
      "max": 20,
-     "default": 13
+     "default": 13,
+     "disp": -10
     },
     {
      "name": "Trebl",
      "max": 20,
-     "default": 13
+     "default": 13,
+     "disp": -10
     },
     {
      "name": "Mid_F",
@@ -8692,7 +10848,8 @@
     {
      "name": "PreD",
      "max": 19,
-     "default": 10
+     "default": 10,
+     "disp": 1
     },
     {
      "name": "Tone",
@@ -8810,7 +10967,8 @@
     {
      "name": "Decay",
      "max": 29,
-     "default": 19
+     "default": 19,
+     "disp": 1
     },
     {
      "name": "Mix",
@@ -8820,7 +10978,8 @@
     {
      "name": "Rate",
      "max": 49,
-     "default": 19
+     "default": 19,
+     "disp": 1
     },
     {
      "name": "Tone",
@@ -8830,7 +10989,8 @@
     {
      "name": "PreD",
      "max": 99,
-     "default": 29
+     "default": 29,
+     "disp": 1
     },
     {
      "name": "Level",
@@ -8892,7 +11052,8 @@
     {
      "name": "Shift",
      "max": 25,
-     "default": 0
+     "default": 0,
+     "disp": -12
     },
     {
      "name": "Tone",
@@ -8907,7 +11068,8 @@
     {
      "name": "Fine",
      "max": 50,
-     "default": 25
+     "default": 25,
+     "disp": -25
     },
     {
      "name": "Level",
@@ -8969,17 +11131,20 @@
     {
      "name": "Bass",
      "max": 20,
-     "default": 13
+     "default": 13,
+     "disp": -10
     },
     {
      "name": "Mid",
      "max": 20,
-     "default": 18
+     "default": 18,
+     "disp": -10
     },
     {
      "name": "Trebl",
      "max": 20,
-     "default": 13
+     "default": 13,
+     "disp": -10
     },
     {
      "name": "Mid_F",
@@ -9234,7 +11399,8 @@
     {
      "name": "THRSH",
      "max": 24,
-     "default": 9
+     "default": 9,
+     "disp": 1
     },
     {
      "name": "Level",
@@ -9672,7 +11838,8 @@
     {
      "name": "Rate",
      "max": 77,
-     "default": 11
+     "default": 11,
+     "disp": 1
     },
     {
      "name": "Color",
@@ -9698,7 +11865,8 @@
     {
      "name": "Time",
      "max": 1999,
-     "default": 89
+     "default": 89,
+     "disp": 1
     },
     {
      "name": "Pitch",
@@ -9780,7 +11948,8 @@
     {
      "name": "PreD",
      "max": 199,
-     "default": 8
+     "default": 8,
+     "disp": 1
     },
     {
      "name": "Decay",
@@ -9836,7 +12005,8 @@
     {
      "name": "Ratio",
      "max": 9,
-     "default": 5
+     "default": 5,
+     "disp": 1
     },
     {
      "name": "Level",
@@ -9846,7 +12016,8 @@
     {
      "name": "ATTCK",
      "max": 9,
-     "default": 6
+     "default": 6,
+     "disp": 1
     }
    ],
    "cost": 21.5,
@@ -10021,7 +12192,8 @@
     {
      "name": "Freq",
      "max": 49,
-     "default": 27
+     "default": 27,
+     "disp": 1
     },
     {
      "name": "Tone",
@@ -10052,7 +12224,8 @@
     {
      "name": "Speed",
      "max": 77,
-     "default": 34
+     "default": 34,
+     "disp": 1
     },
     {
      "name": "Range",
@@ -10132,7 +12305,8 @@
     {
      "name": "Decay",
      "max": 29,
-     "default": 9
+     "default": 9,
+     "disp": 1
     },
     {
      "name": "Tone",
@@ -10147,7 +12321,8 @@
     {
      "name": "PreD",
      "max": 99,
-     "default": 4
+     "default": 4,
+     "disp": 1
     },
     {
      "name": "Level",
@@ -10204,17 +12379,20 @@
     {
      "name": "Step",
      "max": 6,
-     "default": 6
+     "default": 6,
+     "disp": 2
     },
     {
      "name": "PTTRN",
      "max": 7,
-     "default": 6
+     "default": 6,
+     "disp": 1
     },
     {
      "name": "Speed",
      "max": 77,
-     "default": 25
+     "default": 25,
+     "disp": 1
     },
     {
      "name": "Shape",
@@ -10245,7 +12423,8 @@
     {
      "name": "PreD",
      "max": 99,
-     "default": 39
+     "default": 39,
+     "disp": 1
     },
     {
      "name": "DECAY",
@@ -10301,12 +12480,14 @@
     {
      "name": "LoPit",
      "max": 50,
-     "default": 31
+     "default": 31,
+     "disp": -25
     },
     {
      "name": "HiPit",
      "max": 50,
-     "default": 33
+     "default": 33,
+     "disp": -25
     },
     {
      "name": "PreD",
@@ -10439,12 +12620,14 @@
     {
      "name": "PTTRN",
      "max": 19,
-     "default": 0
+     "default": 0,
+     "disp": 1
     },
     {
      "name": "Speed",
      "max": 77,
-     "default": 24
+     "default": 24,
+     "disp": 1
     },
     {
      "name": "Bal",
@@ -10475,7 +12658,8 @@
     {
      "name": "Time",
      "max": 49,
-     "default": 20
+     "default": 20,
+     "disp": 1
     },
     {
      "name": "Curve",
@@ -10501,7 +12685,8 @@
     {
      "name": "Time",
      "max": 49,
-     "default": 20
+     "default": 20,
+     "disp": 1
     },
     {
      "name": "Curve",
@@ -10624,17 +12809,20 @@
     {
      "name": "Bass",
      "max": 20,
-     "default": 13
+     "default": 13,
+     "disp": -10
     },
     {
      "name": "Mid",
      "max": 20,
-     "default": 17
+     "default": 17,
+     "disp": -10
     },
     {
      "name": "Trebl",
      "max": 20,
-     "default": 9
+     "default": 9,
+     "disp": -10
     },
     {
      "name": "Mid_F",
@@ -10680,7 +12868,8 @@
     {
      "name": "Decay",
      "max": 200,
-     "default": 50
+     "default": 50,
+     "disp": -100
     },
     {
      "name": "PDLY",
@@ -10720,7 +12909,8 @@
     {
      "name": "High",
      "max": 200,
-     "default": 82
+     "default": 82,
+     "disp": -100
     }
    ],
    "cost": 100.0,
@@ -10767,7 +12957,8 @@
     {
      "name": "Decay",
      "max": 29,
-     "default": 19
+     "default": 19,
+     "disp": 1
     },
     {
      "name": "Tone",
@@ -10782,7 +12973,8 @@
     {
      "name": "PreD",
      "max": 99,
-     "default": 0
+     "default": 0,
+     "disp": 1
     },
     {
      "name": "Level",
@@ -10865,37 +13057,44 @@
     {
      "name": "50Hz",
      "max": 24,
-     "default": 12
+     "default": 12,
+     "disp": -12
     },
     {
      "name": "120Hz",
      "max": 24,
-     "default": 12
+     "default": 12,
+     "disp": -12
     },
     {
      "name": "400Hz",
      "max": 24,
-     "default": 12
+     "default": 12,
+     "disp": -12
     },
     {
      "name": "500Hz",
      "max": 24,
-     "default": 12
+     "default": 12,
+     "disp": -12
     },
     {
      "name": "800Hz",
      "max": 24,
-     "default": 12
+     "default": 12,
+     "disp": -12
     },
     {
      "name": "4.5kHz",
      "max": 24,
-     "default": 12
+     "default": 12,
+     "disp": -12
     },
     {
      "name": "10kHz",
      "max": 24,
-     "default": 12
+     "default": 12,
+     "disp": -12
     },
     {
      "name": "Level ",
@@ -10916,32 +13115,38 @@
     {
      "name": "160Hz",
      "max": 24,
-     "default": 12
+     "default": 12,
+     "disp": -12
     },
     {
      "name": "400Hz",
      "max": 24,
-     "default": 12
+     "default": 12,
+     "disp": -12
     },
     {
      "name": "800Hz",
      "max": 24,
-     "default": 12
+     "default": 12,
+     "disp": -12
     },
     {
      "name": "3.2kHz",
      "max": 24,
-     "default": 12
+     "default": 12,
+     "disp": -12
     },
     {
      "name": "6.4kHz",
      "max": 24,
-     "default": 12
+     "default": 12,
+     "disp": -12
     },
     {
      "name": "12kHz",
      "max": 24,
-     "default": 12
+     "default": 12,
+     "disp": -12
     },
     {
      "name": "Level ",
@@ -10967,7 +13172,8 @@
     {
      "name": "Sound",
      "max": 3,
-     "default": 0
+     "default": 0,
+     "disp": 1
     },
     {
      "name": "Tone",
@@ -11044,7 +13250,8 @@
     {
      "name": "Rate",
      "max": 49,
-     "default": 29
+     "default": 29,
+     "disp": 1
     },
     {
      "name": "Mix",
@@ -11141,7 +13348,8 @@
     {
      "name": "Time",
      "max": 599,
-     "default": 359
+     "default": 359,
+     "disp": 1
     },
     {
      "name": "Sync",
@@ -11198,17 +13406,20 @@
     {
      "name": "Bass",
      "max": 20,
-     "default": 15
+     "default": 15,
+     "disp": -10
     },
     {
      "name": "Mid",
      "max": 20,
-     "default": 17
+     "default": 17,
+     "disp": -10
     },
     {
      "name": "Trebl",
      "max": 20,
-     "default": 17
+     "default": 17,
+     "disp": -10
     },
     {
      "name": "Mid_F",
@@ -11290,17 +13501,20 @@
     {
      "name": "Bass",
      "max": 20,
-     "default": 12
+     "default": 12,
+     "disp": -10
     },
     {
      "name": "Mid",
      "max": 20,
-     "default": 14
+     "default": 14,
+     "disp": -10
     },
     {
      "name": "Trebl",
      "max": 20,
-     "default": 12
+     "default": 12,
+     "disp": -10
     },
     {
      "name": "Mid_F",
@@ -11520,7 +13734,8 @@
     {
      "name": "TIME",
      "max": 990,
-     "default": 350
+     "default": 350,
+     "disp": 10
     },
     {
      "name": "RecLv",
@@ -11592,7 +13807,8 @@
     {
      "name": "Decay",
      "max": 29,
-     "default": 19
+     "default": 19,
+     "disp": 1
     },
     {
      "name": "Tone",
@@ -11607,7 +13823,8 @@
     {
      "name": "PreD",
      "max": 99,
-     "default": 9
+     "default": 9,
+     "disp": 1
     },
     {
      "name": "Level",
@@ -11832,12 +14049,14 @@
     {
      "name": "Time",
      "max": 990,
-     "default": 40
+     "default": 40,
+     "disp": 10
     },
     {
      "name": "Duty",
      "max": 75,
-     "default": 75
+     "default": 75,
+     "disp": 25
     },
     {
      "name": "Mix",
@@ -12134,7 +14353,8 @@
     {
      "name": "Reso",
      "max": 20,
-     "default": 18
+     "default": 18,
+     "disp": -10
     },
     {
      "name": "PreD",
@@ -12170,7 +14390,8 @@
     {
      "name": "Rate",
      "max": 49,
-     "default": 24
+     "default": 24,
+     "disp": 1
     },
     {
      "name": "Mix",
@@ -12334,7 +14555,8 @@
     {
      "name": "Speed",
      "max": 77,
-     "default": 24
+     "default": 24,
+     "disp": 1
     },
     {
      "name": "Reso",
@@ -12675,7 +14897,8 @@
     {
      "name": "THRSH",
      "max": 24,
-     "default": 9
+     "default": 9,
+     "disp": 1
     },
     {
      "name": "DETCT",
@@ -12694,387 +14917,56 @@
  ],
  "probes": [
   {
-   "name": "CabIR",
-   "fxid": 908,
+   "name": "Ceiling",
+   "fxid": 918,
    "gid": 8,
    "category": "Delay",
-   "id": 1574672,
+   "id": 2885392,
    "params": [
     {
-     "name": "Cab",
-     "max": 100,
+     "name": "kCyc",
+     "max": 120,
      "default": 0
     },
     {
-     "name": "Mix",
-     "max": 100,
-     "default": 100
+     "name": "Mode",
+     "max": 2,
+     "default": 0
     },
     {
-     "name": "Level",
-     "max": 100,
-     "default": 50
-    },
-    {
-     "name": "Reso",
-     "max": 100,
-     "default": 50
-    },
-    {
-     "name": "Pres",
-     "max": 100,
-     "default": 50
+     "name": "Tone",
+     "max": 1,
+     "default": 1
     }
    ],
-   "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAD////////////////////wgAAAAAAAAAAAAAAAAAAAEJ//////////////////P5Cf/////////////////8+Qn/////////AAAAAAAAADkJ//////////3///////z5CfwAABAAP//9///////z+Qn8AAAQAD///f////////kJ/AAAEAA///3////////5CfwAABAAP//9/v//////+Qn/+A/wH8B//f7///////kJ//gP8B/Af/3+///////5Cf/4D/AfwH/9/v//////+Qn/+A/wH8B//d7///////kJ//gP8AA///3e9//////5Cf/4D/AAP//93vf9////+Qn/+A/wAD///d73/f////kJ//gP8AA///3e973////5Cf/4D/AfwH/93ve9////+Qn/+A/wH8B//d73ve////kJ//gP8B/Af/3e973v+//5Cf/4D/AfwH/93ve973v/+Qn8AAAQH8B//d73ve97//kJ/AAAEB/Af/3e973ve9/5CfwAABAfwH/93ve973vf+Qn8AAAQH8B/4AAAAAAAAPkJ///////////////////5Cf//////////////////+Qn///////////////////kJ///////////////////5Cf//////////////////+Qn///////////////////kJ///////////////////5CAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAADJgAAAAK6gAAAEdXQAQgABFUAAAADkoAAABEVEAEIAAR2AAAAA5EAAAARlZABCAAEVQAAAAKSgAAAEQkQAQgAA1YAAAACuoAAAB3J3AEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAD4AAAAAHwAAAAAPgABCAAH/wAAAAP/gAAAAf/AAQgADyeAAAAHk8AAAAPJ4AEIAAwhgAAABhDAAAADCGABCAAYIMAAAAwQYAAABggwAQgAGCDAAAAMEGAAAAYIMAEIABgAwAAADABgAAAGADABCAAMAYAAAAYAwAAAAwBgAQgADweAAAAHg8AAAAPB4AEIAAf/AAAAA/+AAAAB/8ABCAAA+AAAAAB8AAAAAD4AAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEP////////////////////A=="
+   "cost": 5.0,
+   "cover": "N3R1MAAAAAAAAAAAAAAAAEQkJ0AAAAAAAAAAAAAAAABGJCdQAAAAAAAAAAAAAAAARCQlUAAAAAAAAAAAAAAAADd3dTAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2UGYmcAdWUFNTBWAAAAAARVBVVUACVXBUJAVQAAAAAEZQZlZgAlZwZCQFYAAAAABEUEVVQAJVUFQkBUAAAAAANDBFJnACNVBTIwNAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFV3QHVwclcDRzUwAAAAAABXIkAlQCV0BEJFQAAAAAAAVyJAJ2AldgRCRiAAAAAAAFUiQCVAJVQEQkUQAAAAAAA1J3AlcCJXA3c1YAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAAFNTAAAAKTOAAAAclcAAAABUJAAAADqqAAAACV0AAAAAZCQAAAA6qwAAAAldgAAAAFQkAAAAKqoAAAAJVQAAAABTIwAAACkzgAAACJXAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
   },
   {
-   "name": "CtxWatch",
-   "fxid": 447,
-   "gid": 7,
-   "category": "SFX",
-   "id": 8258318,
-   "params": [
-    {
-     "name": "Span",
-     "max": 100,
-     "default": 40
-    },
-    {
-     "name": "Level",
-     "max": 100,
-     "default": 60
-    }
-   ],
-   "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAH////////////////////5////////////////////+f////////////////////n////////////////////5//////CBMmc4HCZ/////+f/////wgTJnOBwmf/////n/////z+cyZM5z5n/////5/////8/nzgQOc+B/////+f/////P584EDnPgf/////n/////z+cyBM5z5n/////5/////8DnMgTOcCZ/////+f/////w5zJkznwmf/////n////////////////////5////////////////////+f////////////////////kAAAAAAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAkAAAANiUAAAAAAR1dAAAAJAAAAEVXAAAAAAERUQAAACQAAAAmdwAAAAABGVkAAAAkAAAAFFUAAAAAARCRAAAAJAAAAGRVAAAAAAHcncAAACQAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAACQAAAAAgAAAAAAAAIAAAAAkAAAAA+AAAAAAAAPgAAAAJAAAAASQAAAAAAAEkAAAACQAAAAYjAAAAAAAGIwAAAAkAAAAEIQAAAAAABCEAAAAJAAAACCCAAAAAAAgggAAACQAAAAQBAAAAAAAEAQAAAAkAAAAGAwAAAAAABgMAAAAJAAAAAQQAAAAAAAEEAAAACQAAAADYAAAAAAAA2AAAAAkAAAAAIAAAAAAAACAAAAAJAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAJ////////////////////+AAAAAAAAAAAAAAAAAAAAAA=="
-  },
-  {
-   "name": "EdgeWatch",
+   "name": "SlotPrb",
    "fxid": 448,
    "gid": 7,
    "category": "SFX",
    "id": 1073742606,
    "params": [
     {
-     "name": "Unused",
-     "max": 100,
-     "default": 50
-    },
-    {
-     "name": "Unused2",
-     "max": 100,
-     "default": 50
-    }
-   ],
-   "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAH////////////////////5////////////////////+f////////////////////n////////////////////5/////gQ+ECZzgcJn////+f////4EPhAmc4HCZ/////n////+fMnz5kznPmf////5/////hzJkOBA5z4H////+f////4cyZDgQOc+B/////n////+fMmT4EznPmf////5/////gQIECBM5wJn////+f////4EPhAmTOfCZ/////n////////////////////5////////////////////+f////////////////////kAAAAAAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAkAAAFVTdgAAAAFVTdmAAAJAAABXVEUAAAABXVEUQAACQAAAV1JlAAAAAV1JlIAAAkAAAFVRRQAAAAFVRRUAAAJAAAA1NnYAAAAA1NnZwAACQAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAACQAAAAAgAAAAAAAAIAAAAAkAAAAA+AAAAAAAAPgAAAAJAAAAASQAAAAAAAEkAAAACQAAAAYjAAAAAAAGIwAAAAkAAAAEIQAAAAAABCEAAAAJAAAACCCAAAAAAAgggAAACQAAAAQBAAAAAAAEAQAAAAkAAAAGAwAAAAAABgMAAAAJAAAAAQQAAAAAAAEEAAAACQAAAADYAAAAAAAA2AAAAAkAAAAAIAAAAAAAACAAAAAJAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAJ////////////////////+AAAAAAAAAAAAAAAAAAAAAA=="
-  },
-  {
-   "name": "NAM-t7knob",
-   "fxid": 920,
-   "gid": 8,
-   "category": "Delay",
-   "id": 3147536,
-   "params": [
-    {
-     "name": "Input",
-     "max": 100,
-     "default": 50
-    },
-    {
-     "name": "Output",
-     "max": 100,
-     "default": 25
-    },
-    {
-     "name": "Mix",
-     "max": 100,
+     "name": "Target",
+     "max": 6,
      "default": 0
     },
     {
-     "name": "Bass",
-     "max": 100,
-     "default": 50
-    },
-    {
-     "name": "Mid",
-     "max": 100,
-     "default": 50
-    },
-    {
-     "name": "Treb",
-     "max": 100,
-     "default": 50
-    },
-    {
-     "name": "Gate",
-     "max": 100,
-     "default": 0
-    }
-   ],
-   "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAD////////////////////wgAAAAAAAAAAAAAAAAAAAEJ///////////////////5Cf//////////////////+Qn///B///////////////kJ///gP//8P/w/wAP8P/w5Cf//xx///D/8P8AD/D/8OQn//8+f//w//D/AA/w//DkJ/B+HD8H8A/w8P/w8A8A5CfgMYDGA/AP8PD/8PAPAOQnxw/B+HHwD/Dw//DwDwDkJ8+fvvz58A/w8P/w8PDw5CfHH398cfAP8PD/8PDw8OQn4A7/uAPwD/Dw//Dw8PDkJ/AxwcYH8PDw8AAA8PDw5Cf/2gAt//Dw8PAAAPDw8OQn/9scbf/w8PDwAADw8PDkJ//nPnP/8P8A8P/w8P/w5Cf/5xxz//D/APD/8PD/8OQn/9oALf/w/wDw//Dw//DkJ/+9wd7/8P8A8P/w8P/w5CfwYv+jB/D/APD/8PD/8OQn4B9/fAPw/wDw//Dw//DkJ8cff3xx8P/w8P/w8P/w5CfPn4D8+fD/8PD/8PD/8OQnxwOA4HHw//Dw//Dw//DkJ+A8HB4D////////////5Cfwfz5/B////////////+Qn//8cf//////////////kJ///gP///73ve973ve975Cf//8H//////////////+Qn///////////////////kJ///////////////////5CAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAB1ZXAAAErsrgAAAV1AAQgAJ1UgAACqSqQAAAHJQAEIACdlIAAAqkykAAAByIABCAAlRSAAAKpIpAAAAUlAAQgAdUMgAABGSGQAAAFdQAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAD4AAAAAHwAAAAAPgABCAAH/wAAAAP/gAAAAf/AAQgADyeAAAAHk8AAAAPJ4AEIAAwhgAAABhDAAAADCGABCAAYIMAAAAwQYAAABggwAQgAGCDAAAAMEGAAAAYIMAEIABgAwAAADABgAAAGADABCAAMAYAAAAYAwAAAAwBgAQgADweAAAAHg8AAAAPB4AEIAAf/AAAAA/+AAAAB/8ABCAAA+AAAAAB8AAAAAD4AAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEP////////////////////A=="
-  },
-  {
-   "name": "NAM-tgate",
-   "fxid": 922,
-   "gid": 8,
-   "category": "Delay",
-   "id": 3409680,
-   "params": [
-    {
-     "name": "Input",
-     "max": 100,
-     "default": 50
-    },
-    {
-     "name": "Output",
-     "max": 100,
-     "default": 25
-    },
-    {
-     "name": "Mix",
-     "max": 100,
-     "default": 0
-    },
-    {
-     "name": "Bass",
-     "max": 100,
-     "default": 50
-    },
-    {
-     "name": "Mid",
-     "max": 100,
-     "default": 50
-    },
-    {
-     "name": "Treb",
-     "max": 100,
-     "default": 50
-    },
-    {
-     "name": "Gate",
-     "max": 100,
-     "default": 0
-    }
-   ],
-   "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAD////////////////////wgAAAAAAAAAAAAAAAAAAAEJ///////////////////5Cf//////////////////+Qn///B///////////////kJ///gP//8P/w/wAP8P/w5Cf//xx///D/8P8AD/D/8OQn//8+f//w//D/AA/w//DkJ/B+HD8H8A/w8P/w8A8A5CfgMYDGA/AP8PD/8PAPAOQnxw/B+HHwD/Dw//DwDwDkJ8+fvvz58A/w8P/w8PDw5CfHH398cfAP8PD/8PDw8OQn4A7/uAPwD/Dw//Dw8PDkJ/AxwcYH8PDw8AAA8PDw5Cf/2gAt//Dw8PAAAPDw8OQn/9scbf/w8PDwAADw8PDkJ//nPnP/8P8A8P/w8P/w5Cf/5xxz//D/APD/8PD/8OQn/9oALf/w/wDw//Dw//DkJ/+9wd7/8P8A8P/w8P/w5CfwYv+jB/D/APD/8PD/8OQn4B9/fAPw/wDw//Dw//DkJ8cff3xx8P/w8P/w8P/w5CfPn4D8+fD/8PD/8PD/8OQnxwOA4HHw//Dw//Dw//DkJ+A8HB4D////////////5Cfwfz5/B////////////+Qn//8cf//////////////kJ///gP///73ve973ve975Cf//8H//////////////+Qn///////////////////kJ///////////////////5CAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAB1ZXAAAErsrgAAAV1AAQgAJ1UgAACqSqQAAAHJQAEIACdlIAAAqkykAAAByIABCAAlRSAAAKpIpAAAAUlAAQgAdUMgAABGSGQAAAFdQAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAD4AAAAAHwAAAAAPgABCAAH/wAAAAP/gAAAAf/AAQgADyeAAAAHk8AAAAPJ4AEIAAwhgAAABhDAAAADCGABCAAYIMAAAAwQYAAABggwAQgAGCDAAAAMEGAAAAYIMAEIABgAwAAADABgAAAGADABCAAMAYAAAAYAwAAAAwBgAQgADweAAAAHg8AAAAPB4AEIAAf/AAAAA/+AAAAB/8ABCAAA+AAAAAB8AAAAAD4AAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEP////////////////////A=="
-  },
-  {
-   "name": "NAM-tsize",
-   "fxid": 921,
-   "gid": 8,
-   "category": "Delay",
-   "id": 3278608,
-   "params": [
-    {
-     "name": "Input",
-     "max": 100,
-     "default": 50
-    },
-    {
-     "name": "Output",
-     "max": 100,
-     "default": 25
-    },
-    {
-     "name": "Mix",
-     "max": 100,
-     "default": 0
-    },
-    {
-     "name": "Bass",
-     "max": 100,
-     "default": 50
-    },
-    {
-     "name": "Mid",
-     "max": 100,
-     "default": 50
-    },
-    {
-     "name": "Treb",
-     "max": 100,
-     "default": 50
-    }
-   ],
-   "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAD////////////////////wgAAAAAAAAAAAAAAAAAAAEJ///////////////////5Cf//////////////////+Qn///B///////////////kJ///gP//8P/w/wAP8P/w5Cf//xx///D/8P8AD/D/8OQn//8+f//w//D/AA/w//DkJ/B+HD8H8A/w8P/w8A8A5CfgMYDGA/AP8PD/8PAPAOQnxw/B+HHwD/Dw//DwDwDkJ8+fvvz58A/w8P/w8PDw5CfHH398cfAP8PD/8PDw8OQn4A7/uAPwD/Dw//Dw8PDkJ/AxwcYH8PDw8AAA8PDw5Cf/2gAt//Dw8PAAAPDw8OQn/9scbf/w8PDwAADw8PDkJ//nPnP/8P8A8P/w8P/w5Cf/5xxz//D/APD/8PD/8OQn/9oALf/w/wDw//Dw//DkJ/+9wd7/8P8A8P/w8P/w5CfwYv+jB/D/APD/8PD/8OQn4B9/fAPw/wDw//Dw//DkJ8cff3xx8P/w8P/w8P/w5CfPn4D8+fD/8PD/8PD/8OQnxwOA4HHw//Dw//Dw//DkJ+A8HB4D////////////5Cfwfz5/B////////////+Qn//8cf//////////////kJ///gP///73ve973ve975Cf//8H//////////////+Qn///////////////////kJ///////////////////5CAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAB1ZXAAAErsrgAAAV1AAQgAJ1UgAACqSqQAAAHJQAEIACdlIAAAqkykAAAByIABCAAlRSAAAKpIpAAAAUlAAQgAdUMgAABGSGQAAAFdQAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAD4AAAAAHwAAAAAPgABCAAH/wAAAAP/gAAAAf/AAQgADyeAAAAHk8AAAAPJ4AEIAAwhgAAABhDAAAADCGABCAAYIMAAAAwQYAAABggwAQgAGCDAAAAMEGAAAAYIMAEIABgAwAAADABgAAAGADABCAAMAYAAAAYAwAAAAwBgAQgADweAAAAHg8AAAAPB4AEIAAf/AAAAA/+AAAAB/8ABCAAA+AAAAAB8AAAAAD4AAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEP////////////////////A=="
-  },
-  {
-   "name": "NAMLite",
-   "fxid": 498,
-   "gid": 8,
-   "category": "Delay",
-   "id": 1080296208,
-   "params": [
-    {
-     "name": "Input",
-     "max": 100,
-     "default": 50
-    },
-    {
-     "name": "Output",
-     "max": 100,
-     "default": 25
-    },
-    {
-     "name": "Mix",
-     "max": 100,
-     "default": 0
-    }
-   ],
-   "cost": 20.0,
-   "cover": "/////////////////////4AAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAADMYzYP378AAAAAAYAAAAAAzGM2D9+/AAAAAAGAAAAAAP2b9gMGMAAAAAABgAAAAAD9m/YDBjAAAAAAAYAAAAAA/fv2AwY8AAAAAAGAAAAAAP379gMGPAAAAAABgAAAAADNmzYDBjAAAAAAAYAAAAAAzZs2AwYwAAAAAAGAAAAAAM2bN+/GPwAAAAABgAAAAADNmzfvxj8AAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAB/////////////////////w=="
-  },
-  {
-   "name": "NAMMem",
-   "fxid": 909,
-   "gid": 8,
-   "category": "Delay",
-   "id": 1705744,
-   "params": [
-    {
-     "name": "Test",
-     "max": 1,
+     "name": "Knob",
+     "max": 9,
      "default": 1
+    },
+    {
+     "name": "Rate",
+     "max": 100,
+     "default": 30
     }
    ],
-   "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAD////////////////////wgAAAAAAAAAAAAAAAAAAAEJ///////////////////5Cf//////////////////+Qn///B///////////////kJ///gP//8P/w/wAP8P/w5Cf//xx///D/8P8AD/D/8OQn//8+f//w//D/AA/w//DkJ/B+HD8H8A/w8P/w8A8A5CfgMYDGA/AP8PD/8PAPAOQnxw/B+HHwD/Dw//DwDwDkJ8+fvvz58A/w8P/w8PDw5CfHH398cfAP8PD/8PDw8OQn4A7/uAPwD/Dw//Dw8PDkJ/AxwcYH8PDw8AAA8PDw5Cf/2gAt//Dw8PAAAPDw8OQn/9scbf/w8PDwAADw8PDkJ//nPnP/8P8A8P/w8P/w5Cf/5xxz//D/APD/8PD/8OQn/9oALf/w/wDw//Dw//DkJ/+9wd7/8P8A8P/w8P/w5CfwYv+jB/D/APD/8PD/8OQn4B9/fAPw/wDw//Dw//DkJ8cff3xx8P/w8P/w8P/w5CfPn4D8+fD/8PD/8PD/8OQnxwOA4HHw//Dw//Dw//DkJ+A8HB4D////////////5Cfwfz5/B////////////+Qn//8cf//////////////kJ///gP///73ve973ve975Cf//8H//////////////+Qn///////////////////kJ///////////////////5CAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAB3NwAAAAAAAAQgAAAAAAAAJEIAAAAAAAAEIAAAAAAAACYiAAAAAAAABCAAAAAAAAAkEgAAAAAAAAQgAAAAAAAAJ2IAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAPgAAAAAAAABCAAAAAAAAAf/AAAAAAAAAQgAAAAAAAAPJ4AAAAAAAAEIAAAAAAAADCGAAAAAAAABCAAAAAAAABggwAAAAAAAAQgAAAAAAAAYIMAAAAAAAAEIAAAAAAAAGADAAAAAAAABCAAAAAAAAAwBgAAAAAAAAQgAAAAAAAAPB4AAAAAAAAEIAAAAAAAAB/8AAAAAAAABCAAAAAAAAAD4AAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEP////////////////////A=="
-  },
-  {
-   "name": "NAMProf",
-   "fxid": 911,
-   "gid": 8,
-   "category": "Delay",
-   "id": 1967888,
-   "params": [
-    {
-     "name": "Input",
-     "max": 100,
-     "default": 44
-    },
-    {
-     "name": "Output",
-     "max": 100,
-     "default": 27
-    },
-    {
-     "name": "Mix",
-     "max": 100,
-     "default": 100
-    }
-   ],
-   "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAD////////////////////wgAAAAAAAAAAAAAAAAAAAEJ///////////////////5Cf//////////////////+Qn///B///////////////kJ///gP//8P/w/wAP8P/w5Cf//xx///D/8P8AD/D/8OQn//8+f//w//D/AA/w//DkJ/B+HD8H8A/w8P/w8A8A5CfgMYDGA/AP8PD/8PAPAOQnxw/B+HHwD/Dw//DwDwDkJ8+fvvz58A/w8P/w8PDw5CfHH398cfAP8PD/8PDw8OQn4A7/uAPwD/Dw//Dw8PDkJ/AxwcYH8PDw8AAA8PDw5Cf/2gAt//Dw8PAAAPDw8OQn/9scbf/w8PDwAADw8PDkJ//nPnP/8P8A8P/w8P/w5Cf/5xxz//D/APD/8PD/8OQn/9oALf/w/wDw//Dw//DkJ/+9wd7/8P8A8P/w8P/w5CfwYv+jB/D/APD/8PD/8OQn4B9/fAPw/wDw//Dw//DkJ8cff3xx8P/w8P/w8P/w5CfPn4D8+fD/8PD/8PD/8OQnxwOA4HHw//Dw//Dw//DkJ+A8HB4D////////////5Cfwfz5/B////////////+Qn//8cf//////////////kJ///gP///73ve973ve975Cf//8H//////////////+Qn///////////////////kJ///////////////////5CAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAB1ZXAAAErsrgAAAV1AAQgAJ1UgAACqSqQAAAHJQAEIACdlIAAAqkykAAAByIABCAAlRSAAAKpIpAAAAUlAAQgAdUMgAABGSGQAAAFdQAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAD4AAAAAHwAAAAAPgABCAAH/wAAAAP/gAAAAf/AAQgADyeAAAAHk8AAAAPJ4AEIAAwhgAAABhDAAAADCGABCAAYIMAAAAwQYAAABggwAQgAGCDAAAAMEGAAAAYIMAEIABgAwAAADABgAAAGADABCAAMAYAAAAYAwAAAAwBgAQgADweAAAAHg8AAAAPB4AEIAAf/AAAAA/+AAAAB/8ABCAAA+AAAAAB8AAAAAD4AAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEP////////////////////A=="
-  },
-  {
-   "name": "NAMProf2",
-   "fxid": 912,
-   "gid": 8,
-   "category": "Delay",
-   "id": 2098960,
-   "params": [
-    {
-     "name": "Input",
-     "max": 100,
-     "default": 44
-    },
-    {
-     "name": "Output",
-     "max": 100,
-     "default": 27
-    },
-    {
-     "name": "Mix",
-     "max": 100,
-     "default": 100
-    }
-   ],
-   "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAD////////////////////wgAAAAAAAAAAAAAAAAAAAEJ///////////////////5Cf//////////////////+Qn///B///////////////kJ///gP//8P/w/wAP8P/w5Cf//xx///D/8P8AD/D/8OQn//8+f//w//D/AA/w//DkJ/B+HD8H8A/w8P/w8A8A5CfgMYDGA/AP8PD/8PAPAOQnxw/B+HHwD/Dw//DwDwDkJ8+fvvz58A/w8P/w8PDw5CfHH398cfAP8PD/8PDw8OQn4A7/uAPwD/Dw//Dw8PDkJ/AxwcYH8PDw8AAA8PDw5Cf/2gAt//Dw8PAAAPDw8OQn/9scbf/w8PDwAADw8PDkJ//nPnP/8P8A8P/w8P/w5Cf/5xxz//D/APD/8PD/8OQn/9oALf/w/wDw//Dw//DkJ/+9wd7/8P8A8P/w8P/w5CfwYv+jB/D/APD/8PD/8OQn4B9/fAPw/wDw//Dw//DkJ8cff3xx8P/w8P/w8P/w5CfPn4D8+fD/8PD/8PD/8OQnxwOA4HHw//Dw//Dw//DkJ+A8HB4D////////////5Cfwfz5/B////////////+Qn//8cf//////////////kJ///gP///73ve973ve975Cf//8H//////////////+Qn///////////////////kJ///////////////////5CAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAB1ZXAAAErsrgAAAV1AAQgAJ1UgAACqSqQAAAHJQAEIACdlIAAAqkykAAAByIABCAAlRSAAAKpIpAAAAUlAAQgAdUMgAABGSGQAAAFdQAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAD4AAAAAHwAAAAAPgABCAAH/wAAAAP/gAAAAf/AAQgADyeAAAAHk8AAAAPJ4AEIAAwhgAAABhDAAAADCGABCAAYIMAAAAwQYAAABggwAQgAGCDAAAAMEGAAAAYIMAEIABgAwAAADABgAAAGADABCAAMAYAAAAYAwAAAAwBgAQgADweAAAAHg8AAAAPB4AEIAAf/AAAAA/+AAAAB/8ABCAAA+AAAAAB8AAAAAD4AAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEP////////////////////A=="
-  },
-  {
-   "name": "NAMProf3",
-   "fxid": 913,
-   "gid": 8,
-   "category": "Delay",
-   "id": 2230032,
-   "params": [
-    {
-     "name": "Input",
-     "max": 100,
-     "default": 44
-    },
-    {
-     "name": "Output",
-     "max": 100,
-     "default": 27
-    },
-    {
-     "name": "Mix",
-     "max": 100,
-     "default": 100
-    }
-   ],
-   "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAD////////////////////wgAAAAAAAAAAAAAAAAAAAEJ///////////////////5Cf//////////////////+Qn///B///////////////kJ///gP//8P/w/wAP8P/w5Cf//xx///D/8P8AD/D/8OQn//8+f//w//D/AA/w//DkJ/B+HD8H8A/w8P/w8A8A5CfgMYDGA/AP8PD/8PAPAOQnxw/B+HHwD/Dw//DwDwDkJ8+fvvz58A/w8P/w8PDw5CfHH398cfAP8PD/8PDw8OQn4A7/uAPwD/Dw//Dw8PDkJ/AxwcYH8PDw8AAA8PDw5Cf/2gAt//Dw8PAAAPDw8OQn/9scbf/w8PDwAADw8PDkJ//nPnP/8P8A8P/w8P/w5Cf/5xxz//D/APD/8PD/8OQn/9oALf/w/wDw//Dw//DkJ/+9wd7/8P8A8P/w8P/w5CfwYv+jB/D/APD/8PD/8OQn4B9/fAPw/wDw//Dw//DkJ8cff3xx8P/w8P/w8P/w5CfPn4D8+fD/8PD/8PD/8OQnxwOA4HHw//Dw//Dw//DkJ+A8HB4D////////////5Cfwfz5/B////////////+Qn//8cf//////////////kJ///gP///73ve973ve975Cf//8H//////////////+Qn///////////////////kJ///////////////////5CAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAB1ZXAAAErsrgAAAV1AAQgAJ1UgAACqSqQAAAHJQAEIACdlIAAAqkykAAAByIABCAAlRSAAAKpIpAAAAUlAAQgAdUMgAABGSGQAAAFdQAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAD4AAAAAHwAAAAAPgABCAAH/wAAAAP/gAAAAf/AAQgADyeAAAAHk8AAAAPJ4AEIAAwhgAAABhDAAAADCGABCAAYIMAAAAwQYAAABggwAQgAGCDAAAAMEGAAAAYIMAEIABgAwAAADABgAAAGADABCAAMAYAAAAYAwAAAAwBgAQgADweAAAAHg8AAAAPB4AEIAAf/AAAAA/+AAAAB/8ABCAAA+AAAAAB8AAAAAD4AAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEP////////////////////A=="
-  },
-  {
-   "name": "NAMTest",
-   "fxid": 497,
-   "gid": 2,
-   "category": "Filter",
-   "id": 1080165124,
-   "params": [
-    {
-     "name": "Input",
-     "max": 100,
-     "default": 50
-    },
-    {
-     "name": "Output",
-     "max": 100,
-     "default": 50
-    },
-    {
-     "name": "Mix",
-     "max": 100,
-     "default": 100
-    }
-   ],
-   "cost": 20.0,
-   "cover": "/////////////////////4AAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAADMYzfvx78AAAAAAYAAAAAAzGM378e/AAAAAAGAAAAAAP2b8YwYDAAAAAABgAAAAAD9m/GMGAwAAAAAAYAAAAAA/fvxjwYMAAAAAAGAAAAAAP378Y8GDAAAAAABgAAAAADNmzGMAYwAAAAAAYAAAAAAzZsxjAGMAAAAAAGAAAAAAM2bMY/eDAAAAAABgAAAAADNmzGP3gwAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAB/////////////////////w=="
-  },
-  {
-   "name": "NAMTime",
-   "fxid": 910,
-   "gid": 8,
-   "category": "Delay",
-   "id": 1836816,
-   "params": [
-    {
-     "name": "Input",
-     "max": 100,
-     "default": 44
-    },
-    {
-     "name": "Output",
-     "max": 100,
-     "default": 27
-    },
-    {
-     "name": "Mix",
-     "max": 100,
-     "default": 100
-    }
-   ],
-   "cost": 20.0,
-   "cover": "AAAAAAAAAAAAAAAAAAAAAD////////////////////wgAAAAAAAAAAAAAAAAAAAEJ///////////////////5Cf//////////////////+Qn///B///////////////kJ///gP//8P/w/wAP8P/w5Cf//xx///D/8P8AD/D/8OQn//8+f//w//D/AA/w//DkJ/B+HD8H8A/w8P/w8A8A5CfgMYDGA/AP8PD/8PAPAOQnxw/B+HHwD/Dw//DwDwDkJ8+fvvz58A/w8P/w8PDw5CfHH398cfAP8PD/8PDw8OQn4A7/uAPwD/Dw//Dw8PDkJ/AxwcYH8PDw8AAA8PDw5Cf/2gAt//Dw8PAAAPDw8OQn/9scbf/w8PDwAADw8PDkJ//nPnP/8P8A8P/w8P/w5Cf/5xxz//D/APD/8PD/8OQn/9oALf/w/wDw//Dw//DkJ/+9wd7/8P8A8P/w8P/w5CfwYv+jB/D/APD/8PD/8OQn4B9/fAPw/wDw//Dw//DkJ8cff3xx8P/w8P/w8P/w5CfPn4D8+fD/8PD/8PD/8OQnxwOA4HHw//Dw//Dw//DkJ+A8HB4D////////////5Cfwfz5/B////////////+Qn//8cf//////////////kJ///gP///73ve973ve975Cf//8H//////////////+Qn///////////////////kJ///////////////////5CAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAB1ZXAAAErsrgAAAV1AAQgAJ1UgAACqSqQAAAHJQAEIACdlIAAAqkykAAAByIABCAAlRSAAAKpIpAAAAUlAAQgAdUMgAABGSGQAAAFdQAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEIAAD4AAAAAHwAAAAAPgABCAAH/wAAAAP/gAAAAf/AAQgADyeAAAAHk8AAAAPJ4AEIAAwhgAAABhDAAAADCGABCAAYIMAAAAwQYAAABggwAQgAGCDAAAAMEGAAAAYIMAEIABgAwAAADABgAAAGADABCAAMAYAAAAYAwAAAAwBgAQgADweAAAAHg8AAAAPB4AEIAAf/AAAAA/+AAAAB/8ABCAAA+AAAAAB8AAAAAD4AAQgAAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAAAAAAAAAAAAEP////////////////////A=="
+   "cost": 8.0,
+   "cover": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHsBj948eAAAAAAAAAAAAAB7AY/ePHgAAAAAAAAAAAABgwZjGbNmAAAAAAAAAAAAAYMGYxmzZgAAAAAAAAAAAABjBmMePHgAAAAAAAAAAAAAYwZjHjx4AAAAAAAAAAAAABsGYxgzZgAAAAAAAAAAAAAbBmMYM2YAAAAAAAAAAAAB4/GDGDN4AAAAAAAAAAAAAePxgxgzeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADQnBmJnAAAAAAAAAAAAAABEUgVVVAAAAAAAAAAAAAAAJFIGZWYAAAAAAAAAAAAAABRSBFVUAAAAAAAAAAAAAABnIgRSZwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUnAlB3dzcAAAAAAAAAAAAHUgVwRERCAAAAAAAAAAAAB1IHcGZmQgAAAAAAAAAAAAVSBVBEREIAAAAAAAAAAAAFIgVQdEcyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
   }
  ],
  "generated": {
@@ -13116,6 +15008,199 @@
    ],
    "cost": 20.0,
    "cover": "AAAAAAAAAAAAAAAAAAAAAH////////////////////5v///////////////////2f///////////////4D///n//jwPA/jxxAHgf/4AP//5//48DwP48cQB4H/4/4/f+f/+PA8D+PHEAeB/8//nr/n/8cRxHEcRx48f//f/96/5//HEcRxHEcePH//n//N3+f/xxHEcRxHHjx//5//zB/n/8AQPA8AQP4/j/+f/8//5//AEDwPAED+P4//3//f/+f/wBA8DwBA/j+P/8//n//n/8cRxHEcRx4/8f/j/j//5//HEcRxHEceP/H/+AD//+f/xxHEcRxHHj/x//4D///n/8cRxHEcRxAED///////5//HEcRxHEcQBA///////+f/xxHEcRxHEAQP///////n////////////////////5////////////wAAB////+f//////////gD///gH///n/////////4H/////+A//5v///////+B////////wP+cD//////Af/////////8Dn/AP///AP///////////nZ//8AAAP/////wAAB///++f//////////gD///gH//fn/////////4H/////+A//5v///////+B////////wN+cD/v/v/vAf/////////8Dn7ALu7uAP////////////Z+AAAAAA/////////////+be973ve973ve973ve973tn////////////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGd1VwAAAAABXUAAAAAAAABUJXQAAAAAAclAAAAAAAAAViV2AAAAAAHIgAAAAAAAAFQlVAAAAAABSUAAAAAAAABnI1cAAAAAAV1AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAAAA+AAAAAAAAAAH/wAAAAAAB/8AAAAAAAAADyeAAAAAAA8ngAAAAAAAAAwhgAAAAAAMIYAAAAAAAAAYIMAAAAAAGCDAAAAAAAAAGCDAAAAAABggwAAAAAAAABgAwAAAAAAYAMAAAAAAAAAMAYAAAAAADAGAAAAAAAAADweAAAAAAA8HgAAAAAAAAAf/AAAAAAAH/wAAAAAAAAAA+AAAAAAAAPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A==",
+   "legacy": true
+  },
+  {
+   "name": "Carillon (old 497)",
+   "fxid": 497,
+   "gid": 8,
+   "category": "Delay",
+   "id": 1080165136,
+   "params": [
+    {
+     "name": "Cutoff",
+     "max": 100,
+     "default": 70
+    },
+    {
+     "name": "Reso",
+     "max": 100,
+     "default": 30
+    },
+    {
+     "name": "Decay",
+     "max": 100,
+     "default": 55
+    },
+    {
+     "name": "Key",
+     "max": 11,
+     "default": 0,
+     "choices": [
+      {
+       "label": "C",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "C#",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "D",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      },
+      {
+       "label": "D#",
+       "from": 3,
+       "to": 3,
+       "value": 3
+      },
+      {
+       "label": "E",
+       "from": 4,
+       "to": 4,
+       "value": 4
+      },
+      {
+       "label": "F",
+       "from": 5,
+       "to": 5,
+       "value": 5
+      },
+      {
+       "label": "F#",
+       "from": 6,
+       "to": 6,
+       "value": 6
+      },
+      {
+       "label": "G",
+       "from": 7,
+       "to": 7,
+       "value": 7
+      },
+      {
+       "label": "G#",
+       "from": 8,
+       "to": 8,
+       "value": 8
+      },
+      {
+       "label": "A",
+       "from": 9,
+       "to": 9,
+       "value": 9
+      },
+      {
+       "label": "A#",
+       "from": 10,
+       "to": 10,
+       "value": 10
+      },
+      {
+       "label": "B",
+       "from": 11,
+       "to": 11,
+       "value": 11
+      }
+     ]
+    },
+    {
+     "name": "Scale",
+     "max": 9,
+     "default": 2,
+     "choices": [
+      {
+       "label": "Free",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "Chrom",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "Major",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      },
+      {
+       "label": "Minor",
+       "from": 3,
+       "to": 3,
+       "value": 3
+      },
+      {
+       "label": "Dor",
+       "from": 4,
+       "to": 4,
+       "value": 4
+      },
+      {
+       "label": "Pent",
+       "from": 5,
+       "to": 5,
+       "value": 5
+      },
+      {
+       "label": "MinPt",
+       "from": 6,
+       "to": 6,
+       "value": 6
+      },
+      {
+       "label": "Whole",
+       "from": 7,
+       "to": 7,
+       "value": 7
+      },
+      {
+       "label": "Fifth",
+       "from": 8,
+       "to": 8,
+       "value": 8
+      },
+      {
+       "label": "Oct",
+       "from": 9,
+       "to": 9,
+       "value": 9
+      }
+     ]
+    },
+    {
+     "name": "Slope",
+     "max": 100,
+     "default": 40
+    },
+    {
+     "name": "Waves",
+     "max": 100,
+     "default": 20
+    },
+    {
+     "name": "Noise",
+     "max": 100,
+     "default": 0
+    },
+    {
+     "name": "Mix",
+     "max": 100,
+     "default": 60
+    }
+   ],
+   "cost": 40.0,
+   "cover": "MmdEJQAAAAAAAAAAAAAAAEVSRFcAAAAAAAAAAAAAAABHYkRXAAAAAAAAAAAAAAAARVJEVQAAAAAAAAAAAAAAADVXdyUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAV1AwADMkcFISYAAAAAAAAFQgQABEVEB1FVAAAAAAAABmIEAAJHRgdxVgAAAAAAAAVCBAABRUQFVVUAAAAAAAAFcgMABjV3BVIlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAA4OAAAAAAAAAAAAAAAAAAAADuAAAAAAAAAAAAAAAAAA7g4AAAAAAAAAAAAAAAAAAA4OAAAAAAAAAAAAAAAAAO4ODgAAAADu7u7u7u7u7u4ADg4AAAAADgAAAAAA4OAADg7uDgAAAA4OAADg4ODg4O7u7g4AAAAODg7g4ODg4ODu7u4OAAAADg4O7uDg4ODu7u7uDgAAAA4O7u7g4ODg7u7u7g7gAAAODu7u7uDg7u7u7u7uAAAADu7u7u7u7u7u7u7u7gAAAO7u7u7u7u7u7u7u7u4OAADu7u7u7u7u7u7u7u7u7uAA7u7u7u7u7u7u7u7u7u4O7u7u7u7u7u7u7u7u7u7u7uAAAAAAAAAAAAAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAAA1cAAAAM5kAAABnMlAAAAARSAAAACoigAAAVEUgAAAAEUgAAAAzEoAAAFZHIAAAABFIAAAAKgqAAABURSAAAAAMyAAAACuxAAAAZzUgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
    "legacy": true
   },
   {
@@ -13180,6 +15265,199 @@
    ],
    "cost": 20.0,
    "cover": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB+H/D8Pw4cBw17AAAAAAAAfh/w/D8OHAcd/wAAAAAAAH4f8Pw/DgwDHPcAAAAAAABxw4cBwHHcBx3AAAAAAAAAccOHAcBx3AcdwAAAAAAAAHHDhwHAcdwHGcAAAAAAAABxw4DgOHHcBxW4AAAAAAAAccOA4Dhx3Acd+AAAAAAAAHHDgOA4cdQFDXgAAAAAAABxw4AcB3HcAMDAAAAAAAAAccOAHAdx3ADhwAAAAAAAAHHDgBwHcdwAocAAAAAAAAB+H/fh+A4f8OHeAAAAAAAAfh/34fgOH/Dh/wAAAAAAAH4f9+H4DhvQ4b0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAHDAAEgDgBgAAAAAAAAAAACoIACEBEAmA+AOAAAAAAAA+GAAQgigQQQacf//CAAQAKgAKQAQEaD4R4CAAQACAABwQRID4A4ACAAQACAAQAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADUlNwAABq5MAAANHc1AAABFV0QAAAjoqgAAEQiRQAAAR3dGAAAE7OwAABUIkcAAAEVVRAAAAqiqAAAVCJFAAAA1VTcAAAyuqgAADdyNQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A==",
+   "legacy": true
+  },
+  {
+   "name": "Droplets (old 492)",
+   "fxid": 492,
+   "gid": 8,
+   "category": "Delay",
+   "id": 1079509776,
+   "params": [
+    {
+     "name": "Pitch",
+     "max": 10,
+     "default": 5,
+     "choices": [
+      {
+       "label": "-24",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "-12",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "-7",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      },
+      {
+       "label": "-5",
+       "from": 3,
+       "to": 3,
+       "value": 3
+      },
+      {
+       "label": "-3",
+       "from": 4,
+       "to": 4,
+       "value": 4
+      },
+      {
+       "label": "Unity",
+       "from": 5,
+       "to": 5,
+       "value": 5
+      },
+      {
+       "label": "+3",
+       "from": 6,
+       "to": 6,
+       "value": 6
+      },
+      {
+       "label": "+5",
+       "from": 7,
+       "to": 7,
+       "value": 7
+      },
+      {
+       "label": "+7",
+       "from": 8,
+       "to": 8,
+       "value": 8
+      },
+      {
+       "label": "+12",
+       "from": 9,
+       "to": 9,
+       "value": 9
+      },
+      {
+       "label": "+24",
+       "from": 10,
+       "to": 10,
+       "value": 10
+      }
+     ]
+    },
+    {
+     "name": "Rate",
+     "max": 100,
+     "default": 45
+    },
+    {
+     "name": "Size",
+     "max": 100,
+     "default": 40
+    },
+    {
+     "name": "Contour",
+     "max": 100,
+     "default": 50
+    },
+    {
+     "name": "Scan",
+     "max": 100,
+     "default": 25
+    },
+    {
+     "name": "Pattern",
+     "max": 10,
+     "default": 0,
+     "choices": [
+      {
+       "label": "Off",
+       "from": 0,
+       "to": 0,
+       "value": 0
+      },
+      {
+       "label": "Oct",
+       "from": 1,
+       "to": 1,
+       "value": 1
+      },
+      {
+       "label": "Oct-",
+       "from": 2,
+       "to": 2,
+       "value": 2
+      },
+      {
+       "label": "Fifth",
+       "from": 3,
+       "to": 3,
+       "value": 3
+      },
+      {
+       "label": "Pwr",
+       "from": 4,
+       "to": 4,
+       "value": 4
+      },
+      {
+       "label": "Maj",
+       "from": 5,
+       "to": 5,
+       "value": 5
+      },
+      {
+       "label": "Min",
+       "from": 6,
+       "to": 6,
+       "value": 6
+      },
+      {
+       "label": "Down",
+       "from": 7,
+       "to": 7,
+       "value": 7
+      },
+      {
+       "label": "Sus",
+       "from": 8,
+       "to": 8,
+       "value": 8
+      },
+      {
+       "label": "Pent",
+       "from": 9,
+       "to": 9,
+       "value": 9
+      },
+      {
+       "label": "Wide",
+       "from": 10,
+       "to": 10,
+       "value": 10
+      }
+     ]
+    },
+    {
+     "name": "Random",
+     "max": 100,
+     "default": 20
+    },
+    {
+     "name": "Feedbk",
+     "max": 100,
+     "default": 30
+    },
+    {
+     "name": "Mix",
+     "max": 100,
+     "default": 50
+    }
+   ],
+   "cost": 50.0,
+   "cover": "ZiZHcwAAAAAAAAAAAAAAAFVVRCQAAAAAAAAAAAAAAABWVkYiAAAAAAAAAAAAAAAAVVREIQAAAAAAAAAAAAAAAGUkdyYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ3NQBwAABicFIQAAAAAAAFIkUCEAAAVSB1EAAAAAAABiJHByAAAGcgdxAAAAAAAAQiRQJAAABFIFVQAAAAAAAEcjUAQAAARSBVIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAABAAAAAADAAAAAACgAAAgAA4AAAAABwgAAAAQ5gAAIAAOMEAAAAecIAAAEOcIACAAHjjjAAAHnnDCABDvDGGgAB99544wx55555xgz6zz5hhffffeeef+++8+68+u++88////////////f+/f7//f/////////////3/v3+//3/////////////9/79/v/9//33333nnn/vvvPuvPrvvvPN99544wx55555xgz6zz5hheOOMAAAeecMIAEO8MYaAADjBAAAAHnCAAABDnCAAgAA4AAAAABwgAAAAQ5gAAIAAEAAAAAAMAAAAAAKAAACAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAACAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAAZ3NQAAAMTuAAAAN3cAAAAFIkUAAACqSAAAAEIUAAAABiJHAAAAzkwAAAAiJgAAAAQiRQAAAKpIAAAAEkQAAAAEcjUAAACqTgAAAGd3AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
    "legacy": true
   },
   {
@@ -13432,33 +15710,6 @@
    "legacy": true
   },
   {
-   "name": "NAMLite (old Filter)",
-   "fxid": 498,
-   "gid": 2,
-   "category": "Filter",
-   "id": 1080296196,
-   "params": [
-    {
-     "name": "Input",
-     "max": 100,
-     "default": 50
-    },
-    {
-     "name": "Output",
-     "max": 100,
-     "default": 25
-    },
-    {
-     "name": "Mix",
-     "max": 100,
-     "default": 0
-    }
-   ],
-   "cost": 20.0,
-   "cover": "/////////////////////4AAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAADMYzYP378AAAAAAYAAAAAAzGM2D9+/AAAAAAGAAAAAAP2b9gMGMAAAAAABgAAAAAD9m/YDBjAAAAAAAYAAAAAA/fv2AwY8AAAAAAGAAAAAAP379gMGPAAAAAABgAAAAADNmzYDBjAAAAAAAYAAAAAAzZs2AwYwAAAAAAGAAAAAAM2bN+/GPwAAAAABgAAAAADNmzfvxj8AAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAB/////////////////////w==",
-   "legacy": true
-  },
-  {
    "name": "Rooms (old 471)",
    "fxid": 471,
    "gid": 8,
@@ -13578,6 +15829,101 @@
    "legacy": true
   },
   {
+   "name": "Spool (old 409)",
+   "fxid": 409,
+   "gid": 8,
+   "category": "Delay",
+   "id": 3277584,
+   "params": [
+    {
+     "name": "Tempo",
+     "max": 240,
+     "default": 120
+    },
+    {
+     "name": "Div",
+     "max": 100,
+     "default": 67,
+     "choices": [
+      {
+       "label": "1/16",
+       "from": 0,
+       "to": 16,
+       "value": 8
+      },
+      {
+       "label": "1/8T",
+       "from": 17,
+       "to": 33,
+       "value": 25
+      },
+      {
+       "label": "1/8",
+       "from": 34,
+       "to": 49,
+       "value": 41
+      },
+      {
+       "label": "1/8.",
+       "from": 50,
+       "to": 66,
+       "value": 58
+      },
+      {
+       "label": "1/4",
+       "from": 67,
+       "to": 83,
+       "value": 75
+      },
+      {
+       "label": "1/4.",
+       "from": 84,
+       "to": 100,
+       "value": 92
+      }
+     ]
+    },
+    {
+     "name": "Feed",
+     "max": 100,
+     "default": 35
+    },
+    {
+     "name": "Flutter",
+     "max": 100,
+     "default": 35
+    },
+    {
+     "name": "Wow",
+     "max": 100,
+     "default": 25
+    },
+    {
+     "name": "Wear",
+     "max": 100,
+     "default": 55
+    },
+    {
+     "name": "Drive",
+     "max": 100,
+     "default": 35
+    },
+    {
+     "name": "Spring",
+     "max": 100,
+     "default": 0
+    },
+    {
+     "name": "Mix",
+     "max": 100,
+     "default": 35
+    }
+   ],
+   "cost": 20.0,
+   "cover": "AAAAAAAAAAAAAAAAAAAAAAD//////////////////wAA//////////////////8AANgAAAAAAAAAAAAAAAAzAADX////////////////6wAAz////////////////9sAAN/////////////////7AADf////////////////+wAA3/////CHHG////////sAAN/////whxxv///////7AADf/4A/77rrr////AH/+wAA3/4/j++666////H8f/sAAN/5//Pvuuuv///P/5/7AADf458477rrr///HPnH+wAA3+YODPGG66///zBwZ/sAAN/MAAZxhuuv//5gADP7AADfmA4DPr7rr//8wHAZ+wAA35g/gz6+66///MH8GfsAAN+YP4M+vuuv//zB/Bn7AADfmD+DPr7rr//8wfwZ+wAA35uOOyG/HGD//Nxx2fsAAN/PwH5hvxxg//5+A/P7AADf54A8////////PAHn+wAA3+OAOP///////xwBx/sAAN/5//P////////P/5/7AADf/j+P////////8fx/+wAA3/+AP//wAAAP//wB//sAAN//////7///9//////7AADf/////I////n/////+3wA3/////p3///+//////tEAN///AAA7////wAAH//7VADf////9t//////////+0QA3/////bH//////////t8AN/////////////////7AADf//////////////////AAwAAAAAAAAAAAAAAAAAMAAMAAAAAAAAAAAAAAAAADAADAAAAAAAAAAAAAAAAAAwAAwAAAAAAAAAAAAAAAAAMAAMHdWIAAAAzqAAAAHd2DAADAkdVAAAAKSgAAABERQwAAwJnZQAAACkoAAAAZmUMAAMCRUUAAAApEAAAAERFDAADAnVCAAAAM5AAAABHdgwAAwAAAAAAAAAAAAAAAAAMAAMAAAAAAAAAAAAAAAAADAADAAAAAAAAAAAAAAAAAAwAAwAAAAAAAAAAAAAAAAAMAAMAD4AAAAAHwAAAAAPgDAADAH/wAAAAP/gAAAAf/AwAAwDyeAAAAHk8AAAAPJ4MAAMAwhgAAABhDAAAADCGDAADAYIMAAAAwQYAAABggwwAAwGCDAAAAMEGAAAAYIMMAAMBgAwAAADABgAAAGADDAADAMAYAAAAYAwAAAAwBgwAAwDweAAAAHg8AAAAPB4MAAMAf/AAAAA/+AAAAB/8DAADAA+AAAAAB8AAAAAD4AwAAwAAAAAAAAAAAAAAAAAMAAMAAAAAAAAAAAAAAAAADAAD//////////////////wAA//////////////////8AAAAAAAAAAAAAAAAAAAAAAA==",
+   "legacy": true
+  },
+  {
    "name": "Taffy (old 460)",
    "fxid": 460,
    "gid": 8,
@@ -13650,6 +15996,68 @@
    "cost": 20.0,
    "cover": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAYALgAAAAAAAAAAAAAAAAA6ACGAAAAAAAAAAAAAAAAAwgAgcD/////////////+BwIAIAwgAAAAAAAAAAAAAhgCACADoAAAAAAAAAAAAALgAgAgAGAAAAAAAAAAAAADAAIAIAAgAAAAAAAAAAAAAgACACAAIH/4PB/+//eHgAIAAgAgACB/+Dwf/v/3h4ACAAIAIAAgf/g8H/7/94eAAgACACJAIAeDw94A8AB4AAIGAgAiQCAHg8PeAPAAeAACAQIAIsAgB4PD3gDwAHgAAgICACNAIAeD/9/g/wB4AAIAAgAiQCAHg//f4P8AeAACAgIAIAAgB4P/3+D/AHgAAgACACAAIAeDw94A8AB4AAIAAgAgACAHg8PeAPAAeAACAAIAIAAgB4PD3gDwAHgAAgACACAAIAeDw94A8AB4AAIAAgAgACAHg8PeAPAAeAACAAIAIABgB4PD3gDwAHgAAwACACADoAAAAAAAAAAAAALgAgAgDCAAAAAAAAAAAAACGAIAIHAgAAAAAAAAAAAAAgcCACGAP/////////////4AwgAuAAAAAAAAAAAAAAAAADoAMAAAAAIAIAIAIAAAAAAGAAAAAAACIiIiIiIgAAAAAAAAAAAAA///////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2d2AAAGpKbgAAGdnUAAAARURQAACKrogAABUUlAAAACZmUAAAju6MAAAVmJwAAAAURFAAAIqqiAAAFRCUAAAAZHdgAABqqm4AABnQlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAHwAAAAAPgAAAAAH/wAAAAP/gAAAAf/AAAAADyeAAAAHk8AAAAPJ4AAAAAwhgAAABhDAAAADCGAAAAAYIMAAAAwQYAAABggwAAAAGCDAAAAMEGAAAAYIMAAAABgAwAAADABgAAAGADAAAAAMAYAAAAYAwAAAAwBgAAAADweAAAAHg8AAAAPB4AAAAAf/AAAAA/+AAAAB/8AAAAAA+AAAAAB8AAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+A==",
    "legacy": true
+  }
+ ],
+ "others": [
+  {
+   "name": "LOUDER",
+   "gid": 8,
+   "fxid": 481,
+   "credit": "Matujuice pack by Luca Matturro, not in this project's dist/"
+  },
+  {
+   "name": "Washout",
+   "gid": 8,
+   "fxid": 492,
+   "credit": "Matujuice pack by Luca Matturro, not in this project's dist/"
+  },
+  {
+   "name": "Takeoff",
+   "gid": 8,
+   "fxid": 494,
+   "credit": "Matujuice pack by Luca Matturro, not in this project's dist/"
+  },
+  {
+   "name": "GRDLOOP (Looper)",
+   "gid": 8,
+   "fxid": 497,
+   "credit": "Matujuice pack by Luca Matturro, not in this project's dist/"
+  },
+  {
+   "name": "Gooey",
+   "gid": 8,
+   "fxid": 501,
+   "credit": "Matujuice pack by Luca Matturro, not in this project's dist/"
+  },
+  {
+   "name": "DJFilter",
+   "gid": 8,
+   "fxid": 502,
+   "credit": "Matujuice pack by Luca Matturro, not in this project's dist/"
+  },
+  {
+   "name": "TEcho4",
+   "gid": 8,
+   "fxid": 946,
+   "credit": "repeat98/ZoomMultistompZDL"
+  },
+  {
+   "name": "SilverSt",
+   "gid": 8,
+   "fxid": 505,
+   "credit": "marcfuentes/silverst-zdl"
+  },
+  {
+   "name": "DrumBox",
+   "gid": 7,
+   "fxid": 520,
+   "credit": "Barsik-Barbosik/Custom-Zoom-ZDL-Effects"
+  },
+  {
+   "name": "SYNX2",
+   "gid": 7,
+   "fxid": 915,
+   "credit": "Leemuzhko/Zoom-ZDL-FX"
   }
  ]
 }

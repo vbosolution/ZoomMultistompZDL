@@ -1,7 +1,7 @@
 # Installing ZDLs With Zoom Effect Manager
 
 On an MS-70CDR you can also install them without Effect Manager: open the
-[Patch Editor](https://themanro.github.io/ZoomMultistompZDL/tools/patch_editor.html),
+[MultiStomp Editor](https://themanro.github.io/ZoomMultistompZDL/tools/editor.html),
 connect, and use **Effects** (see the README).
 Effects can also put back Zoom's own effects from Zoom's firmware updater,
 the way Effect Manager installs them, without Effect Manager.
@@ -24,6 +24,35 @@ newer and point it at that folder.
 7. Add the desired custom effects and write them to the pedal.
 
 ![Enable From Folder](images/from-folder.png)
+
+## Carillon's and Droplets' new effect IDs (20 November 2026)
+
+Carillon moved from effect ID 497 to 421 (version 0.05), and Droplets from
+492 to 422 (version 0.04). Matujuice's pack has its Looper (GRDLOOP.ZDL) at
+497 and Washout at 492, and two effects with one ID can freeze the pedal at
+boot. The sound is unchanged.
+
+If your pedal has the old Carillon or Droplets, swap it the same way as
+Spool below: remove it and write the pedal, power-cycle, then add the new
+file and write again. Patches that used the old one show an empty slot; pick
+the effect again there. The MultiStomp Editor's Effects does it in two steps:
+Remove, power-cycle, then Install.
+
+## Spool's new effect ID (29 October 2026)
+
+Spool moved from effect ID 409 to 914 (version 1.02). TEcho4.ZDL in
+[repeat98/ZoomMultistompZDL](https://github.com/repeat98/ZoomMultistompZDL)
+used 409 too, and swapping one for the other in Effect Manager froze an
+MS-70CDR at boot until its ROM was reprogrammed. Never keep two effects with
+the same ID in your library or on the pedal. The MultiStomp Editor's
+**Effects → Check effect files before installing** finds them: choose the
+folder Effect Manager reads from (no pedal needed).
+
+If your pedal has the old Spool: remove it and write the pedal, power-cycle,
+then add the new Spool.ZDL and write again. Don't swap it in one write.
+Patches that used the old Spool show an empty slot; pick Spool again there.
+The MultiStomp Editor's Effects does the same in two steps: Remove, power-cycle,
+then Install.
 
 ## "No data to display, check filters"
 

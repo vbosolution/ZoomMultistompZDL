@@ -17,16 +17,20 @@ function list(names){
  while(out.length<4108)out.push(0);return out;
 }
 // opts.fail(op,name,count): true = the pedal does not answer that write block.
+// A DOM element stand-in: keeps what is set, and any method called on it does nothing (progress bars, rows).
+const QUIET=new Set(['then','textContent','value','hidden','checked','open','disabled','title','href','download','onclick','onchange']);
+function fake(){const t={dataset:{},files:[],style:{},classList:{add(){},remove(){},toggle(){},contains:()=>false}};
+ return new Proxy(t,{get:(o,k)=>k in o||typeof k!=='string'||QUIET.has(k)?o[k]:()=>fake(),set:(o,k,v)=>{o[k]=v;return true;}});}
 function pedal(files,{dev=0x58,trial=true,fw=dev===0x61?'2.10':'3.10',confirm=()=>true}={}){
  const P={files:new Map(Object.entries(files)),writes:[],asked:[],fail:()=>false};
  let open=null,chunk=null,iter=[],blocks=0;
  const el=new Proxy({},{get:(t,k)=>k==='appendChild'||k==='click'?()=>{}:t[k],set:(t,k,v)=>{t[k]=v;return true;}}),els={};
  const c=vm.createContext({console,setTimeout,clearTimeout,Promise,Map,Set,Math,Array,Number,String,Error,Object,Uint8Array,Blob,TextEncoder,JSON,
   URL:{createObjectURL:()=>'blob:'},DEVID:dev,PEDAL_ID:{id:dev,model:'pedal',fw},READ_ONLY:dev!==0x61&&!trial,WRITE_TRIAL:dev!==0x61&&trial,midiOut:{},sleep:async()=>{},log:()=>{},banner:()=>{},
-  $:id=>els[id]??={dataset:{},files:[]},confirm:m=>{P.asked.push(m);return confirm(m);},fsRender:()=>{},fsRenderNam:()=>{},fsVersion:parseFloat,PatchLabel:require('../patch_label.js'),
-  fetch:async()=>({ok:true,json:async()=>({effects:[]})}),localStorage:{getItem:()=>null,setItem:()=>{}}});
+  $:id=>els[id]??=fake(),document:{querySelector:()=>null,querySelectorAll:()=>[],body:fake(),createElement:()=>fake()},confirm:m=>{P.asked.push(m);return confirm(m);},fsRender:()=>{},fsRenderNam:()=>{},fxCheckRender:()=>{},fsRenderStock:()=>{},fsVersion:parseFloat,PatchLabel:require('../patch_label.js'),
+  fetch:async()=>({ok:true,json:async()=>({effects:[]})}),localStorage:{getItem:()=>null,setItem:()=>{}},location:{hostname:'example.com',href:'https://example.com/tools/patch_editor.html',origin:'https://example.com'}});
  vm.runInContext(between('const ZOOM_SITE=','\n}\n')+'\n}\n',c);
- vm.runInContext('let fsWaiter=null,fsFiles=null,fsIndex=null,fsStock=null,fsListSaved=false;\n'+between('const fsHeads=new Map();','function fsRender(){')
+ vm.runInContext('let fsWaiter=null,fsFiles=null,fsIndex=null,fsStock=null,fsListSaved=false,fsZoomShown=false;\n'+between('const fsHeads=new Map();','function fsRender(){')
   +between('function fsOffer(','async function fsInstallIndexed(')+between('function fsRestorePlan(','$("fwBtn").onclick'),c);
  const name=b=>String.fromCharCode(...b.slice(0,b.indexOf(0))).toUpperCase();
  const pack=c.fsPack,crc7=d=>{const x=(c.fsCrc(d)^0xffffffff)>>>0;return [x&127,(x>>>7)&127,(x>>>14)&127,(x>>>21)&127,(x>>>28)&15];};

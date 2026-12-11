@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MultiStomp Editor</title>
 <!--
-  The Patch Editor in Modwerk's design. Same editor: this page fetches
+  The MultiStomp Editor in Modwerk's design. Same editor: this page fetches
   patch_editor.html at load and runs its markup and script unchanged, under
   this stylesheet and layout. Every behaviour (MIDI, writes, the effect
   installer) stays in patch_editor.html; only the look and arrangement live
@@ -66,8 +66,6 @@
   .dspmeter.near .bar i{background:var(--warn)} .dspmeter.full .bar i{background:var(--err)}
   .mw-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .mw-actions [role=group]{display:flex;gap:8px;margin:0;padding:0}
-  .mw-classic{font-size:12px;color:var(--faint);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
-  .mw-classic:hover{color:var(--text);border-color:var(--line-hover)}
 
   /* ---- sidebar: the pedal's patches ---- */
   .mw-side{background:var(--sidebar);border-right:1px solid var(--line);padding:16px 12px;overflow:auto;max-height:calc(100dvh - 63px);position:sticky;top:63px}
@@ -94,6 +92,122 @@
   #emptyEditor h2{margin:0 0 6px;font-size:18px}
   #emptyEditor p{margin:0;color:var(--muted)}
   #slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  /* Connect: the loading screen (patch_editor.html's connectDialog) */
+  .connect-dialog{border:1px solid var(--line);border-radius:14px;background:radial-gradient(at 60% 0%,rgb(181 160 255 / .1),transparent 70%),var(--surface);color:var(--text);padding:18px 20px 16px;width:min(460px,calc(100vw - 32px));box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .connect-dialog::backdrop{background:rgba(10,10,12,.6);backdrop-filter:blur(3px)}
+  .connect-dialog canvas{display:block;width:100%;aspect-ratio:2/1;image-rendering:pixelated;background:var(--screen-bg);border-radius:8px;border:1px solid var(--line)}
+  .connect-dialog h2{margin:16px 0 10px;font-size:15px;font-weight:600}
+  .connect-dialog ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--text-secondary)}
+  .connect-dialog li{display:grid;grid-template-columns:16px 9.5em minmax(0,1fr);gap:8px;align-items:baseline}
+  .connect-dialog li::before{content:"·";text-align:center;color:var(--faint)}
+  .connect-dialog li[data-state=active]{color:var(--text)}
+  .connect-dialog li[data-state=active]::before{content:"›";color:var(--accent);animation:ld-blink 1s steps(2) infinite}
+  .connect-dialog li[data-state=done]::before{content:"✓";color:var(--ok)}
+  .connect-dialog li[data-state=fail]::before{content:"!";color:var(--warn)}
+  .connect-dialog li[data-state=skip]::before{content:"–"}
+  .connect-dialog li[data-state=wait]{color:var(--faint)}
+  .connect-dialog .ld-detail{font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+  .connect-dialog .hint{margin:14px 0 0;font-size:12px}
+  @keyframes ld-blink{50%{opacity:.25}}
+  @media (prefers-reduced-motion:reduce){.connect-dialog li[data-state=active]::before{animation:none}}
+  /* Modulation (patch_editor.html builds it) */
+  .mod{--mod-line:var(--control-border);--mod-muted:var(--faint);--mod-hole:#0c0c0f;--mod-face:var(--surface-raised);--mod-card:var(--field);
+    --mod-screen:var(--screen-bg);--mod-accent:var(--accent);--mod-mono:var(--mono);
+    margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
+  .knobs{--mod-line:var(--control-border);--mod-hole:#0c0c0f;--mod-face:var(--surface-raised);--mod-accent:var(--accent)}
+  .knob{position:relative}
+  .preset-bar{display:flex;gap:6px;align-items:center}
+  .preset-bar select{flex:1;min-width:0;padding-top:4px;padding-bottom:4px;font-size:13px}
+  .preset-bar button{min-height:0;padding:4px 10px;font-size:12px}
+  .mod-jack{position:absolute;top:0;right:2px;width:12px;height:12px;min-height:0;padding:0;border-radius:50%;cursor:grab;
+    border:1.5px solid var(--mod-line);background:radial-gradient(circle,var(--mod-hole) 0 2px,var(--mod-face) 2.5px);box-shadow:none}
+  .mod-jack:hover,.mod-jack.target{border-color:var(--mod-accent);transform:scale(1.25)}
+  .mod-jack.on{border-color:rgb(var(--src));background:radial-gradient(circle,rgb(var(--src)) 0 3px,var(--mod-face) 3.5px)}
+  .mod-jack.dead{opacity:.35;cursor:not-allowed}
+  .lfo-out{position:absolute;top:-2px;right:0;width:16px;height:16px;min-height:0;padding:0;border-radius:50%;cursor:grab;z-index:2;
+    border:2px solid rgb(var(--src));background:radial-gradient(circle,var(--mod-hole) 0 3px,var(--mod-face) 3.5px);box-shadow:0 0 0 3px rgb(var(--src) / .15)}
+  .lfo-out:hover{box-shadow:0 0 0 5px rgb(var(--src) / .25)}
+  .mod-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
+  .mod-head h2{margin:0;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--mod-muted)}
+  .mod-head .hint{margin:0;max-width:80ch;font-size:12px}
+  .mod-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .mod-src{border:1px solid var(--mod-line);border-radius:10px;padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;
+    background:radial-gradient(at 60% 100%,rgb(var(--src) / .10),transparent 75%),var(--mod-card)}
+  .mod-src-top{display:flex;align-items:center;justify-content:space-between}
+  .mod-name{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:rgb(var(--src))}
+  .mod-out{width:22px;height:22px;min-height:0;padding:0;border-radius:50%;cursor:grab;border:2px solid rgb(var(--src));
+    background:radial-gradient(circle,var(--mod-hole) 0 4px,var(--mod-face) 4.5px);box-shadow:0 0 0 3px rgb(var(--src) / .15)}
+  .mod-out:hover{box-shadow:0 0 0 5px rgb(var(--src) / .25)}
+  .mod-scope{width:100%;height:44px;border-radius:6px;background:var(--mod-screen)}
+  .mod-shapes{display:flex;gap:4px;flex-wrap:wrap}
+  .mod-shapes button{min-height:0;padding:2px 8px;font-size:11px;border-radius:999px}
+  .mod-shapes button[aria-checked=true]{background:rgb(var(--src) / .2);border-color:rgb(var(--src));color:inherit}
+  .mod-ctl{display:grid;gap:4px}
+  .mod-ctl label{display:grid;grid-template-columns:3.5em minmax(0,1fr) 4em;align-items:center;gap:8px;font-size:12px;color:var(--mod-muted)}
+  .mod-ctl input{width:100%;min-width:0;accent-color:rgb(var(--src))}
+  .mod-ctl output{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mod-mono)}
+  #modCables{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50;overflow:visible}
+  .mod-cable{fill:none;stroke:rgb(var(--src));stroke-width:3;stroke-linecap:round;opacity:.85;filter:drop-shadow(0 2px 2px rgb(0 0 0 / .35))}
+  .mod-cable.live{opacity:.6;stroke-dasharray:6 5}
+  .mod-cable.dead{opacity:.3;stroke-dasharray:3 5}
+  .mod-plug{fill:rgb(var(--src))}
+  /* MIDISTOMP routing (patch_editor.html builds it; shown only with MIDISTOMP) */
+  .mst{--mst-text:var(--text);--mst-muted:var(--faint);--mst-line:var(--control-border);--mst-chip:var(--surface-raised);--mst-lane:rgba(255,255,255,.025);
+    --mst-soft:var(--accent-soft);--mst-accent:var(--accent);--mst-a:#a5adff;--mst-b:#6fd3c1;--mst-warn:var(--warn);--mst-on-warn:#1c1408;
+    --mst-font:inherit;--mst-mono:var(--mono);
+    margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
+  .mst-head{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+  .mst-head h2{margin:0;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--mst-muted)}
+  .mst-setup{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--mst-muted)}
+  .mst-setup label{display:flex;align-items:center;gap:6px}
+  .mst-setup select{padding-top:2px;padding-bottom:2px;font-size:12px}
+  .mst-diagram{overflow-x:auto;overscroll-behavior-x:contain;margin:0 -4px;padding:4px;border-radius:10px;
+    background:radial-gradient(at 60% 100%,rgb(181 160 255 / .08),transparent 75%)}
+  .mst-diagram svg{display:block;font-family:var(--mst-font);touch-action:none;user-select:none}
+  .mst-lane{fill:var(--mst-lane);stroke:transparent;stroke-width:1.5;transition:fill .15s,stroke .15s}
+  .mst-lane.ok{stroke:var(--mst-line);stroke-dasharray:4 4}
+  .mst-lane.ok.over{fill:var(--mst-soft);stroke:var(--mst-accent);stroke-dasharray:none}
+  .mst-lane-label{font-size:10px;letter-spacing:1.5px;fill:var(--mst-muted)}
+  .mst-ch{font-size:9px;font-weight:700;fill:var(--mst-muted)}
+  .mst-wire{fill:none;stroke:var(--mst-text);stroke-linecap:round;transition:stroke-width .12s,stroke-opacity .12s}
+  .mst-wire.a{stroke:var(--mst-a)} .mst-wire.b{stroke:var(--mst-b)}
+  .mst-wire:not(.unknown):not(.silent){stroke-dasharray:1 7;animation:mst-flow .9s linear infinite}
+  .mst-wire.unknown{stroke-dasharray:5 5}
+  .mst-wire.muted,.mst-wire.silent{stroke-dasharray:2 6}
+  @keyframes mst-flow{to{stroke-dashoffset:-8}}
+  @media (prefers-reduced-motion:reduce){.mst-wire:not(.unknown):not(.silent){animation:none;stroke-dasharray:none}}
+  .mst-node{cursor:pointer;outline:none}
+  .mst-node circle,.mst-node rect{fill:var(--mst-chip);stroke:var(--mst-line);stroke-width:1.5}
+  .mst-node.sel circle,.mst-node.sel rect{stroke:var(--mst-accent);stroke-width:2.5}
+  .mst-node.dim{opacity:.45}
+  .mst-node-label{font-size:10px;letter-spacing:1.5px;text-anchor:middle;fill:var(--mst-text)}
+  .mst-node-sub{font-size:10px;text-anchor:middle;fill:var(--mst-muted);font-family:var(--mst-mono)}
+  .mst-bus,.mst-ms{cursor:pointer;outline:none}
+  .mst-bus rect{fill:var(--mst-chip);stroke:var(--mst-line)}
+  .mst-bus.a rect{stroke:var(--mst-a)} .mst-bus.b rect{stroke:var(--mst-b)}
+  .mst-bus.sel rect{stroke-width:2.5}
+  .mst-bus-letter{font-size:11px;font-weight:700;text-anchor:middle;fill:var(--mst-text)}
+  .mst-ms rect{fill:transparent;stroke:var(--mst-line)}
+  .mst-ms text{font-size:10px;font-weight:700;text-anchor:middle;fill:var(--mst-muted)}
+  .mst-ms.on rect{fill:var(--mst-warn);stroke:var(--mst-warn)} .mst-ms.on text{fill:var(--mst-on-warn)}
+  .mst-chip{cursor:grab;outline:none}
+  .mst-chip rect{fill:var(--mst-chip);stroke:var(--mst-line);stroke-width:1.5}
+  .mst-chip.z1 rect{stroke:var(--mst-a)} .mst-chip.z2 rect{stroke:var(--mst-b)}
+  .mst-chip.off{opacity:.55} .mst-chip.empty rect{fill:transparent;stroke-dasharray:3 4}
+  .mst-chip.dragging{cursor:grabbing;opacity:.9} .mst-chip.dragging rect{stroke:var(--mst-accent);stroke-width:2}
+  .mst-chip-slot{font-size:9px;fill:var(--mst-muted);font-family:var(--mst-mono)}
+  .mst-chip-name{font-size:12px;fill:var(--mst-text)}
+  .mst-chip:focus-visible rect,.mst-node:focus-visible circle,.mst-node:focus-visible rect,.mst-bus:focus-visible rect,.mst-ms:focus-visible rect{stroke:var(--mst-accent);stroke-width:2.5}
+  .mst-inspector{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 18px;align-items:center}
+  .mst-inspector h3{grid-column:1/-1;margin:0;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mst-muted)}
+  .mst-inspector .hint{grid-column:1/-1;margin:0}
+  .mst-row{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3.4em;align-items:center;gap:8px;font-size:13px}
+  .mst-row input[type=range]{width:100%;min-width:0;accent-color:var(--mst-accent)}
+  .mst-row select{grid-column:2/4;width:100%;min-width:0}
+  .mst-row output{font-family:var(--mst-mono);font-variant-numeric:tabular-nums;text-align:right;color:var(--mst-muted)}
+  .mst-row output.set{color:var(--mst-text)}
+  .mst-note{margin:0;font-size:12px}
+  .mst.busy .mst-diagram{opacity:.6;pointer-events:none}
   .slot{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;min-width:0;transition:border-color .15s}
   .slot.on{border-color:var(--accent-line)}
   .slot h3{display:flex;align-items:center;gap:8px;margin:0;font-size:11px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--faint)}
@@ -105,6 +219,22 @@
   .slot .toggle.on::after{transform:translateX(16px);background:var(--accent)}
   .slot>select{width:100%;font-weight:600;background-color:var(--field)}
   .slot canvas.cover{width:100%;height:auto;aspect-ratio:2/1;image-rendering:pixelated;border-radius:6px;border:1px solid var(--line);background:var(--screen-bg)}
+  .slot .fxview{margin:0;position:relative}
+  /* A soft glow rising from the bottom of each screen, in the effect's colour (fxGlow), as on Modwerk's module
+     previews. Painted over the canvas, under the buttons. */
+  .slot .fxview::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(at 60% 100%,rgb(var(--glow,181 160 255) / .16),transparent 75%)}
+  .fxview[data-mode=anim] canvas.cover,.fxview[data-mode=screen] canvas.fxvis{display:none}
+  .slot .fxview .fxswap,.slot .fxview .fxplay{position:absolute}
+  .fxview[data-mode=screen] .fxplay{display:none}
+  .slot canvas.fxvis{width:100%;height:auto;aspect-ratio:2/1;display:block;border-radius:6px;border:1px solid var(--line);background:var(--screen-bg);cursor:pointer}
+  .slot .fxview .fxplay{left:8px;bottom:8px;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--screen-bg);color:var(--muted);border:1px solid var(--line)}
+  .slot .fxview .fxswap{right:8px;bottom:8px;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--screen-bg);color:var(--muted);border:1px solid var(--line)}
+  /* The picture's buttons show on hover or keyboard focus; always on touch screens. */
+  @media (hover:hover){
+    .fxview .fxswap,.fxview .fxplay{opacity:0;transition:opacity .15s}
+    .fxview:hover .fxswap,.fxview:hover .fxplay,.fxview:has(:focus-visible) .fxswap,.fxview:has(:focus-visible) .fxplay{opacity:1}
+  }
   .slot .bypassHint{font-size:12px;color:var(--warn)!important}
   .knobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px 6px}
   .knob{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
@@ -148,12 +278,28 @@
   .drawer .striptools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
   .drawer label{display:inline-flex;align-items:center;gap:6px}
   #locrows,#librows-local{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
-  #fxRows,#fxStockRows,#fxNamRows{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) auto;gap:6px 12px;align-items:center;margin:8px 0}
-  #fxRows .head,#fxStockRows .head,#fxNamRows .head{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--faint)}
-  #fxRows>div:not(.head),#fxStockRows>div:not(.head),#fxNamRows>div:not(.head){padding:3px 0;border-bottom:1px solid var(--line)}
-  #fxRows .acts,#fxStockRows .acts,#fxNamRows .acts{display:flex;gap:6px;justify-content:flex-end;border-bottom:1px solid var(--line)}
-  #fxRows button,#fxStockRows button,#fxNamRows button{min-height:28px;padding:2px 10px;font-size:12px}
-  #fxStatus,#fxStockStatus,#fxNamStatus{color:var(--muted)}
+  #fxRows,#fxStockRows,#fxZoomRows,#fxNamRows{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) auto;gap:6px 12px;align-items:center;margin:8px 0}
+  #fxRows .head,#fxStockRows .head,#fxZoomRows .head,#fxNamRows .head{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--faint)}
+  #fxRows>div:not(.head),#fxStockRows>div:not(.head),#fxZoomRows>div:not(.head),#fxNamRows>div:not(.head){padding:3px 0;border-bottom:1px solid var(--line)}
+  #fxRows .acts,#fxStockRows .acts,#fxZoomRows .acts,#fxNamRows .acts{display:flex;gap:6px;justify-content:flex-end;border-bottom:1px solid var(--line)}
+  #fxRows button,#fxStockRows button,#fxZoomRows button,#fxNamRows button{min-height:28px;padding:2px 10px;font-size:12px}
+  #fxStatus,#fxStockStatus,#fxZoomStatus,#fxNamStatus{color:var(--muted)}
+  #fxCheckRows{display:grid;grid-template-columns:auto minmax(0,1.2fr) auto minmax(0,1.6fr);gap:0 12px;align-items:stretch;margin:8px 0}
+  #fxCheckRows .head{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--faint)}
+  #fxCheckRows>div{padding:7px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+  #fxCheckRows .ck-bad,#fxCheckRows .ck-warn{font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:700;padding-top:9px}
+  #fxCheckRows .ck-bad{color:var(--err)} #fxCheckRows .ck-warn{color:var(--warn)}
+  #fxCheckStatus{color:var(--muted)}
+  .fx-progress{position:sticky;bottom:0;z-index:5;margin:14px -24px -96px;padding:12px 24px 16px;background:var(--surface);border-top:1px solid var(--line);display:grid;gap:8px;box-shadow:0 -8px 24px rgba(0,0,0,.35)}
+  .fx-progress.floating{position:fixed;left:0;right:0;bottom:0;margin:0}
+  .fx-progress-text{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--text-secondary)}
+  .fx-progress-text span:last-child{font-family:var(--mono);color:var(--accent)}
+  .fx-progress-track{height:6px;border-radius:999px;background:var(--field);overflow:hidden;position:relative}
+  #fxProgFill{height:100%;width:0;border-radius:999px;background:var(--accent);transition:width .2s}
+  .fx-progress.indet #fxProgFill{width:30%;position:absolute;animation:fxIndet 1.2s ease-in-out infinite}
+  @keyframes fxIndet{from{left:-30%}to{left:100%}}
+  @media(prefers-reduced-motion:reduce){.fx-progress.indet #fxProgFill{animation:none;width:100%;opacity:.4}}
+  #fxRows .acts.working{font-family:var(--mono);font-size:12px;color:var(--accent)}
   .nam-dsp{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:4px 0 10px}
   .drawer details.info{display:inline;border:0;padding:0;font-weight:400;letter-spacing:0}
   .drawer details.info>summary{display:inline;color:var(--faint);font-weight:400}
@@ -237,6 +383,7 @@
   try{ const r=await fetch("patch_editor.html",{cache:"no-store"}); if(!r.ok)throw new Error(r.status); html=await r.text(); }
   catch(e){ fail("Could not load patch_editor.html ("+e.message+"). Serve the repo over http://localhost and open /tools/editor.html."); return; }
   const doc=new DOMParser().parseFromString(html,"text/html");
+  const loadStamp=Date.now().toString(36);
   const scripts=[...doc.body.querySelectorAll("script")];
   const main=scripts.filter(s=>!s.src).pop();
   for(const s of scripts)s.remove();
@@ -244,7 +391,10 @@
   pe.append(...[...doc.body.childNodes].map(n=>document.importNode(n,true)));
   // cover_art.js first (the editor's script uses it), then the editor's script.
   for(const s of scripts.filter(s=>s.getAttribute("src"))){
-    await new Promise((res,rej)=>{const el=document.createElement("script");el.src=s.getAttribute("src");el.onload=res;el.onerror=()=>rej(new Error(el.src));document.head.appendChild(el);});
+    // Fresh on every load, as patch_editor.html is (no-store above): scripts added this way skip a hard reload,
+    // so a cached fx_visuals.js stayed in use for days, without the scenes added since (Aurora's showed the generic one).
+    const src=s.getAttribute("src"), fresh=src+(src.includes("?")?"&":"?")+"v="+loadStamp;
+    await new Promise((res,rej)=>{const el=document.createElement("script");el.src=fresh;el.onload=res;el.onerror=()=>rej(new Error(el.src));document.head.appendChild(el);});
   }
   window.MW_SHELL=true;   // this page shows the pedal's model itself (top left)
   const el=document.createElement("script");el.textContent=main.textContent;document.body.appendChild(el);
@@ -266,8 +416,9 @@ function arrange(){
   for(const id of ["currentPatch","dspmeter","editStatus"])patch.appendChild($(id));
   const acts=document.createElement("div");acts.className="mw-actions";
   for(const id of ["openLibrary","openEffects","openNamCab","openSettings"])if($(id))acts.appendChild($(id));
-  const classic=document.createElement("a");classic.href="patch_editor.html";classic.className="mw-classic";classic.textContent="Classic editor";classic.title="The original Patch Editor (same features)";
-  acts.appendChild(classic);
+  // Settings → Editor: the way back to the classic editor.
+  const sw=$("editorSwitch");
+  if(sw){sw.textContent="You're using the new editor. ";const a=document.createElement("a");a.href="patch_editor.html";a.textContent="Switch to the classic editor";sw.append(a,": the same features in the original design.");}
   top.append(status,patch,acts);
   const toolbar=$("mainToolbar");if(toolbar)toolbar.hidden=true;
 
@@ -289,7 +440,7 @@ function arrange(){
   if($("operationStatus"))chainbar.appendChild($("operationStatus"));
   const perf=document.querySelector('[aria-label="Pedal performance controls"]');if(perf)chainbar.appendChild(perf);
   m.appendChild(chainbar);
-  for(const id of ["emptyEditor","slots"])if($(id))m.appendChild($(id));
+  for(const id of ["emptyEditor","slots","modPanel","mstRouting"])if($(id))m.appendChild($(id));   // the routing panel: MIDISTOMP only
 
   // The rest (dialogs, drawers, log, notification bar) stays where the editor put it.
   const pe=$("pe");pe.hidden=false;
@@ -300,7 +451,7 @@ function arrange(){
   const model=$("mwModel");
   // The pedal's own answer (patch_editor.html's PEDAL_ID): model and firmware once it has said who it is.
   const syncModel=()=>{try{const on=!!midiOut&&midiOut.state!=="disconnected";
-    model.textContent=PEDAL_ID?PEDAL_ID.model+(PEDAL_ID.fw?" · "+PEDAL_ID.fw:"")+(READ_ONLY?" · read-only":""):on?"Connecting…":"Not connected";}catch(e){}};
+    model.textContent=PEDAL_ID?PEDAL_ID.model+(PEDAL_ID.fw?" · "+(typeof fwLabel==="function"?fwLabel(PEDAL_ID):PEDAL_ID.fw):"")+(READ_ONLY?" · read-only":""):on?"Connecting…":"Not connected";}catch(e){}};
   syncModel();setInterval(syncModel,2000);
 }
 </script>
