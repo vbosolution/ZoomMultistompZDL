@@ -670,6 +670,28 @@ test('B1on patches (issue #15): the G1on’s format, its bass drives in group 1 
   assert.deepEqual(c.g1Decode(c.g1Encode(p,null)).fx,p.fx);               // and onto a blank patch, the drives' bits included
  }
 });
+// fork: the G1Xon (0x64), read-only on a real one (firmware 1.21, 11 December 2026): Zoom's factory bank.
+test('G1Xon patches: the G1on’s format, a bank of 100; real dumps decode to the pedal’s effects and encode back byte for byte',()=>{
+ const line=k=>src.split('\n').find(l=>l.startsWith(k));
+ const c=context({DEVID:0x64});vm.runInContext(line('const DB=')+'\n'+line('const G1_KNOBS=')+'\n'+line('const G1_EMPTY=')+'\n'+['g1Unpack','g1Pack','g1Name','g1Decode','g1Encode','patchLen'].map(fn).join('\n')+';globalThis.DB=DB;',c);
+ assert.equal(vm.runInContext('g1fam()',c),true);assert.equal(c.patchLen(),134);assert.equal(vm.runInContext('bankSize()',c),100);
+ const byId=new Map([...c.DB.stock,...c.DB.custom].map(e=>[e.id>>>0,e]));
+ const hex=h=>h.split(' ').map(x=>parseInt(x,16));
+ const D={
+  0:'f0 52 00 64 28 40 21 00 00 02 03 08 00 00 64 00 00 00 00 00 00 04 00 00 00 00 21 00 00 01 16 00 50 00 00 00 00 00 0c 00 00 00 00 00 00 25 00 41 00 00 06 03 20 00 01 64 00 00 00 00 00 00 00 00 00 00 00 11 00 28 00 10 65 30 00 10 40 20 01 00 0c 00 00 00 00 02 00 00 61 02 00 48 04 4d 70 00 57 20 66 65 66 09 06 26 00 00 00 00 20 00 64 22 00 00 00 20 03 00 00 00 00 4d 55 53 45 00 55 4d 20 20 20 20 00 f7',
+  1:'f0 52 00 64 28 02 11 00 00 10 73 10 01 08 2e 00 21 00 0c 00 00 00 00 00 00 00 01 04 00 02 0c 04 68 01 21 00 2c 00 00 00 00 00 00 00 00 00 00 21 00 00 52 07 28 00 00 64 00 46 10 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 60 40 64 21 00 00 00 70 01 00 00 00 00 44 75 65 72 00 6d 65 74 65 20 20 00 f7',
+  4:'f0 52 00 64 28 40 41 00 00 42 02 20 03 00 00 00 00 00 00 00 00 04 00 00 00 00 21 02 00 10 08 10 70 00 50 40 46 02 66 66 06 2a 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 40 00 64 04 00 00 00 20 03 00 00 00 00 44 6f 77 6e 00 20 48 65 61 76 79 00 f7',
+  99:'f0 52 00 64 28 40 41 00 00 02 02 20 03 00 00 00 00 00 00 00 00 04 00 00 00 00 21 02 00 50 48 0d 60 01 64 20 48 42 06 47 06 2a 00 00 00 04 00 41 00 00 52 03 40 08 00 3c 00 00 0c 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 60 00 38 01 00 00 00 20 03 00 00 00 00 50 6f 77 65 00 72 20 4c 65 61 64 00 f7',
+ };
+ const want={0:["MUSEUM",["ZNR", "PDL MnPit", "Squeak", "Delay", "DZ DRIVE"]],1:["Duermete",["Delay", "CoronaTri", "Hall"]],4:["Down Heavy",["NoiseGate", "REVO-1"]],99:["Power Lead",null]};
+ for(const [k,h] of Object.entries(D)){
+  const raw=hex(h),p=c.g1Decode(raw);
+  assert.equal(raw.length,134);assert.equal(raw[3],0x64);assert.equal(p.name,want[k][0],'patch '+k);
+  const names=p.fx.filter(s=>s[1]).map(s=>{const e=byId.get(s[1]>>>0);assert(e,'patch '+k+': effect '+s[1]+' is in DB');return e.name;});
+  if(want[k][1])assert.deepEqual([...names],want[k][1],'patch '+k);
+  assert.deepEqual(Array.from(c.g1Encode(p,raw)),raw,'patch '+k+' round trip');
+ }
+});
 test('MIDISTOMP routing: a drop places the effect at that spot in the lane',()=>{
  const c=context();vm.runInContext(fn('mstPlace')+';this.api={mstPlace};',c);const {mstPlace}=c.api;
  const e3=[false,false,false,true,true,true];

@@ -1335,12 +1335,14 @@ const PEDAL_MODELS={0x61:"MS-70CDR",0x58:"MS-50G",0x5f:"MS-60B"};
 // value in range -- so writes are offered on them, opt-in, behind a round-trip
 // test (enableSiblingWrites). Any later write the pedal doesn't keep locks
 // them again. Other unknown models stay read-only.
-const SIBLING_MODELS={0x58:"MS-50G",0x5f:"MS-60B",0x63:"G1on",0x65:"B1on"};
+const SIBLING_MODELS={0x58:"MS-50G",0x5f:"MS-60B",0x63:"G1on",0x64:"G1Xon",0x65:"B1on"};
 // The G1on family: 134-byte patches (g1Decode). The B1on (issue #15) reads exactly as the G1on does, with 100
 // patches to the G1on's and the MS pedals' 50.
-const G1_MODELS={0x63:"G1on",0x65:"B1on"};
+// fork: the G1Xon (0x64, firmware 1.21) too: read on a real one, all 100 patches 134 bytes, every effect ID
+// in DB, and g1Encode gives each dump back byte for byte. Its expression pedal drives the patch's PEDAL effect.
+const G1_MODELS={0x63:"G1on",0x64:"G1Xon",0x65:"B1on"};
 const g1fam=()=>!!G1_MODELS[DEVID];
-const bankSize=()=>DEVID===0x65?100:50;
+const bankSize=()=>DEVID===0x65||DEVID===0x64?100:50;
 let WRITE_TRIAL=false;                  // true once a sibling passed the test
 let midiIn=null, midiOut=null, patch=null, rawPatch=null;
 // Pristine last dump AS THE PEDAL SENT IT. encodePatch() uses this as its base so the
