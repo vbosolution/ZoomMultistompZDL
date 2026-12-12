@@ -5508,8 +5508,14 @@ function fsSay(text,warn){$("fxStatus").textContent=text;if(warn)banner(text);lo
 /* Installing on the MS-50G (experimental, from upstream 9764262): same file
    transfer, effect list and effect format as the MS-70CDR. Unlocked once its
    patch write test passed (WRITE_TRIAL), and asked once per session. Every
-   file is still read back. */
-const FS_TRIAL_MODELS={0x58:"MS-50G"};
+   file is still read back.
+   fork: the G1Xon (0x64) too. Read on a real one (firmware 1.21): the same file
+   list, close and usage replies as the MS series, 131 files (its rhythm .raw
+   files among them) and about 780 KB free. Its block and file-slot limits
+   aren't known, so fsRoom estimates them from the free count it reports, and
+   fsKeepList refuses an effect list whose layout differs. Upstream issue #9:
+   NAM captures run on the G1on/B1on. */
+const FS_TRIAL_MODELS={0x58:"MS-50G",0x64:"G1Xon"};
 let fsTrialOk=false;
 function fsCanWrite(){
   if(fwState(PEDAL_ID))throw new Error("Installing needs firmware "+FW_TARGET[PEDAL_ID.id].need+"; this pedal has "+PEDAL_ID.fw+". Click “Firmware” next to the connection state for how to update it.");
@@ -5522,7 +5528,7 @@ function fsCanWrite(){
     fsTrialOk=true;return;
   }
   if(model)throw new Error(`On the ${model}, click “Enable writes (experimental)” in the bottom bar first: installing unlocks once its write test passes.`);
-  throw new Error("Installing is only enabled on the MS-70CDR and, experimentally, the MS-50G. Reading and backing up work on any pedal.");
+  throw new Error("Installing is only enabled on the MS-70CDR and, experimentally, the MS-50G and G1Xon. Reading and backing up work on any pedal.");
 }
 async function fsLoadIndex(){
   if(fsIndex)return fsIndex;

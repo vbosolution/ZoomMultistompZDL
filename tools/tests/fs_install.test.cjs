@@ -70,6 +70,22 @@ test('MS-50G: locked until the write test passed; refusing the confirm writes no
   const P=pedal(base(),opts);await assert.rejects(P.c.fsInstall('C01abc.ZDL',zdl(930)),why);assert.deepEqual(P.writes,[]);
  }
 });
+// The G1Xon has no limits from its updater: room comes from the free space it reports (0x60 29).
+// G1X_USAGE is the reply a real G1Xon 1.21 gave: 801640 bytes free (195 blocks).
+const G1X_USAGE=[0xf0,0x52,0,0x64,0x60,4,0x29,0,0,8,0,0x44,0x1b,0x42,1,0,0x68,0x76,0x30,0,0,0,0,0,0,0,0xf7];
+const g1x=(opts,usage=G1X_USAGE)=>{const P=pedal(base(),{dev:0x64,...opts}),ask=P.ask;P.ask=b=>b[1]===0x29?usage:ask(b);return P;};
+test('G1Xon: installs behind its write test, with room estimated from the free space it reports',async()=>{
+ for(const [opts,why] of [[{trial:false},/Enable writes/],[{confirm:()=>false},/Nothing was changed/]]){
+  const P=g1x(opts);await assert.rejects(P.c.fsInstall('C01abc.ZDL',zdl(930)),why);assert.deepEqual(P.writes,[]);
+ }
+ const P=g1x(),data=zdl(930,15970,7);
+ assert.equal(await P.c.fsInstall('C01abc.ZDL',data),true);
+ same(P.files.get('C01ABC.ZDL'),data);assert.deepEqual(Array.from(P.list()),['A.ZDL','B.ZDL','C01ABC.ZDL']);
+ const r=P.c.fsRoom();assert.equal(r.estimated,true);assert.equal(r.free,Math.floor(801640/4096));
+ // 10 blocks free, 8 kept spare: a 4-block cab doesn't fit, and nothing is written.
+ const f=10*4096,small=G1X_USAGE.slice();[16,17,18].forEach((i,k)=>{small[i]=(f>>(7*k))&127;});
+ const Q=g1x({},small);await assert.rejects(Q.c.fsInstall('C01abc.ZDL',data),/Not enough room/);assert.deepEqual(Q.writes,[]);
+});
 test('old firmware, or update mode: installing is refused before anything is sent',async()=>{
  for(const [dev,fw] of [[0x58,'2.01'],[0x58,'1.10'],[0x61,'2.00']]){const P=pedal(base(),{dev,fw});await assert.rejects(P.c.fsInstall('C01abc.ZDL',zdl(930)),/needs firmware/);assert.deepEqual(P.writes,[]);assert.deepEqual(P.asked,[]);}
  const P=pedal(base(),{fw:'M204'});assert.equal(await P.c.fsInstall('C01abc.ZDL',zdl(930)),true);
